@@ -1,0 +1,2 @@
+*.s text eol=lf whitespace=-blank-at-eol,-blank-at-eof
+*.hsaco binary

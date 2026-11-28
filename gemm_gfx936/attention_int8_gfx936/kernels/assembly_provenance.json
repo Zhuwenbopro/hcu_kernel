@@ -1,0 +1,12 @@
+{
+  "byte_identical_assembly_objects": 89,
+  "include": {
+    "file": "fused_gate_up_gemm_gfx936/sources/common_gfx936.inc",
+    "sha256": "b7d5b376d9455d25283b134f8e13b454231a04a0e9f7967d2b33f74f436377a9"
+  },
+  "routes_sha256": "12d50e3416815f38cfe3c78a86508f4aa254fd2436a307eaf7462cc955fde230",
+  "toolchain": {
+    "ld.lld": "LLD 22.0.0",
+    "llvm-mc": "AOMP-18.0-12"
+  }
+}

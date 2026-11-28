@@ -1,0 +1,159 @@
+{
+  "hardware": "BW47 gfx936",
+  "benchmark_cards": {
+    "best_N8192": {
+      "card": 7,
+      "clock": {
+        "mode": "manual",
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000
+      },
+      "torch": "2.11.0",
+      "hip": "7.2.26365"
+    },
+    "best_N7168": {
+      "card": 0,
+      "clock": {
+        "mode": "manual",
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000
+      },
+      "torch": "2.11.0",
+      "hip": "7.2.26365"
+    },
+    "lightop_N8192": {
+      "card": 1,
+      "clock": {
+        "mode": "manual",
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000
+      },
+      "torch": "2.11.0",
+      "hip": "7.2.26365"
+    },
+    "lightop_N7168": {
+      "card": 1,
+      "clock": {
+        "mode": "manual",
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000
+      },
+      "torch": "2.11.0",
+      "hip": "7.2.26365"
+    }
+  },
+  "clock_observations": {
+    "attn80k-cleanup-7168": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 25
+      }
+    ],
+    "attn80k-cleanup-8192": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 2
+      }
+    ],
+    "attn80k-dense-7168-a1": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 754
+      }
+    ],
+    "attn80k-dense-8192-a1": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 820
+      }
+    ],
+    "attn80k-holdout-7168-a1": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 43
+      }
+    ],
+    "attn80k-holdout-8192-a1": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 46
+      }
+    ],
+    "attn80k-lightop-7168": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 19
+      }
+    ],
+    "attn80k-lightop-7168-resume": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 14
+      }
+    ],
+    "attn80k-lightop-8192": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 18
+      }
+    ],
+    "attn80k-lightop-8192-resume": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 16
+      }
+    ],
+    "attn80k-pilot-7168-a1": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 145
+      }
+    ],
+    "attn80k-pilot-8192-a1": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 140
+      }
+    ],
+    "attn80k-secondpool-7168": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 21
+      }
+    ],
+    "attn80k-secondpool-8192": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 21
+      }
+    ],
+    "attn80k-smoke-7168": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 24
+      }
+    ],
+    "attn80k-smoke-8192": [
+      {
+        "core_hz": 1499000000,
+        "hbm_hz": 1800000000,
+        "samples": 23
+      }
+    ]
+  }
+}

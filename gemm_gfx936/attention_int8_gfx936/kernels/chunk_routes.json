@@ -1,0 +1,28 @@
+{
+  "7168": {
+    "20k": {
+      "1": "knasm_early_vmload",
+      "20480": "xord_a128x512_flat_g10"
+    },
+    "4k": {}
+  },
+  "8192": {
+    "20k": {
+      "1": "knasm_early_vmload",
+      "4095": "split:3838:a128x512_m_grouped_g10:a64x256_m",
+      "4096": "split:3838:a128x512_m_grouped_g10:a64x256_m",
+      "4097": "em_wearly_a128x512_m_grouped_g10",
+      "8192": "em_wearly_a128x512_m_grouped_g10",
+      "10240": "em_wearly_a128x512_m_grouped_g10",
+      "12288": "em_wearly_a128x512_m_grouped_g10",
+      "13458": "em_wearly_a128x512_m_grouped_g10",
+      "13459": "em_wearly_a128x512_m_grouped_g10",
+      "15360": "em_wearly_a128x512_m_grouped_g10",
+      "16384": "em_wearly_a128x512_m_grouped_g15",
+      "18560": "em_wearly_a128x512_m_grouped_g15",
+      "20479": "em_wearly_a128x512_m_grouped_g10",
+      "20480": "em_wearly_a128x512_m_grouped_g10"
+    },
+    "4k": {}
+  }
+}
