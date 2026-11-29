@@ -93,7 +93,7 @@ def main():
     build.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="native-", dir=build) as tmp:
         out = Path(tmp)
-        for name in ("single", "scalar"):
+        for name in ("single", "scalar", "mone"):
             command = [hipcc, "-O3", "-std=c++17", "--offload-arch=gfx936", "-fPIC", "-shared",
                        str(source / f"{name}.hip"), "-o", str(out / f"{name}.so")]
             subprocess.run(command, check=True)
@@ -111,7 +111,7 @@ def main():
             for path in sorted(built.iterdir(), key=lambda path: path.name == "audit.json"):
                 if path.suffix != ".o":
                     path.replace(installed / path.name)
-        for name in ("single.so", "scalar.so", "indexed.so"):
+        for name in ("single.so", "scalar.so", "indexed.so", "mone.so"):
             (out / name).replace(build / name)
             print(f"Built {build.relative_to(ROOT) / name}")
 

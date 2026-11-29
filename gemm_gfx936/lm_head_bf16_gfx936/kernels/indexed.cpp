@@ -73,3 +73,15 @@ extern "C" int head_active_x(int m, int width, int pitch_x, int device, hipStrea
                             const void* x, const void* w, void* y) {
     return gemm(0, m, width, rocblas_operation_transpose, pitch_x, device, stream, x, w, y);
 }
+
+extern "C" int head_direct_x_part(int m, int width, int device,
+                                  hipStream_t stream, const void* x,
+                                  const void* w, void* y) {
+    return gemm(0, m, width, rocblas_operation_none, k, device, stream, x, w, y);
+}
+
+extern "C" int head_direct_x_indexed_part(int index, int m, int width, int device,
+                                          hipStream_t stream, const void* x,
+                                          const void* w, void* y) {
+    return gemm(index, m, width, rocblas_operation_none, k, device, stream, x, w, y);
+}
