@@ -1,0 +1,26 @@
+Recorded 2026-11-29 on a BW1000 64G (gfx936:sramecc+:xnack-).
+Single device, Qwen3.8-27B TP2 rank geometry; four linear VERIFY positions per request.
+Clock mode: manual. Measured sclk 1500 MHz and mclk 1800 MHz. Samples: clocks.log.
+Compiler: DTK dcc 26.04.0-0, clang 17.0.0, HIP 7.2.26365
+torch 2.11.0+dtk2610.2611031312.g529def
+triton 3.6.0+dtk2610.torch2110.2611031429.g92771c
+aiter 0.1.8+dtk2610.torch2110.2611031115.ga1a2bc
+
+Source checkouts (adapter-das had local changes; match the imported file by hash):
+SGLang       baa9befa381511cd4d56f83980951e5a45fffc6d
+adapter-das  692a21005b408c9d9d1da557ab412b9dbe244fae
+
+SHA256 of external baseline and state-commit sources:
+79b53c340419ae56217261f9c75192f132725d6cdf430c617decb3a2e090d868  aiter_meta/csrc/fla/sglang_fused_sigmoid_gating_delta_rule.cu
+87afaa2baee60643eb4ba8a206724346e0e4013e17e628c802072174bd4f6b58  aiter/ops/triton/fla/fused_sigmoid_gating_recurrent.py
+336aaf1db837bcf2f13cbc998d8aa4ba5fea6e6171bb1693529ffc5527e64669  hcu_adapter/fla_hcu/conv1d_triton.py
+7ea2b50bc075f20c8d08ef89a36836e18d761f37b1e01179ec7d02409da167a7  sglang/kernels/ops/attention/triton_gdn_fused_proj.py
+2428f4ca0e3bf809f75c9db07db77b1bec242326bb259149ab3e2e7c0d7f0d19  sglang/kernels/ops/mamba/mamba_state_scatter_triton.py
+
+SHA256 of measured custom kernels and the complete graph-sweep data on the device:
+4be02d15d9677801a726872e8c1a2a821a648e648e138031225b2c2d2e7491d0  front/front.py
+dcbf369f54ee975cdb8109a8fc882dd5a9a1353d80635e25825ed73555a79376  hip/own_gdn.hip
+d6a6a10ca30119e775072050b946f1f13c766bcf61d1b0aa60653921bcbe5268  hip/own_hip.py
+5c6b03edf1b0b4c105b89696efc4ba69ba9b65c737cea81ceba39b1e7686beb6  update/my_update.py
+0d1258df6395216e8d86c3629557c5d5baef2b034ae216aa194ab8c3dc56c00b  run/bs1_48.json
+5a9993f5b801e5924c9712688c7630d4bb822de63d0f9541e506b6bfd08a9fce  run/chain_bs1_48.csv

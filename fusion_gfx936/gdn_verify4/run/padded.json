@@ -1,0 +1,2771 @@
+{
+  "mode": "check",
+  "torch": "2.11.0",
+  "hip": "7.2.26365",
+  "device": "BW1000 64G",
+  "arch": "gfx936:sramecc+:xnack-",
+  "arms": [
+    "aiter_triton_packed",
+    "aiter_triton_dense",
+    "aiter_hip_packed",
+    "aiter_hip_dense",
+    "own_dense",
+    "own_inv",
+    "own_beta",
+    "own_inv_beta",
+    "own_hip_dense",
+    "own_hip_inv",
+    "own_hip_beta",
+    "own_hip_inv_beta"
+  ],
+  "stages": [
+    "update",
+    "chain"
+  ],
+  "pad_last": true,
+  "inner": 3,
+  "rounds": 9,
+  "repeats": 7,
+  "records": [
+    {
+      "batch": 7,
+      "seed": 53,
+      "elapsed_s": 1.0777500809635967,
+      "live": [
+        7,
+        3,
+        1,
+        2,
+        10,
+        8,
+        -1
+      ],
+      "scratch": [
+        3,
+        1,
+        2,
+        10,
+        8,
+        9,
+        -1
+      ],
+      "results": {
+        "aiter_triton_packed": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            false,
+            false,
+            false
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "aiter_triton_dense": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "aiter_hip_packed": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            false,
+            false,
+            false
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 3,
+              "max_abs": 3.814697265625e-06,
+              "first_index": [
+                3,
+                21,
+                76
+              ],
+              "expected": -0.000614166259765625,
+              "observed": -0.0006103515625
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 2,
+              "max_abs": 4.656612873077393e-10,
+              "first_index": [
+                1,
+                17,
+                10
+              ],
+              "expected": 5.122274160385132e-08,
+              "observed": 5.145557224750519e-08
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 3,
+              "max_abs": 1.4901161193847656e-08,
+              "first_index": [
+                2,
+                4,
+                85
+              ],
+              "expected": 2.995133399963379e-06,
+              "observed": 3.0100345611572266e-06
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 1,
+              "max_abs": 4.656612873077393e-10,
+              "first_index": [
+                4,
+                18,
+                97
+              ],
+              "expected": -1.0617077350616455e-07,
+              "observed": -1.0663643479347229e-07
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 911487,
+              "max_abs": 1.7881393432617188e-07,
+              "first_index": [
+                1,
+                0,
+                0,
+                5
+              ],
+              "expected": -0.02771947905421257,
+              "observed": -0.02771948091685772
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 1214914,
+              "max_abs": 1.1920928955078125e-07,
+              "first_index": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "expected": 0.0025947659742087126,
+              "observed": 0.0025947662070393562
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 1289481,
+              "max_abs": 1.7881393432617188e-07,
+              "first_index": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "expected": 0.003837225493043661,
+              "observed": 0.0038372252602130175
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 1307197,
+              "max_abs": 1.7881393432617188e-07,
+              "first_index": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "expected": 0.0038487513083964586,
+              "observed": 0.003848751075565815
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": false
+        },
+        "aiter_hip_dense": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 3,
+              "max_abs": 3.814697265625e-06,
+              "first_index": [
+                3,
+                21,
+                76
+              ],
+              "expected": -0.000614166259765625,
+              "observed": -0.0006103515625
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 2,
+              "max_abs": 4.656612873077393e-10,
+              "first_index": [
+                1,
+                17,
+                10
+              ],
+              "expected": 5.122274160385132e-08,
+              "observed": 5.145557224750519e-08
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 3,
+              "max_abs": 1.4901161193847656e-08,
+              "first_index": [
+                2,
+                4,
+                85
+              ],
+              "expected": 2.995133399963379e-06,
+              "observed": 3.0100345611572266e-06
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 1,
+              "max_abs": 4.656612873077393e-10,
+              "first_index": [
+                4,
+                18,
+                97
+              ],
+              "expected": -1.0617077350616455e-07,
+              "observed": -1.0663643479347229e-07
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 911487,
+              "max_abs": 1.7881393432617188e-07,
+              "first_index": [
+                1,
+                0,
+                0,
+                5
+              ],
+              "expected": -0.02771947905421257,
+              "observed": -0.02771948091685772
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 1214914,
+              "max_abs": 1.1920928955078125e-07,
+              "first_index": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "expected": 0.0025947659742087126,
+              "observed": 0.0025947662070393562
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 1289481,
+              "max_abs": 1.7881393432617188e-07,
+              "first_index": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "expected": 0.003837225493043661,
+              "observed": 0.0038372252602130175
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 1307197,
+              "max_abs": 1.7881393432617188e-07,
+              "first_index": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "expected": 0.0038487513083964586,
+              "observed": 0.003848751075565815
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": false
+        },
+        "own_dense": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_inv": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_beta": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_inv_beta": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_hip_dense": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_hip_inv": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_hip_beta": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_hip_inv_beta": {
+          "front": {
+            "q": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 24576,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 73728,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 86016,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 672,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 168960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 675840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 18432,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 4325376,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 4325376,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        }
+      }
+    },
+    {
+      "batch": 32,
+      "seed": 53,
+      "elapsed_s": 0.12985017080791295,
+      "live": [
+        19,
+        15,
+        31,
+        32,
+        21,
+        34,
+        16,
+        24,
+        30,
+        25,
+        18,
+        4,
+        26,
+        3,
+        2,
+        13,
+        8,
+        29,
+        9,
+        11,
+        0,
+        12,
+        17,
+        23,
+        10,
+        14,
+        22,
+        33,
+        5,
+        6,
+        27,
+        -1
+      ],
+      "scratch": [
+        15,
+        31,
+        32,
+        21,
+        34,
+        16,
+        24,
+        30,
+        25,
+        18,
+        4,
+        26,
+        3,
+        2,
+        13,
+        8,
+        29,
+        9,
+        11,
+        0,
+        12,
+        17,
+        23,
+        10,
+        14,
+        22,
+        33,
+        5,
+        6,
+        27,
+        35,
+        -1
+      ],
+      "results": {
+        "aiter_triton_packed": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            false,
+            false,
+            false
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "aiter_triton_dense": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "aiter_hip_packed": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            false,
+            false,
+            false
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 11,
+              "max_abs": 9.5367431640625e-07,
+              "first_index": [
+                1,
+                19,
+                40
+              ],
+              "expected": -4.1676685214042664e-08,
+              "observed": -4.190951585769653e-08
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 18,
+              "max_abs": 1.52587890625e-05,
+              "first_index": [
+                0,
+                12,
+                32
+              ],
+              "expected": -8.89413058757782e-08,
+              "observed": -8.847564458847046e-08
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 12,
+              "max_abs": 3.814697265625e-06,
+              "first_index": [
+                0,
+                6,
+                92
+              ],
+              "expected": 0.0001373291015625,
+              "observed": 0.00013828277587890625
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 11,
+              "max_abs": 6.103515625e-05,
+              "first_index": [
+                1,
+                8,
+                13
+              ],
+              "expected": -3.981590270996094e-05,
+              "observed": -4.00543212890625e-05
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 4578225,
+              "max_abs": 2.384185791015625e-07,
+              "first_index": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "expected": 0.03452303260564804,
+              "observed": 0.03452303633093834
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 6166563,
+              "max_abs": 2.384185791015625e-07,
+              "first_index": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "expected": 0.014764775522053242,
+              "observed": 0.014764776453375816
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 6835937,
+              "max_abs": 2.384185791015625e-07,
+              "first_index": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "expected": 0.0003824523591902107,
+              "observed": 0.00038245238829404116
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 6975130,
+              "max_abs": 2.384185791015625e-07,
+              "first_index": [
+                0,
+                0,
+                0,
+                2
+              ],
+              "expected": 0.0020005260594189167,
+              "observed": 0.002000525826588273
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": false
+        },
+        "aiter_hip_dense": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 11,
+              "max_abs": 9.5367431640625e-07,
+              "first_index": [
+                1,
+                19,
+                40
+              ],
+              "expected": -4.1676685214042664e-08,
+              "observed": -4.190951585769653e-08
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 18,
+              "max_abs": 1.52587890625e-05,
+              "first_index": [
+                0,
+                12,
+                32
+              ],
+              "expected": -8.89413058757782e-08,
+              "observed": -8.847564458847046e-08
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 12,
+              "max_abs": 3.814697265625e-06,
+              "first_index": [
+                0,
+                6,
+                92
+              ],
+              "expected": 0.0001373291015625,
+              "observed": 0.00013828277587890625
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 11,
+              "max_abs": 6.103515625e-05,
+              "first_index": [
+                1,
+                8,
+                13
+              ],
+              "expected": -3.981590270996094e-05,
+              "observed": -4.00543212890625e-05
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 4578225,
+              "max_abs": 2.384185791015625e-07,
+              "first_index": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "expected": 0.03452303260564804,
+              "observed": 0.03452303633093834
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 6166563,
+              "max_abs": 2.384185791015625e-07,
+              "first_index": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "expected": 0.014764775522053242,
+              "observed": 0.014764776453375816
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 6835937,
+              "max_abs": 2.384185791015625e-07,
+              "first_index": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "expected": 0.0003824523591902107,
+              "observed": 0.00038245238829404116
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 6975130,
+              "max_abs": 2.384185791015625e-07,
+              "first_index": [
+                0,
+                0,
+                0,
+                2
+              ],
+              "expected": 0.0020005260594189167,
+              "observed": 0.002000525826588273
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": false
+        },
+        "own_dense": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_inv": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_beta": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_inv_beta": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_hip_dense": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_hip_inv": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_hip_beta": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        },
+        "own_hip_inv_beta": {
+          "front": {
+            "q": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "k": {
+              "elements": 126976,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "v": {
+              "elements": 380928,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "z": {
+              "elements": 393216,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "b": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            "a": {
+              "elements": 3072,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          },
+          "qkv_contiguous": [
+            true,
+            true,
+            true
+          ],
+          "conv_history": {
+            "elements": 552960,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "conv_windows": {
+            "elements": 2211840,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "output": [
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 95232,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "snapshot": [
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            },
+            {
+              "elements": 14155776,
+              "unequal_bits": 0,
+              "max_abs": 0.0
+            }
+          ],
+          "inactive_scratch_intact": true,
+          "live_ssm": {
+            "elements": 14155776,
+            "unequal_bits": 0,
+            "max_abs": 0.0
+          },
+          "all_bits": true
+        }
+      }
+    }
+  ]
+}

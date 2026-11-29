@@ -1,0 +1,340 @@
+{
+  "mode": "warmed_eager_one_chain",
+  "batch": 32,
+  "seed": 37,
+  "warmups": 3,
+  "live": [
+    20,
+    25,
+    29,
+    5,
+    15,
+    13,
+    34,
+    6,
+    14,
+    35,
+    30,
+    32,
+    7,
+    12,
+    11,
+    23,
+    33,
+    0,
+    24,
+    10,
+    18,
+    1,
+    31,
+    4,
+    17,
+    3,
+    16,
+    22,
+    26,
+    19,
+    28,
+    2
+  ],
+  "scratch": [
+    25,
+    29,
+    5,
+    15,
+    13,
+    34,
+    6,
+    14,
+    35,
+    30,
+    32,
+    7,
+    12,
+    11,
+    23,
+    33,
+    0,
+    24,
+    10,
+    18,
+    1,
+    31,
+    4,
+    17,
+    3,
+    16,
+    22,
+    26,
+    19,
+    28,
+    2,
+    27
+  ],
+  "arms": {
+    "aiter_hip_packed": {
+      "raw_trace": "bs32-aiter_hip_packed.trace.json.gz",
+      "gpu_kernel_count": 7,
+      "matched_host_scopes": [
+        "gdn/aiter_hip_packed/front",
+        "gdn/aiter_hip_packed/update"
+      ],
+      "families": {
+        "original_split": 1,
+        "original_conv": 1,
+        "bf16_to_fp32": 1,
+        "direct_copy": 3,
+        "aiter_hip_update": 1
+      },
+      "families_by_stage": {
+        "front": {
+          "original_split": 1,
+          "original_conv": 1
+        },
+        "update": {
+          "bf16_to_fp32": 1,
+          "direct_copy": 3,
+          "aiter_hip_update": 1
+        },
+        "unmapped": {}
+      },
+      "gpu_runtime_coverage": "7/7",
+      "gpu_memory_activities": {},
+      "kernels": [
+        {
+          "stage": "front",
+          "family": "original_split",
+          "name": "fused_qkvzba_split_reshape_cat_contiguous_kernel",
+          "duration_us": 8.159,
+          "stream": 0,
+          "correlation": 29
+        },
+        {
+          "stage": "front",
+          "family": "original_conv",
+          "name": "_causal_conv1d_update_kernel",
+          "duration_us": 13.759,
+          "stream": 0,
+          "correlation": 43
+        },
+        {
+          "stage": "update",
+          "family": "bf16_to_fp32",
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_to_float_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_to_float_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul>)",
+          "duration_us": 3.519,
+          "stream": 0,
+          "correlation": 55
+        },
+        {
+          "stage": "update",
+          "family": "direct_copy",
+          "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1})",
+          "duration_us": 7.039,
+          "stream": 0,
+          "correlation": 68
+        },
+        {
+          "stage": "update",
+          "family": "direct_copy",
+          "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1})",
+          "duration_us": 5.919,
+          "stream": 0,
+          "correlation": 81
+        },
+        {
+          "stage": "update",
+          "family": "direct_copy",
+          "name": "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int, bool)#1})",
+          "duration_us": 6.079,
+          "stream": 0,
+          "correlation": 94
+        },
+        {
+          "stage": "update",
+          "family": "aiter_hip_update",
+          "name": "void (anonymous namespace)::sglang_fused_sigmoid_gating_delta_rule_update_kernel<c10::BFloat16, 2, 16, 4, 256, true, false, true, false, false, true, false, c10::BFloat16, c10::BFloat16>((anonymous namespace)::GdnParams<c10::BFloat16>)",
+          "duration_us": 257.759,
+          "stream": 0,
+          "correlation": 107
+        }
+      ],
+      "qkv_contiguous": [
+        false,
+        false,
+        false
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        128
+      ]
+    },
+    "aiter_hip_dense": {
+      "raw_trace": "bs32-aiter_hip_dense.trace.json.gz",
+      "gpu_kernel_count": 3,
+      "matched_host_scopes": [
+        "gdn/aiter_hip_dense/front",
+        "gdn/aiter_hip_dense/update"
+      ],
+      "families": {
+        "front_other": 1,
+        "bf16_to_fp32": 1,
+        "aiter_hip_update": 1
+      },
+      "families_by_stage": {
+        "front": {
+          "front_other": 1
+        },
+        "update": {
+          "bf16_to_fp32": 1,
+          "aiter_hip_update": 1
+        },
+        "unmapped": {}
+      },
+      "gpu_runtime_coverage": "3/3",
+      "gpu_memory_activities": {},
+      "kernels": [
+        {
+          "stage": "front",
+          "family": "front_other",
+          "name": "_front",
+          "duration_us": 15.199,
+          "stream": 0,
+          "correlation": 151
+        },
+        {
+          "stage": "update",
+          "family": "bf16_to_fp32",
+          "name": "void at::native::vectorized_elementwise_kernel<4, at::native::bfloat16_to_float_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_to_float_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(c10::BFloat16)#1}, std::array<char*, 2ul>)",
+          "duration_us": 3.679,
+          "stream": 0,
+          "correlation": 163
+        },
+        {
+          "stage": "update",
+          "family": "aiter_hip_update",
+          "name": "void (anonymous namespace)::sglang_fused_sigmoid_gating_delta_rule_update_kernel<c10::BFloat16, 2, 16, 4, 256, true, false, true, false, false, true, false, c10::BFloat16, c10::BFloat16>((anonymous namespace)::GdnParams<c10::BFloat16>)",
+          "duration_us": 264.319,
+          "stream": 0,
+          "correlation": 176
+        }
+      ],
+      "qkv_contiguous": [
+        true,
+        true,
+        true
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        128
+      ]
+    },
+    "own_hip_dense": {
+      "raw_trace": "bs32-own_hip_dense.trace.json.gz",
+      "gpu_kernel_count": 2,
+      "matched_host_scopes": [
+        "gdn/own_hip_dense/front",
+        "gdn/own_hip_dense/update"
+      ],
+      "families": {
+        "front_other": 1,
+        "update_other": 1
+      },
+      "families_by_stage": {
+        "front": {
+          "front_other": 1
+        },
+        "update": {
+          "update_other": 1
+        },
+        "unmapped": {}
+      },
+      "gpu_runtime_coverage": "2/2",
+      "gpu_memory_activities": {},
+      "kernels": [
+        {
+          "stage": "front",
+          "family": "front_other",
+          "name": "_front",
+          "duration_us": 15.519,
+          "stream": 0,
+          "correlation": 220
+        },
+        {
+          "stage": "update",
+          "family": "update_other",
+          "name": "void own_gdn_verify4<2>(Arguments)",
+          "duration_us": 239.838,
+          "stream": 0,
+          "correlation": 230
+        }
+      ],
+      "qkv_contiguous": [
+        true,
+        true,
+        true
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        128
+      ]
+    },
+    "own_hip_inv_beta": {
+      "raw_trace": "bs32-own_hip_inv_beta.trace.json.gz",
+      "gpu_kernel_count": 2,
+      "matched_host_scopes": [
+        "gdn/own_hip_inv_beta/front",
+        "gdn/own_hip_inv_beta/update"
+      ],
+      "families": {
+        "front_other": 1,
+        "update_other": 1
+      },
+      "families_by_stage": {
+        "front": {
+          "front_other": 1
+        },
+        "update": {
+          "update_other": 1
+        },
+        "unmapped": {}
+      },
+      "gpu_runtime_coverage": "2/2",
+      "gpu_memory_activities": {},
+      "kernels": [
+        {
+          "stage": "front",
+          "family": "front_other",
+          "name": "_front",
+          "duration_us": 16.159,
+          "stream": 0,
+          "correlation": 292
+        },
+        {
+          "stage": "update",
+          "family": "update_other",
+          "name": "void own_gdn_verify4<2>(Arguments)",
+          "duration_us": 222.239,
+          "stream": 0,
+          "correlation": 302
+        }
+      ],
+      "qkv_contiguous": [
+        true,
+        true,
+        true
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        128
+      ]
+    }
+  }
+}

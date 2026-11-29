@@ -1,0 +1,13 @@
+{
+  "model": "Qwen3.8-27B-Channel-INT8-w8a8",
+  "layers": 48,
+  "ranks": 2,
+  "batch": 2,
+  "seeds": "109 + layer ordinal",
+  "fixture": "checkpoint A_log/dt_bias, synthetic projections/conv weights/initial states",
+  "arms": [
+    "own_hip_dense",
+    "own_hip_inv_beta"
+  ],
+  "mismatches": []
+}
