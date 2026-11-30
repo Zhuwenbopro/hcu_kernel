@@ -1,0 +1,964 @@
+diff --git a/docs/hcu-sglang-development.md b/docs/hcu-sglang-development.md
+index 5a2367bf9b28630cd847866e80f564c439935e8d..85acbbf03dea5f01d2421d709a04cf57a87a074b 100644
+--- a/docs/hcu-sglang-development.md
++++ b/docs/hcu-sglang-development.md
+@@ -5169,3 +5169,11 @@ VERIFY 中，融合的 split/conv 写出连续 Q/K/V、逆范数和 β。HIP upd
+ 设备验证在 batch 1、8 下对照 AITER Triton 的 BF16 输出及 FP32 状态逐位比较。另在同一张卡捕获实际 VERIFY 和提交 hook，用两组输入、槽位和接受长度重放同一张 Graph，两层 live、早期检查点、conv 窗口及有效 token 的输出均逐位一致。单卡测试中的输入投影与输出投影由 fixture 提供。端到端数据见本轮服务实验目录的 `bench/`。
+ 
+ L0、wheel 内容校验和 21 项定向测试通过。原样运行仓库 unittest 时，隐藏 GPU 的 ROCm 环境中基线 241 项、候选 242 项，两组均有 5 个现存用例因查询设备报错。按 CPU 后端加载时，基线 275 项、候选 276 项，两组有相同的 3 个 HY4 或 MoriDAS 错误。新增存储池回归在独立 CPU 进程覆盖 5 个用例。原始测试日志、报错对照、wheel 清单和导览渲染截图保存在实验目录的 `tests/validation/`。
++
++## Qwen3.8 GDN 按需分配 radix 检查点
++
++在四步回放基础上设置 `HCU_GDN_ONDEMAND_CHECKPOINT=1` 和 `HCU_GDN_LOG4=1`。此实验路径使用 overlap、`extra_buffer_lazy`、TP2、PP1、NEXTN 3/1/4、64-token KV 页和 256-token Mamba 跟踪间隔。
++
++每个已准入请求持有一个 live Mamba 槽。调度器只为可能到达跟踪边界的批次行借出 checkpoint 槽，并把该行的目的槽随批次传给 VERIFY。实际接受前缀跨界时，四步回放将边界处的 FP32 SSM 和 BF16 conv 历史写入目的槽，live 则推进至接受末尾。调度器依据已确认的 token 前缀把槽交给现有统一 radix 树；同前缀重复、取消和未跨界的临时槽归还内存池。前缀命中沿用原节点的写时复制。长 prefill 的每个 chunk 通过现有接口至多产生一个可提取的 256 对齐检查点。
++
++Mamba 池按启动容量分配。固定相同容量时，减少的是请求占有的槽；要减少预分配显存，须相应调低 `--max-mamba-cache-size`。每减一个完整槽，本模型每个 TP rank 的 48 层可少分配 72 MiB SSM 和 1.40625 MiB conv。
+diff --git a/hcu_sglang/mem_cache/gdn_ondemand_prepare.py b/hcu_sglang/mem_cache/gdn_ondemand_prepare.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..2bd016dcc29a5300258d078eeb8a4a13d497426c
+--- /dev/null
++++ b/hcu_sglang/mem_cache/gdn_ondemand_prepare.py
+@@ -0,0 +1,271 @@
++import logging
++import os
++
++import torch
++
++from . import gdn_ondemand_state as ownership
++
++log = logging.getLogger(__name__)
++GRID = 256
++STATIC_POOL_REQUIRED = (
++    "On-demand GDN checkpoints require a static Mamba slot pool "
++    "with physical slot IDs (--enable-unified-memory is unsupported)"
++)
++
++
++def enabled():
++    return os.environ.get("HCU_GDN_ONDEMAND_CHECKPOINT") == "1"
++
++
++def validate_config(config):
++    from sglang.srt.runtime_context import get_exec, get_memory, get_parallel, get_schedule, get_spec, mamba_track_grid
++
++    if get_memory().enable_unified_memory:
++        raise ValueError(STATIC_POOL_REQUIRED)
++
++    mamba, parallel, schedule, spec = get_exec().mamba, get_parallel(), get_schedule(), get_spec()
++    if (not mamba.enable_mamba_extra_buffer_lazy or schedule.disable_overlap_schedule
++            or schedule.page_size != 64 or mamba_track_grid(64) != GRID
++            or mamba.mamba_track_interval != GRID or mamba.enable_int8_mamba_checkpoint
++            or parallel.attn_tp_size != 2 or config.pp_size != 1 or parallel.attn_dcp_size != 1
++            or str(getattr(spec.speculative_algorithm, "name", spec.speculative_algorithm)).upper() not in ("EAGLE", "NEXTN")
++            or spec.speculative_num_steps != 3 or spec.speculative_eagle_topk != 1
++            or spec.speculative_num_draft_tokens != 4
++            or getattr(schedule, "enable_mixed_chunk", False)):
++        raise ValueError("On-demand checkpoints require TP2 PP1 NEXTN 3/1/4, page64 grid256, "
++                         "FP32 checkpoints and overlapped extra_buffer_lazy without mixed-chunk decode")
++
++
++def around_ratio(original, config):
++    ratio = original(config)
++    if config.is_draft_worker or config.hybrid_gdn_config is None:
++        return ratio
++    validate_config(config)
++    return max(1, ratio - 1)
++
++
++def after_req_pool_init(result, pool, *args, **kwargs):
++    if getattr(pool.mamba_pool, "log4_enabled", False):
++        if pool.mamba_v2p_table is not None or not pool.mamba_translate_is_fusable:
++            raise ValueError(STATIC_POOL_REQUIRED)
++        pool.hcu_gdn_ondemand = True
++        pool.mamba_initial_tracking_slots = 0
++        pool.hcu_untracked_row = torch.tensor([-1], device=pool.device, dtype=torch.int64)
++        log.info("HCU_GDN_ONDEMAND_CHECKPOINT enabled initial_tracking_slots=0 grid=%d", GRID)
++    return result
++
++
++def around_allocate_tracking(original, pool, req):
++    if not getattr(pool, "hcu_gdn_ondemand", False):
++        return original(pool, req)
++    ownership.begin(req)
++    req.kv.mamba_ping_pong_track_buffer = pool.hcu_untracked_row.expand(
++        pool.mamba_ping_pong_track_buffer_size
++    ).clone()
++    req.kv.mamba_next_track_idx = 0
++    req.kv.mamba_last_track_idx = 0
++    req.kv.mamba_prev_track_seqlen = None
++    req.kv.mamba_last_track_seqlen = None
++
++
++def track_pool(batch):
++    pool = batch.req_to_token_pool
++    return pool if getattr(pool, "hcu_gdn_ondemand", False) else None
++
++
++def prefill_target(prefix, end, branch, chunk):
++    latest = end // GRID * GRID
++    if branch is not None and prefix < branch <= latest and branch % GRID == 0:
++        latest = branch
++    if latest <= prefix or (latest - prefix) % chunk:
++        return None
++    return latest
++
++
++def verify_target(committed, steps):
++    boundary = (committed // GRID + 1) * GRID
++    return boundary if committed + 2 * steps >= boundary else None
++
++
++def release_unsubmitted(batch):
++    pending = getattr(batch, "_hcu_unsubmitted_leases", None)
++    if pending is not None:
++        for lease in pending:
++            if lease is not None:
++                ownership.discard(lease, reason="batch_replaced_before_launch")
++        batch._hcu_unsubmitted_leases = None
++
++
++def set_plan(batch, rows, phase):
++    plan = tuple(rows)
++    batch.mamba_lazy_spec_track_positions_cpu = plan
++    batch._hcu_unsubmitted_leases = plan
++    batch._hcu_plan_phase = phase
++
++
++def track_slots(pool, plan):
++    if not any(lease is not None for lease in plan):
++        return None
++    return torch.cat([pool.hcu_untracked_row if lease is None else lease.slot for lease in plan])
++
++
++def around_prefill(original, batch):
++    pool = track_pool(batch)
++    if pool is None:
++        return original(batch)
++    release_unsubmitted(batch)
++    batch._hcu_prefill_rows = []
++    try:
++        result = original(batch)
++        rows = batch._hcu_prefill_rows
++        if len(rows) != len(batch.reqs):
++            raise RuntimeError("Prefill checkpoint rows were not prepared for the complete batch")
++        slots = track_slots(pool, rows)
++        if slots is not None:
++            batch.mamba_track_indices = slots
++        set_plan(batch, rows, "prefill")
++    except BaseException:
++        for lease in batch._hcu_prefill_rows:
++            if lease is not None:
++                ownership.discard(lease, reason="prefill_prepare_failed")
++        raise
++    finally:
++        del batch._hcu_prefill_rows
++    return result
++
++
++def around_prefill_row(original, batch, req):
++    pool = track_pool(batch)
++    if pool is None:
++        return original(batch, req)
++    from sglang.srt.managers.schedule_batch import _MambaRadixCacheV2TrackEntry
++    from sglang.srt.runtime_context import mamba_cache_chunk_size
++
++    depth = prefill_target(req.prefix_len, req.extend_end, req.mamba_branching_seqlen,
++                           mamba_cache_chunk_size())
++    lease = ownership.reserve(pool, req, depth, phase="prefill", tree_cache=batch.tree_cache) if depth is not None else None
++    batch._hcu_prefill_rows.append(lease)
++    if lease is None:
++        return _MambaRadixCacheV2TrackEntry(False, -1, -1)
++    encoded = depth if depth == req.extend_end else depth + 1
++    return _MambaRadixCacheV2TrackEntry(True, -1, encoded)
++
++
++def around_spec_prepare(original, batch, mamba_track_interval, max_draft_tokens):
++    pool = track_pool(batch)
++    if pool is None:
++        return original(batch, mamba_track_interval, max_draft_tokens)
++    if mamba_track_interval != GRID or max_draft_tokens != 4:
++        raise ValueError("On-demand VERIFY requires grid256 with four candidate positions")
++    release_unsubmitted(batch)
++    rows = []
++    try:
++        for req in batch.reqs:
++            depth = verify_target(req.kv.kv_committed_len, max_draft_tokens)
++            rows.append(ownership.reserve(pool, req, depth, tree_cache=batch.tree_cache) if depth is not None else None)
++    except BaseException:
++        for lease in rows:
++            if lease is not None:
++                ownership.discard(lease, reason="verify_prepare_failed")
++        raise
++    set_plan(batch, rows, "verify")
++
++
++def around_track_indices(original, batch, track_positions=None):
++    pool = track_pool(batch)
++    if pool is None:
++        return original(batch, track_positions)
++    plan = track_positions if track_positions is not None else batch.mamba_lazy_spec_track_positions_cpu
++    if plan is None or len(plan) != len(batch.reqs):
++        raise RuntimeError("VERIFY needs a frozen checkpoint plan for each batch row")
++    active = [lease if ownership.active(req, lease) else None
++              for req, lease in zip(batch.reqs, plan, strict=True)]
++    batch.mamba_track_indices = track_slots(pool, active)
++    batch.mamba_track_buffer_indices = None
++
++
++def around_run_batch(original, scheduler, batch, *args, **kwargs):
++    pool = track_pool(batch)
++    if pool is not None:
++        pool._gdn_checkpoint_forward_stream = scheduler.forward_stream
++    pending = getattr(batch, "_hcu_unsubmitted_leases", None)
++    if pending is None:
++        return original(scheduler, batch, *args, **kwargs)
++    if batch._hcu_plan_phase == "prefill":
++        current = [lease if ownership.active(req, lease) else None
++                   for req, lease in zip(batch.reqs, pending, strict=True)]
++        if any(old is not new for old, new in zip(pending, current)):
++            set_plan(batch, current, "prefill")
++            restore_prefill_metadata(batch, current)
++    result = original(scheduler, batch, *args, **kwargs)
++    if batch._hcu_plan_phase == "prefill":
++        ownership.launched(batch._hcu_unsubmitted_leases)
++    batch._hcu_unsubmitted_leases = None
++    return result
++
++
++def restore_prefill_metadata(batch, rows):
++    mask = [lease is not None for lease in rows]
++    encoded = [
++        -1 if lease is None else lease.depth + int(lease.depth != req.extend_end)
++        for lease, req in zip(rows, batch.reqs, strict=True)
++    ]
++    batch.mamba_prefill_track_mask_cpu = mask
++    batch.mamba_track_seqlens_cpu = encoded
++    batch.mamba_track_mask = torch.tensor(mask, dtype=torch.bool, device=batch.device)
++    batch.mamba_track_seqlens = torch.tensor(encoded, dtype=torch.int64, device=batch.device)
++    slots = track_slots(batch.req_to_token_pool, rows)
++    batch.mamba_track_indices = slots if slots is not None else batch.req_to_token_pool.hcu_untracked_row.expand(len(rows))
++
++
++def around_filter(original, batch, *args, **kwargs):
++    plan = getattr(batch, "_hcu_unsubmitted_leases", None)
++    if plan is None:
++        return original(batch, *args, **kwargs)
++    old = dict(zip(map(id, batch.reqs), plan, strict=True))
++    result = original(batch, *args, **kwargs)
++    remaining = [old.pop(id(req)) for req in batch.reqs]
++    set_plan(batch, remaining, batch._hcu_plan_phase)
++    if batch._hcu_plan_phase == "prefill":
++        restore_prefill_metadata(batch, remaining)
++    for lease in old.values():
++        if lease is not None:
++            ownership.discard(lease, reason="request_filtered_before_launch")
++    return result
++
++
++def around_merge(original, batch, other, *args, **kwargs):
++    left = getattr(batch, "_hcu_unsubmitted_leases", None)
++    right = getattr(other, "_hcu_unsubmitted_leases", None)
++    if left is None and right is None:
++        return original(batch, other, *args, **kwargs)
++    new_plan = (left or (None,) * len(batch.reqs)) + (right or (None,) * len(other.reqs))
++    result = original(batch, other, *args, **kwargs)
++    other._hcu_unsubmitted_leases = None
++    phase = batch._hcu_plan_phase if left is not None else other._hcu_plan_phase
++    set_plan(batch, new_plan, phase)
++    if phase == "prefill":
++        restore_prefill_metadata(batch, new_plan)
++    return result
++
++
++def register_hooks():
++    from sglang.srt.plugins.hook_registry import HookRegistry, HookType
++
++    pool = "sglang.srt.mem_cache.memory_pool.HybridReqToTokenPool."
++    batch = "sglang.srt.managers.schedule_batch.ScheduleBatch."
++    registry = (
++        ("sglang.srt.mem_cache.kv_cache_configurator.KVCacheConfigurator._calculate_mamba_ratio", around_ratio),
++        (pool + "_alloc_ping_pong_buffer", around_allocate_tracking),
++        (batch + "prepare_for_extend", around_prefill),
++        (batch + "_mamba_radix_cache_v2_req_prepare_for_extend", around_prefill_row),
++        (batch + "mamba_lazy_spec_prepare", around_spec_prepare),
++        ("sglang.srt.managers.schedule_batch.set_mamba_track_indices_from_reqs", around_track_indices),
++        ("sglang.srt.managers.scheduler.Scheduler.run_batch", around_run_batch),
++        (batch + "filter_batch", around_filter),
++        (batch + "merge_batch", around_merge),
++    )
++    HookRegistry.register(pool + "__init__", after_req_pool_init, HookType.AFTER)
++    for target, hook in registry:
++        HookRegistry.register(target, hook, HookType.AROUND)
++    ownership.register_hooks()
+diff --git a/hcu_sglang/mem_cache/gdn_ondemand_state.py b/hcu_sglang/mem_cache/gdn_ondemand_state.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..604669e876af679ffe4359dc474b5181bcf276f9
+--- /dev/null
++++ b/hcu_sglang/mem_cache/gdn_ondemand_state.py
+@@ -0,0 +1,298 @@
++from collections import Counter
++from contextlib import contextmanager
++from contextvars import ContextVar
++from dataclasses import dataclass, field
++import logging
++from time import perf_counter_ns
++
++log = logging.getLogger(__name__)
++_counts = Counter()
++_scope = ContextVar("gdn_checkpoint_scheduler", default=None)
++
++
++@dataclass(eq=False)
++class Epoch:
++    leases: dict = field(default_factory=dict)
++    ready: object = None
++
++
++@dataclass(frozen=True, eq=False)
++class Lease:
++    epoch: Epoch
++    pool: object
++    slot: object
++    depth: int
++    phase: str
++
++
++@dataclass
++class ScheduleFence:
++    stream: object
++    fenced: bool = False
++
++
++def counters():
++    result = dict(_counts)
++    result["outstanding_leases"] = _counts["reserved"] - _counts["leases_finished"]
++    return result
++
++
++def count(event):
++    _counts[event] += 1
++    if event in ("tree_inserted", "duplicate", "allocation_miss", "epoch_closed"):
++        n = _counts[event]
++        if n & (n - 1) == 0:
++            log.info("HCU GDN on-demand checkpoint ownership %s", counters())
++
++
++@contextmanager
++def scheduled(stream):
++    token = _scope.set(ScheduleFence(stream))
++    try:
++        yield
++    finally:
++        _scope.reset(token)
++
++
++def fence(pool):
++    current = _scope.get()
++    if current is not None and current.fenced:
++        return
++    stream = current.stream if current is not None else getattr(pool, "_gdn_checkpoint_forward_stream", None)
++    if stream is not None:
++        start = perf_counter_ns()
++        stream.synchronize()
++        elapsed = perf_counter_ns() - start
++        _counts["forward_stream_fences"] += 1
++        _counts["forward_stream_wait_ns"] += elapsed
++        _counts["forward_stream_max_wait_ns"] = max(_counts["forward_stream_max_wait_ns"], elapsed)
++    if current is not None:
++        current.fenced = True
++
++
++def evict_checkpoint(tree_cache):
++    from sglang.srt.mem_cache.base_prefix_cache import EvictParams
++    tree_cache.evict_for_alloc(EvictParams(num_tokens=0, mamba_num=1))
++
++
++def begin(req):
++    old = getattr(req, "_gdn_checkpoint_epoch", None)
++    if old is not None:
++        raise RuntimeError("previous GDN checkpoint epoch is still active")
++    req._gdn_checkpoint_epoch = Epoch()
++    count("epoch_opened")
++
++
++def reserve(pool, req, depth, phase="verify", *, tree_cache):
++    if depth <= 0 or depth % 256 or phase not in ("prefill", "verify"):
++        raise ValueError("GDN checkpoint expects a positive multiple of 256 and a known phase")
++    if req.skip_radix_cache_insert or depth <= req.kv.cache_protected_len:
++        return None
++    epoch = req._gdn_checkpoint_epoch
++    slot = pool.mamba_allocator.alloc(1)
++    if slot is None:
++        fence(pool)
++        evict_checkpoint(tree_cache)
++        _counts["eviction_attempts"] += 1
++        slot = pool.mamba_allocator.alloc(1)
++        if slot is not None:
++            count("eviction_recovered")
++    if slot is None:
++        count("allocation_miss")
++        return None
++    lease = Lease(epoch, pool, slot, depth, phase)
++    epoch.leases[lease] = "reserved"
++    count("reserved")
++    return lease
++
++
++def terminate(lease, reason, *, free):
++    epoch = lease.epoch
++    if lease not in epoch.leases:
++        return
++    if free:
++        lease.pool.mamba_allocator.free(lease.slot)
++    del epoch.leases[lease]
++    if epoch.ready is lease:
++        epoch.ready = None
++    _counts["leases_finished"] += 1
++    count(reason)
++
++
++def discard(lease, reason="discarded"):
++    if lease is not None:
++        terminate(lease, reason, free=True)
++
++
++def active(req, lease):
++    return (isinstance(lease, Lease) and getattr(req, "_gdn_checkpoint_epoch", None) is lease.epoch
++            and lease in lease.epoch.leases)
++
++
++def launched(leases):
++    for lease in leases:
++        if lease is not None and lease.epoch.leases.get(lease) == "reserved":
++            lease.epoch.leases[lease] = "launched"
++
++
++def ready(req, lease):
++    epoch = lease.epoch
++    if epoch.ready is not None and epoch.ready is not lease:
++        raise RuntimeError("earlier GDN checkpoint has not been consumed")
++    epoch.leases[lease] = "confirmed"
++    epoch.ready = lease
++
++
++def batch_leases(batch):
++    return getattr(batch, "mamba_lazy_spec_track_positions_cpu", None) or ()
++
++
++def row_lease(batch, i):
++    leases = batch_leases(batch)
++    return leases[i] if i < len(leases) else None
++
++
++def aborting(req):
++    from sglang.srt.managers.schedule_batch import FINISH_ABORT
++    return isinstance(req.finished_reason, FINISH_ABORT) or isinstance(req.to_finish, FINISH_ABORT)
++
++
++def close_epoch(pool, req):
++    epoch = req._gdn_checkpoint_epoch
++    if epoch.leases:
++        fence(pool)
++    for lease in tuple(epoch.leases):
++        discard(lease, "epoch_cancelled")
++    req._gdn_checkpoint_epoch = None
++    count("epoch_closed")
++
++
++def around_free(original, pool, req, mamba_ping_pong_track_buffer_to_keep=None):
++    if getattr(req, "_gdn_checkpoint_epoch", None) is None:
++        return original(pool, req, mamba_ping_pong_track_buffer_to_keep)
++    if mamba_ping_pong_track_buffer_to_keep is not None:
++        raise RuntimeError("on-demand request cannot donate a ping-pong buffer")
++    close_epoch(pool, req)
++    kv = req.kv
++    if kv.mamba_pool_idx is None:
++        raise RuntimeError("GDN live slot was already released")
++    pool.mamba_allocator.free(kv.mamba_pool_idx.unsqueeze(0))
++    kv.mamba_pool_idx = None
++    kv.mamba_ping_pong_track_buffer = None
++    kv.mamba_next_track_idx = None
++    kv.mamba_last_track_idx = None
++    kv.mamba_last_track_seqlen = None
++    kv.mamba_prev_track_seqlen = None
++    kv.mamba_cow_src_index = None
++    kv.mamba_needs_clear = False
++
++
++def around_result(original, scheduler, batch, result):
++    with scheduled(scheduler.forward_stream):
++        return original(scheduler, batch, result)
++
++
++def around_verify_result(original, processor, batch, result):
++    leases = tuple(l for l in batch_leases(batch) if isinstance(l, Lease))
++    try:
++        return original(processor, batch, result)
++    finally:
++        for lease in leases:
++            if lease in lease.epoch.leases:
++                fence(lease.pool)
++                discard(lease, "unconsumed_verify")
++
++
++def around_update(original, processor, req, batch, result, i, known_boundary=False):
++    epoch = getattr(req, "_gdn_checkpoint_epoch", None)
++    if epoch is None:
++        return original(processor, req, batch, result, i, known_boundary=known_boundary)
++    lease = row_lease(batch, i)
++    if not active(req, lease):
++        return
++    crossed, depth = processor._mamba_check_track_boundary(req, batch, result, i)
++    if not crossed or depth != lease.depth:
++        discard(lease, "unconfirmed_verify")
++        return
++    if (req.is_retracted or req.skip_radix_cache_insert or aborting(req)
++        or depth > req.owned_kv_len() or depth <= req.kv.cache_protected_len):
++        discard(lease, "ineligible_verify")
++        return
++    ready(req, lease)
++    if not req.finished():
++        req.refresh_fill_ids()
++        processor.tree_cache.checkpoint(req, up_to=depth)
++
++
++def around_prefill_result(original, processor, batch, result):
++    leases = batch_leases(batch)
++    for req, lease in zip(batch.reqs, leases):
++        if not active(req, lease) or lease.phase != "prefill":
++            continue
++        if req.is_retracted or aborting(req) or req.skip_radix_cache_insert:
++            continue
++        if lease.depth > req.kv.cache_protected_len:
++            ready(req, lease)
++    return original(processor, batch, result)
++
++
++def around_stash(original, scheduler, req):
++    epoch = getattr(req, "_gdn_checkpoint_epoch", None)
++    if epoch is None:
++        return original(scheduler, req)
++    with scheduled(scheduler.forward_stream):
++        matches = [l for l, status in epoch.leases.items()
++                   if l.phase == "prefill" and status in ("launched", "confirmed")
++                   and req.kv.cache_protected_len < l.depth <= req.extend_end]
++        if matches and not aborting(req) and not req.is_retracted and not req.skip_radix_cache_insert:
++            ready(req, max(matches, key=lambda l: l.depth))
++        return original(scheduler, req)
++
++
++def around_prepare(original, component, req, insert_params, token_ids_len, is_finished):
++    epoch = getattr(req, "_gdn_checkpoint_epoch", None)
++    if epoch is None:
++        return original(component, req, insert_params, token_ids_len, is_finished)
++    lease = epoch.ready
++    if lease is None:
++        return 0
++    if (lease.depth > token_ids_len or lease.depth <= req.kv.cache_protected_len
++        or aborting(req) or req.skip_radix_cache_insert):
++        return 0
++    if component.int8_ckpt_pool is not None:
++        raise ValueError("on-demand GDN checkpoints require the canonical full-precision Mamba pool")
++    fence(lease.pool)
++    insert_params.mamba_value = lease.slot
++    return lease.depth
++
++
++def around_cleanup(original, component, req, is_finished, insert_result=None, insert_params=None):
++    epoch = getattr(req, "_gdn_checkpoint_epoch", None)
++    if epoch is None:
++        return original(component, req, is_finished, insert_result=insert_result, insert_params=insert_params)
++    lease = epoch.ready
++    if lease is not None and insert_params is not None and insert_params.mamba_value is lease.slot:
++        if insert_result is not None and not insert_result.mamba_exist:
++            terminate(lease, "tree_inserted", free=False)
++        else:
++            discard(lease, "duplicate" if insert_result is not None else "declined")
++    if is_finished:
++        component.cache.req_to_token_pool.free_mamba_cache(req)
++
++
++def register_hooks():
++    from sglang.srt.plugins.hook_registry import HookRegistry, HookType
++    scheduler = "sglang.srt.managers.scheduler.Scheduler"
++    proc = "sglang.srt.managers.scheduler_components.batch_result_processor.SchedulerBatchResultProcessor"
++    mamba = "sglang.srt.mem_cache.unified_cache.components.mamba.MambaComponent"
++    for target, fn in (
++        (scheduler + ".process_batch_result", around_result),
++        (scheduler + ".stash_chunked_request", around_stash),
++        (proc + ".process_batch_result_decode", around_verify_result),
++        (proc + ".process_batch_result_prefill", around_prefill_result),
++        (proc + "._mamba_prefix_cache_update", around_update),
++        (mamba + ".prepare_for_caching_req", around_prepare),
++        (mamba + ".cleanup_after_caching_req", around_cleanup),
++        ("sglang.srt.mem_cache.memory_pool.HybridReqToTokenPool.free_mamba_cache", around_free),
++    ):
++        HookRegistry.register(target, fn, HookType.AROUND)
+diff --git a/hcu_sglang/mem_cache/mamba_pool.py b/hcu_sglang/mem_cache/mamba_pool.py
+index 6ef2128c4970af1ed67e147f63758f0f5a9cde49..28b329205e2dc0cfadbb09ec1ff64bbc44970046 100644
+--- a/hcu_sglang/mem_cache/mamba_pool.py
++++ b/hcu_sglang/mem_cache/mamba_pool.py
+@@ -565,6 +565,12 @@ def register_hooks():
+         _METHODS[name] = types.FunctionType(fn.__code__, vars(native), name, fn.__defaults__)
+         _METHODS[name].__kwdefaults__ = fn.__kwdefaults__
+     from hcu_sglang.mem_cache.gdn_log4_pool import enabled, around_memory_budget
++    import os
++    if os.environ.get("HCU_GDN_ONDEMAND_CHECKPOINT") == "1":
++        if not enabled():
++            raise ValueError("HCU_GDN_ONDEMAND_CHECKPOINT requires HCU_GDN_LOG4=1")
++        from hcu_sglang.mem_cache.gdn_ondemand_prepare import register_hooks as register_ondemand
++        register_ondemand()
+     if enabled():
+         HookRegistry.register('sglang.srt.mem_cache.kv_cache_configurator.KVCacheConfigurator._handle_max_mamba_cache',
+                               around_memory_budget, HookType.AROUND)
+diff --git a/tests/contracts/hcu_source_alignment_targets.json b/tests/contracts/hcu_source_alignment_targets.json
+index 7605a2f8f0063ab39986162fc90e612437c454b6..f261e370e714b9b2f1e51d7d15be4ef628a13636 100644
+--- a/tests/contracts/hcu_source_alignment_targets.json
++++ b/tests/contracts/hcu_source_alignment_targets.json
+@@ -762,6 +762,26 @@
+       "sglang.srt.layers.attention.hybrid_linear_attn_backend.HybridLinearAttnBackend.update_mamba_state_after_mtp_verify",
+       "sglang.srt.mem_cache.kv_cache_configurator.KVCacheConfigurator._handle_max_mamba_cache",
+       "sglang.srt.models.qwen3_5.Qwen3_5GatedDeltaNet.forward"
++    ],
++    "HCU_GDN_ONDEMAND_CHECKPOINT=1": [
++      "sglang.srt.managers.schedule_batch.ScheduleBatch._mamba_radix_cache_v2_req_prepare_for_extend",
++      "sglang.srt.managers.schedule_batch.ScheduleBatch.filter_batch",
++      "sglang.srt.managers.schedule_batch.ScheduleBatch.mamba_lazy_spec_prepare",
++      "sglang.srt.managers.schedule_batch.ScheduleBatch.merge_batch",
++      "sglang.srt.managers.schedule_batch.ScheduleBatch.prepare_for_extend",
++      "sglang.srt.managers.schedule_batch.set_mamba_track_indices_from_reqs",
++      "sglang.srt.managers.scheduler.Scheduler.process_batch_result",
++      "sglang.srt.managers.scheduler.Scheduler.run_batch",
++      "sglang.srt.managers.scheduler.Scheduler.stash_chunked_request",
++      "sglang.srt.managers.scheduler_components.batch_result_processor.SchedulerBatchResultProcessor._mamba_prefix_cache_update",
++      "sglang.srt.managers.scheduler_components.batch_result_processor.SchedulerBatchResultProcessor.process_batch_result_decode",
++      "sglang.srt.managers.scheduler_components.batch_result_processor.SchedulerBatchResultProcessor.process_batch_result_prefill",
++      "sglang.srt.mem_cache.kv_cache_configurator.KVCacheConfigurator._calculate_mamba_ratio",
++      "sglang.srt.mem_cache.memory_pool.HybridReqToTokenPool.__init__",
++      "sglang.srt.mem_cache.memory_pool.HybridReqToTokenPool._alloc_ping_pong_buffer",
++      "sglang.srt.mem_cache.memory_pool.HybridReqToTokenPool.free_mamba_cache",
++      "sglang.srt.mem_cache.unified_cache.components.mamba.MambaComponent.cleanup_after_caching_req",
++      "sglang.srt.mem_cache.unified_cache.components.mamba.MambaComponent.prepare_for_caching_req"
+     ]
+   },
+   "official_sha": "baa9befa381511cd4d56f83980951e5a45fffc6d",
+diff --git a/tests/runtime/qwen_gdn_ondemand_prepare.py b/tests/runtime/qwen_gdn_ondemand_prepare.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c4ffe98b229b998dc1b908766ca9712c2d2b903e
+--- /dev/null
++++ b/tests/runtime/qwen_gdn_ondemand_prepare.py
+@@ -0,0 +1,145 @@
++from types import SimpleNamespace as S
++from unittest import TestCase
++from unittest.mock import Mock, patch
++
++import torch
++from hcu_sglang.mem_cache import gdn_ondemand_prepare as prep
++from hcu_sglang.mem_cache import gdn_ondemand_state as state
++from sglang.srt.layers.attention.mamba.prefill_track_metadata import build_prefill_track_plan
++from sglang.srt.managers.schedule_batch import ReqKvInfo
++from sglang.srt.mem_cache.allocator.mamba import MambaSlotAllocator
++from sglang.srt.mem_cache.memory_pool import HybridReqToTokenPool, ReqToTokenPool
++
++
++class OnDemandPrepareTests(TestCase):
++    def setUp(self):
++        self.pool = HybridReqToTokenPool.__new__(HybridReqToTokenPool)
++        ReqToTokenPool.__init__(self.pool, size=4, max_context_len=1024, device="cpu",
++                                enable_memory_saver=False)
++        self.pool.mamba_allocator = MambaSlotAllocator(8, "cpu")
++        self.pool.mamba_pool = S(log4_enabled=True, replayssm_write_pos=None, device="cpu")
++        self.pool.enable_mamba_extra_buffer = True
++        self.pool.enable_mamba_extra_buffer_lazy = True
++        self.pool.mamba_ping_pong_track_buffer_size = 2
++        self.pool.mamba_initial_tracking_slots = 1
++        self.pool.req_index_to_mamba_index_mapping = torch.zeros(5, dtype=torch.int32)
++        self.pool.req_index_to_mamba_ping_pong_track_buffer_mapping = torch.zeros((5,2), dtype=torch.int64)
++        prep.after_req_pool_init(None,self.pool)
++        self.pool._alloc_ping_pong_buffer = lambda req: prep.around_allocate_tracking(None,self.pool,req)
++        self.tree = S()
++
++    def req(self, start=0, end=0, committed=0, branch=None):
++        req=S(kv=ReqKvInfo(), skip_radix_cache_insert=False, prefix_len=start,
++              extend_end=end, mamba_branching_seqlen=branch)
++        self.pool.alloc([req])
++        req.kv.kv_committed_len=committed
++        return req
++
++    def batch(self,*reqs):
++        return S(reqs=list(reqs),req_to_token_pool=self.pool,device="cpu",tree_cache=self.tree)
++
++    def test_public_allocator_only_charges_one_live_slot_and_reuses_chunk(self):
++        req=self.req()
++        self.assertEqual(self.pool.mamba_allocator.available_size(),7)
++        self.assertEqual(self.pool.mamba_initial_tracking_slots,0)
++        self.assertEqual(req.kv.mamba_ping_pong_track_buffer.tolist(),[-1,-1])
++        self.assertEqual(self.pool.req_index_to_mamba_ping_pong_track_buffer_mapping[req.kv.req_pool_idx].tolist(),[-1,-1])
++        req.kv.kv_allocated_len=64
++        self.pool.alloc([req])
++        self.assertEqual(self.pool.mamba_allocator.available_size(),7)
++
++    def test_prefill_final_and_intermediate_states_use_native_plan(self):
++        reqs=(self.req(0,255),self.req(0,513),self.req(256,769,branch=512),self.req(0,256))
++        batch=self.batch(*reqs)
++        def prepare(batch):
++            rows=[prep.around_prefill_row(None,batch,req) for req in batch.reqs]
++            batch.mamba_prefill_track_mask_cpu=[r.track_mask for r in rows]
++            batch.mamba_track_seqlens_cpu=[r.track_seqlen for r in rows]
++        with patch("sglang.srt.runtime_context.mamba_cache_chunk_size",return_value=64):
++            prep.around_prefill(prepare,batch)
++        leases=batch.mamba_lazy_spec_track_positions_cpu
++        self.assertEqual([l.depth if l else None for l in leases],[None,512,512,256])
++        self.assertEqual(batch.mamba_track_indices.tolist(),[-1]+[l.slot.item() for l in leases[1:]])
++        self.assertEqual(batch.mamba_track_seqlens_cpu,[-1,513,513,256])
++        native=build_prefill_track_plan(batch.mamba_prefill_track_mask_cpu,batch.mamba_track_seqlens_cpu,
++                                        [r.extend_end-r.prefix_len for r in reqs],
++                                        [r.prefix_len for r in reqs],64, mamba2=False)
++        self.assertEqual(list(native.final_rows),[3])
++        self.assertEqual(list(native.h_rows),[1,2])
++
++    def test_absolute_grid_branches_and_nonextractable_chunk(self):
++        for start,end,branch,want in [(0,64,None,None),(64,255,None,None),(64,256,None,256),
++                                    (64,769,128,768),(256,800,512,512),(300,768,None,None),
++                                    (256,256,256,None)]:
++            with self.subTest(start=start,end=end,branch=branch):
++                self.assertEqual(prep.prefill_target(start,end,branch,64),want)
++
++    def test_verify_has_distinct_wave_slots_and_suppresses_inactive_epoch(self):
++        early=self.req(committed=247)
++        near=self.req(committed=248)
++        batch=self.batch(early,near)
++        prep.around_spec_prepare(None,batch,256,4)
++        one=batch.mamba_lazy_spec_track_positions_cpu
++        self.assertIsNone(one[0])
++        self.assertEqual(one[1].depth,256)
++        prep.around_track_indices(None,batch,batch.mamba_lazy_spec_track_positions_cpu)
++        self.assertEqual(batch.mamba_track_indices.tolist(),[-1,one[1].slot.item()])
++        prep.around_run_batch(lambda owner,b:None,S(forward_stream=None),batch)
++        prep.around_spec_prepare(None,batch,256,4)
++        two=batch.mamba_lazy_spec_track_positions_cpu
++        self.assertNotEqual(one[1].slot.item(),two[1].slot.item())
++        self.assertTrue(state.active(near,one[1]))
++        state.discard(two[1])
++        prep.around_track_indices(None,batch,batch.mamba_lazy_spec_track_positions_cpu)
++        self.assertIsNone(batch.mamba_track_indices)
++
++    def test_filter_reorder_and_rollback_only_unsubmitted(self):
++        a,b=self.req(committed=252),self.req(committed=254)
++        batch=self.batch(a,b)
++        prep.around_spec_prepare(None,batch,256,4)
++        old=batch.mamba_lazy_spec_track_positions_cpu
++        prep.around_filter(lambda x:setattr(x,"reqs",[b]),batch)
++        self.assertEqual(batch.mamba_lazy_spec_track_positions_cpu,(old[1],))
++        self.assertFalse(state.active(a,old[0]))
++        self.assertTrue(state.active(b,old[1]))
++        prep.release_unsubmitted(batch)
++        self.assertFalse(state.active(b,old[1]))
++
++    def test_no_boundary_has_no_slot_vector(self):
++        batch=self.batch(self.req(committed=256),self.req(committed=23))
++        with patch.object(state,"reserve") as reserve:
++            prep.around_spec_prepare(None,batch,256,4)
++        reserve.assert_not_called()
++        prep.around_track_indices(None,batch,batch.mamba_lazy_spec_track_positions_cpu)
++        self.assertIsNone(batch.mamba_track_indices)
++
++    def test_overlap_slot_allowance_only_removed_on_target(self):
++        config=S(is_draft_worker=False, hybrid_gdn_config=object())
++        with patch.object(prep,"validate_config") as check:
++            self.assertEqual(prep.around_ratio(lambda c:4,config),3)
++            check.assert_called_once_with(config)
++        config.is_draft_worker=True
++        self.assertEqual(prep.around_ratio(lambda c:4,config),4)
++
++    def test_explicit_slot_cap_still_rejects_unified_memory(self):
++        from sglang.srt import runtime_context
++        from sglang.srt.mem_cache import kv_cache_configurator as configurator
++
++        config = S(is_draft_worker=False, hybrid_gdn_config=object(),
++                   mambaish_config=object(), attn_dp_size=1, model_config=S(context_len=8192))
++        config._calculate_mamba_ratio = lambda: prep.around_ratio(lambda _: 4, config)
++        schedule = S(max_mamba_cache_size=192, max_running_requests=48)
++        with patch.object(configurator, "get_schedule", return_value=schedule), patch.object(
++            runtime_context, "get_memory", return_value=S(enable_unified_memory=True)
++        ):
++            with self.assertRaisesRegex(ValueError, "static Mamba slot pool"):
++                configurator.KVCacheConfigurator.resolve_max_num_reqs(config, token_capacity=255296)
++
++    def test_pool_with_nonidentity_translation_cannot_enable_tracking(self):
++        for table, fusable in ((torch.tensor([0, 2, 1]), True), (None, False)):
++            with self.subTest(has_table=table is not None, fusable=fusable):
++                pool = S(mamba_pool=S(log4_enabled=True), mamba_v2p_table=table,
++                         mamba_translate_is_fusable=fusable)
++                with self.assertRaisesRegex(ValueError, "static Mamba slot pool"):
++                    prep.after_req_pool_init(None, pool)
++                self.assertFalse(hasattr(pool, "hcu_gdn_ondemand"))
+diff --git a/tests/test_gdn_ondemand_ownership.py b/tests/test_gdn_ondemand_ownership.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..114989a0f23597b73031d816f878060a552fc65e
+--- /dev/null
++++ b/tests/test_gdn_ondemand_ownership.py
+@@ -0,0 +1,162 @@
++import unittest
++from types import SimpleNamespace as NS
++from unittest.mock import Mock, patch
++
++from hcu_sglang.mem_cache import gdn_ondemand_state as state
++
++
++class Allocator:
++    def __init__(self, n=3):
++        self.available = list(range(1, n+1))
++        self.held = set()
++
++    def alloc(self, n):
++        assert n == 1
++        if not self.available:
++            return None
++        value = self.available.pop(0)
++        self.held.add(value)
++        return [value]
++
++    def free(self, slot):
++        value, = slot
++        self.held.remove(value)
++        self.available.append(value)
++
++
++def pending_rows(*values):
++    return NS(mamba_lazy_spec_track_positions_cpu=values)
++
++
++class OwnershipTests(unittest.TestCase):
++    def setUp(self):
++        state._counts.clear()
++        self.pool = NS(mamba_allocator=Allocator(), mamba_pool=NS(device="cpu"))
++        self.stream = Mock()
++        self.tree = Mock()
++        self.req = self.new_request()
++        self.abort = patch.object(state,"aborting",return_value=False)
++        self.abort.start()
++        self.addCleanup(self.abort.stop)
++        self.ctx = state.scheduled(self.stream)
++        self.ctx.__enter__()
++        self.addCleanup(self.ctx.__exit__, None, None, None)
++        self.component = NS(int8_ckpt_pool=None,cache=NS(req_to_token_pool=self.pool))
++
++    def new_request(self):
++        req = NS(kv=NS(cache_protected_len=0), skip_radix_cache_insert=False,
++                 is_retracted=False, finished=lambda:False, owned_kv_len=lambda:4096,
++                 refresh_fill_ids=Mock(), extend_end=512)
++        state.begin(req)
++        return req
++
++    def reserve(self, depth=256, req=None, phase="verify"):
++        return state.reserve(self.pool,req or self.req,depth,phase,tree_cache=self.tree)
++
++    def write(self, req, lease, duplicate=False, reject=False):
++        state.ready(req,lease)
++        insert = NS(mamba_value=None)
++        self.assertEqual(state.around_prepare(None,self.component,req,insert,lease.depth,False),lease.depth)
++        self.assertIs(insert.mamba_value,lease.slot)
++        result = None if reject else NS(mamba_exist=duplicate)
++        state.around_cleanup(None,self.component,req,False,insert_result=result,insert_params=insert)
++
++    def test_independent_overlap_no_cross_followed_by_cross(self):
++        a = self.reserve()
++        b = self.reserve()
++        self.assertIsNot(a.slot,b.slot)
++        proc = NS(_mamba_check_track_boundary=lambda *args: (False,0))
++        state.around_update(None,proc,self.req,pending_rows(a),object(),0)
++        self.assertNotIn(a,a.epoch.leases)
++        self.assertIn(b,b.epoch.leases)
++        self.write(self.req,b)
++        self.assertEqual(self.pool.mamba_allocator.held,set(b.slot))
++        self.assertEqual(state.counters()["outstanding_leases"],0)
++
++    def test_two_requests_share_node_without_overwrite_or_double_free(self):
++        r2 = self.new_request()
++        a,b = self.reserve(),self.reserve(req=r2)
++        self.write(self.req,a)
++        self.write(r2,b,duplicate=True)
++        self.stream.synchronize.assert_called_once()
++        self.assertEqual(self.pool.mamba_allocator.held,set(a.slot))
++        self.assertEqual((state.counters()["tree_inserted"],state.counters()["duplicate"]),(1,1))
++        state.discard(b)
++
++    def test_abort_reuse_epoch_does_not_publish_previous_row(self):
++        old = self.reserve()
++        state.close_epoch(self.pool,self.req)
++        state.begin(self.req)
++        current = self.reserve()
++        self.assertFalse(state.active(self.req,old))
++        proc = Mock()
++        state.around_update(None,proc,self.req,pending_rows(old),None,0)
++        proc._mamba_check_track_boundary.assert_not_called()
++        self.assertIn(current,current.epoch.leases)
++        self.assertEqual(state.counters()["epoch_cancelled"],1)
++
++    def test_declined_insert_and_admission_miss(self):
++        a=self.reserve()
++        self.write(self.req,a,reject=True)
++        self.assertEqual(self.pool.mamba_allocator.held,set())
++        self.pool.mamba_allocator=Allocator(1)
++        b=self.reserve()
++        with patch.object(state,"evict_checkpoint") as evict:
++            self.assertIsNone(self.reserve())
++            evict.assert_called_once_with(self.tree)
++        self.assertIn(b,b.epoch.leases)
++        self.assertEqual(state.counters()["allocation_miss"],1)
++
++    def test_valid_eviction_retries_without_stealing_pending(self):
++        self.pool.mamba_allocator=Allocator(2)
++        published = self.reserve()
++        self.write(self.req,published)
++        pending = self.reserve()
++        with patch.object(state,"evict_checkpoint",side_effect=lambda tree:self.pool.mamba_allocator.free(published.slot)):
++            acquired=self.reserve()
++        self.assertEqual(acquired.slot,published.slot)
++        self.assertNotEqual(acquired.slot,pending.slot)
++        self.assertEqual(state.counters()["eviction_recovered"],1)
++        self.assertEqual(state.counters()["outstanding_leases"],2)
++
++    def test_result_must_match_depth_and_committed_tokens(self):
++        proc = Mock()
++        proc._mamba_check_track_boundary.return_value=True,256
++        for i,depth in enumerate((512,256)):
++            lease=self.reserve(depth)
++            self.req.owned_kv_len=lambda:255
++            state.around_update(None,proc,self.req,pending_rows(lease),None,0)
++            self.assertNotIn(lease,lease.epoch.leases)
++        proc.tree_cache.checkpoint.assert_not_called()
++        self.req.owned_kv_len=lambda:256
++        lease=self.reserve()
++        state.around_update(None,proc,self.req,pending_rows(lease),None,0)
++        proc.tree_cache.checkpoint.assert_called_once_with(self.req,up_to=256)
++        self.assertIs(self.req._gdn_checkpoint_epoch.ready,lease)
++
++    def test_chunk_stash_selects_only_materialized_prefill(self):
++        a=self.reserve(256,phase="prefill")
++        b=self.reserve(512,phase="verify")
++        native=Mock()
++        state.around_stash(native,NS(forward_stream=self.stream),self.req)
++        self.assertIsNone(self.req._gdn_checkpoint_epoch.ready)
++        state.launched((a,))
++        state.around_stash(native,NS(forward_stream=self.stream),self.req)
++        self.assertIs(self.req._gdn_checkpoint_epoch.ready,a)
++        self.assertEqual(b.epoch.leases[b],"reserved")
++
++    def test_stopped_row_does_not_transfer_uncovered_boundary(self):
++        lease=self.reserve()
++        state.ready(self.req,lease)
++        params=NS(mamba_value=None)
++        self.assertEqual(state.around_prepare(None,self.component,self.req,params,255,True),0)
++        self.assertIsNone(params.mamba_value)
++        self.pool.free_mamba_cache=lambda req:state.close_epoch(self.pool,req)
++        state.around_cleanup(None,self.component,self.req,True,insert_params=params)
++        self.assertEqual(self.pool.mamba_allocator.held,set())
++
++    def test_feature_off_preserves_upstream_paths(self):
++        req=NS()
++        orig=Mock(return_value=117)
++        self.assertEqual(state.around_prepare(orig,self.component,req,None,15,False),117)
++        self.assertEqual(state.around_free(orig,self.pool,req),117)

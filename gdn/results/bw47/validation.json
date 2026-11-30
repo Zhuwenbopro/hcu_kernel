@@ -1,0 +1,5575 @@
+{
+  "A": {
+    "service_error_audit": {
+      "counts": {
+        "1": 22,
+        "2": 27,
+        "3": 35,
+        "4": 27,
+        "5": 33,
+        "6": 36,
+        "7": 34,
+        "8": 35,
+        "9": 42,
+        "10": 43,
+        "11": 42,
+        "12": 43,
+        "13": 52,
+        "14": 47,
+        "15": 55,
+        "16": 50,
+        "17": 58,
+        "18": 56,
+        "19": 61,
+        "20": 61,
+        "21": 65,
+        "22": 63,
+        "23": 70,
+        "24": 67,
+        "25": 74,
+        "26": 69,
+        "27": 76,
+        "28": 76,
+        "29": 81,
+        "30": 75,
+        "31": 90,
+        "32": 80,
+        "33": 87,
+        "34": 92,
+        "35": 91,
+        "36": 92,
+        "37": 97,
+        "38": 96,
+        "39": 99,
+        "40": 95,
+        "41": 105,
+        "42": 107,
+        "43": 109,
+        "44": 105,
+        "45": 112,
+        "46": 115,
+        "47": 117,
+        "48": 106
+      },
+      "issues": [],
+      "all_cases_covered": true
+    },
+    "physical_vram_bytes_range": {
+      "0000:9f:00.0": {
+        "min": 55160668160,
+        "median": 56006041600,
+        "max": 56115138560,
+        "samples": 685
+      },
+      "0000:56:00.0": {
+        "min": 54973829120,
+        "median": 55819202560,
+        "max": 55928299520,
+        "samples": 685
+      }
+    },
+    "memory_per_batch": [
+      {
+        "batch": 1,
+        "full_batch_log_samples": 8,
+        "full_batch_active_min": 3,
+        "full_batch_active_median": 3.0,
+        "full_batch_active_max": 3,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 3.0,
+              "max": 3.0,
+              "samples": 6
+            },
+            "mamba_evictable_tokens": {
+              "min": 66.0,
+              "median": 66.0,
+              "max": 66.0,
+              "samples": 6
+            },
+            "mamba_available_tokens": {
+              "min": 123.0,
+              "median": 123.0,
+              "max": 126.0,
+              "samples": 6
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 3.0,
+                "median": 3.0,
+                "max": 3.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 66.0,
+                "median": 66.0,
+                "max": 66.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 123.0,
+                "median": 123.0,
+                "max": 123.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55160741888,
+        "0000:56:00.0_vram_used_peak_bytes": 54973902848
+      },
+      {
+        "batch": 2,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 6,
+        "full_batch_active_median": 6.0,
+        "full_batch_active_max": 6,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 6.0,
+              "max": 6.0,
+              "samples": 6
+            },
+            "mamba_evictable_tokens": {
+              "min": 68.0,
+              "median": 68.0,
+              "max": 70.0,
+              "samples": 6
+            },
+            "mamba_available_tokens": {
+              "min": 118.0,
+              "median": 118.0,
+              "max": 124.0,
+              "samples": 6
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 6.0,
+                "median": 6.0,
+                "max": 6.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 68.0,
+                "median": 68.0,
+                "max": 68.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 118.0,
+                "median": 118.0,
+                "max": 118.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55429177344,
+        "0000:56:00.0_vram_used_peak_bytes": 55242338304
+      },
+      {
+        "batch": 3,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 9,
+        "full_batch_active_median": 9.0,
+        "full_batch_active_max": 9,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 9.0,
+              "max": 9.0,
+              "samples": 6
+            },
+            "mamba_evictable_tokens": {
+              "min": 72.0,
+              "median": 72.0,
+              "max": 76.0,
+              "samples": 6
+            },
+            "mamba_available_tokens": {
+              "min": 111.0,
+              "median": 111.0,
+              "max": 120.0,
+              "samples": 6
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 9.0,
+                "median": 9.0,
+                "max": 9.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 72.0,
+                "median": 72.0,
+                "max": 72.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 111.0,
+                "median": 111.0,
+                "max": 111.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55999610880,
+        "0000:56:00.0_vram_used_peak_bytes": 55812771840
+      },
+      {
+        "batch": 4,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 12,
+        "full_batch_active_median": 12.0,
+        "full_batch_active_max": 12,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 7.5,
+              "max": 12.0,
+              "samples": 6
+            },
+            "mamba_evictable_tokens": {
+              "min": 78.0,
+              "median": 78.0,
+              "max": 84.0,
+              "samples": 6
+            },
+            "mamba_available_tokens": {
+              "min": 102.0,
+              "median": 103.5,
+              "max": 114.0,
+              "samples": 6
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 12.0,
+                "median": 12.0,
+                "max": 12.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 78.0,
+                "median": 78.0,
+                "max": 78.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 102.0,
+                "median": 102.0,
+                "max": 102.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55999610880,
+        "0000:56:00.0_vram_used_peak_bytes": 55812771840
+      },
+      {
+        "batch": 5,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 15,
+        "full_batch_active_median": 15.0,
+        "full_batch_active_max": 16,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 15.0,
+              "max": 16.0,
+              "samples": 7
+            },
+            "mamba_evictable_tokens": {
+              "min": 86.0,
+              "median": 86.0,
+              "max": 92.0,
+              "samples": 7
+            },
+            "mamba_available_tokens": {
+              "min": 90.0,
+              "median": 91.0,
+              "max": 106.0,
+              "samples": 7
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 15.0,
+                "median": 15.0,
+                "max": 16.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 86.0,
+                "median": 86.0,
+                "max": 86.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 90.0,
+                "median": 91.0,
+                "max": 91.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55999627264,
+        "0000:56:00.0_vram_used_peak_bytes": 55812788224
+      },
+      {
+        "batch": 6,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 18,
+        "full_batch_active_median": 18,
+        "full_batch_active_max": 18,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 10.5,
+              "max": 18.0,
+              "samples": 8
+            },
+            "mamba_evictable_tokens": {
+              "min": 96.0,
+              "median": 96.0,
+              "max": 106.0,
+              "samples": 8
+            },
+            "mamba_available_tokens": {
+              "min": 78.0,
+              "median": 80.5,
+              "max": 96.0,
+              "samples": 8
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 18.0,
+                "median": 18.0,
+                "max": 18.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 96.0,
+                "median": 96.0,
+                "max": 96.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 78.0,
+                "median": 78.0,
+                "max": 78.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55999688704,
+        "0000:56:00.0_vram_used_peak_bytes": 55812849664
+      },
+      {
+        "batch": 7,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 21,
+        "full_batch_active_median": 21.0,
+        "full_batch_active_max": 21,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 17.0,
+              "max": 21.0,
+              "samples": 8
+            },
+            "mamba_evictable_tokens": {
+              "min": 108.0,
+              "median": 108.0,
+              "max": 118.0,
+              "samples": 8
+            },
+            "mamba_available_tokens": {
+              "min": 63.0,
+              "median": 65.5,
+              "max": 84.0,
+              "samples": 8
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 21.0,
+                "median": 21.0,
+                "max": 21.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 108.0,
+                "median": 108.0,
+                "max": 108.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 63.0,
+                "median": 63.0,
+                "max": 63.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55999754240,
+        "0000:56:00.0_vram_used_peak_bytes": 55812915200
+      },
+      {
+        "batch": 8,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 24,
+        "full_batch_active_median": 24.0,
+        "full_batch_active_max": 25,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 19.0,
+              "max": 24.0,
+              "samples": 7
+            },
+            "mamba_evictable_tokens": {
+              "min": 122.0,
+              "median": 122.0,
+              "max": 134.0,
+              "samples": 7
+            },
+            "mamba_available_tokens": {
+              "min": 46.0,
+              "median": 51.0,
+              "max": 70.0,
+              "samples": 7
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 24.0,
+                "median": 24.0,
+                "max": 24.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 122.0,
+                "median": 122.0,
+                "max": 122.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 46.0,
+                "median": 46.0,
+                "max": 46.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55999819776,
+        "0000:56:00.0_vram_used_peak_bytes": 55812980736
+      },
+      {
+        "batch": 9,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 27,
+        "full_batch_active_median": 27.0,
+        "full_batch_active_max": 29,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 20.0,
+              "max": 29.0,
+              "samples": 8
+            },
+            "mamba_evictable_tokens": {
+              "min": 138.0,
+              "median": 138.0,
+              "max": 154.0,
+              "samples": 8
+            },
+            "mamba_available_tokens": {
+              "min": 25.0,
+              "median": 31.0,
+              "max": 54.0,
+              "samples": 8
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 27.0,
+                "median": 27.0,
+                "max": 29.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 138.0,
+                "median": 138.0,
+                "max": 138.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 25.0,
+                "median": 27.0,
+                "max": 27.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56001925120,
+        "0000:56:00.0_vram_used_peak_bytes": 55815086080
+      },
+      {
+        "batch": 10,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 30,
+        "full_batch_active_median": 30.0,
+        "full_batch_active_max": 30,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 19.0,
+              "max": 30.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 84.0,
+              "median": 95.0,
+              "max": 156.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 36.0,
+              "median": 78.0,
+              "max": 88.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 30.0,
+                "median": 30.0,
+                "max": 30.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 84.0,
+                "median": 85.0,
+                "max": 86.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 76.0,
+                "median": 77.0,
+                "max": 78.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56001855488,
+        "0000:56:00.0_vram_used_peak_bytes": 55815016448
+      },
+      {
+        "batch": 11,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 33,
+        "full_batch_active_median": 33.0,
+        "full_batch_active_max": 34,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 27.5,
+              "max": 34.0,
+              "samples": 8
+            },
+            "mamba_evictable_tokens": {
+              "min": 82.0,
+              "median": 87.0,
+              "max": 103.0,
+              "samples": 8
+            },
+            "mamba_available_tokens": {
+              "min": 75.0,
+              "median": 78.5,
+              "max": 89.0,
+              "samples": 8
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 33.0,
+                "median": 33.0,
+                "max": 34.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 82.0,
+                "median": 83.0,
+                "max": 84.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 75.0,
+                "median": 75.5,
+                "max": 77.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56001925120,
+        "0000:56:00.0_vram_used_peak_bytes": 55815086080
+      },
+      {
+        "batch": 12,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 36,
+        "full_batch_active_median": 36,
+        "full_batch_active_max": 37,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 36.0,
+              "max": 37.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 80.0,
+              "median": 84.0,
+              "max": 102.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 72.0,
+              "median": 76.0,
+              "max": 90.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 36.0,
+                "median": 36.0,
+                "max": 37.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 80.0,
+                "median": 81.0,
+                "max": 82.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 73.0,
+                "median": 75.0,
+                "max": 76.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56001925120,
+        "0000:56:00.0_vram_used_peak_bytes": 55815086080
+      },
+      {
+        "batch": 13,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 39,
+        "full_batch_active_median": 39.0,
+        "full_batch_active_max": 39,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 39.0,
+              "max": 39.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 77.0,
+              "median": 82.0,
+              "max": 102.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 71.0,
+              "median": 76.0,
+              "max": 90.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 39.0,
+                "median": 39.0,
+                "max": 39.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 77.0,
+                "median": 79.0,
+                "max": 81.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 72.0,
+                "median": 74.0,
+                "max": 76.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56001855488,
+        "0000:56:00.0_vram_used_peak_bytes": 55815016448
+      },
+      {
+        "batch": 14,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 42,
+        "full_batch_active_median": 42,
+        "full_batch_active_max": 44,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 42.0,
+              "max": 44.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 74.0,
+              "median": 80.0,
+              "max": 102.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 70.0,
+              "median": 74.0,
+              "max": 90.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 42.0,
+                "median": 42.0,
+                "max": 44.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 74.0,
+                "median": 77.0,
+                "max": 80.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 70.0,
+                "median": 72.0,
+                "max": 74.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56001855488,
+        "0000:56:00.0_vram_used_peak_bytes": 55815016448
+      },
+      {
+        "batch": 15,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 45,
+        "full_batch_active_median": 45.0,
+        "full_batch_active_max": 47,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 36.5,
+              "max": 47.0,
+              "samples": 10
+            },
+            "mamba_evictable_tokens": {
+              "min": 73.0,
+              "median": 83.0,
+              "max": 102.0,
+              "samples": 10
+            },
+            "mamba_available_tokens": {
+              "min": 68.0,
+              "median": 75.0,
+              "max": 90.0,
+              "samples": 10
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 45.0,
+                "median": 45.0,
+                "max": 47.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 73.0,
+                "median": 75.5,
+                "max": 77.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 68.0,
+                "median": 71.5,
+                "max": 74.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56003964928,
+        "0000:56:00.0_vram_used_peak_bytes": 55817125888
+      },
+      {
+        "batch": 16,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 48,
+        "full_batch_active_median": 48,
+        "full_batch_active_max": 48,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 39.5,
+              "max": 48.0,
+              "samples": 10
+            },
+            "mamba_evictable_tokens": {
+              "min": 72.0,
+              "median": 81.0,
+              "max": 102.0,
+              "samples": 10
+            },
+            "mamba_available_tokens": {
+              "min": 68.0,
+              "median": 73.5,
+              "max": 90.0,
+              "samples": 10
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 48.0,
+                "median": 48.0,
+                "max": 48.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 72.0,
+                "median": 74.0,
+                "max": 76.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 68.0,
+                "median": 70.0,
+                "max": 72.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56003997696,
+        "0000:56:00.0_vram_used_peak_bytes": 55817158656
+      },
+      {
+        "batch": 17,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 51,
+        "full_batch_active_median": 51,
+        "full_batch_active_max": 51,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 51.0,
+              "max": 51.0,
+              "samples": 11
+            },
+            "mamba_evictable_tokens": {
+              "min": 68.0,
+              "median": 74.0,
+              "max": 102.0,
+              "samples": 11
+            },
+            "mamba_available_tokens": {
+              "min": 67.0,
+              "median": 73.0,
+              "max": 90.0,
+              "samples": 11
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 51.0,
+                "median": 51.0,
+                "max": 51.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 68.0,
+                "median": 72.0,
+                "max": 74.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 67.0,
+                "median": 69.0,
+                "max": 73.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56004050944,
+        "0000:56:00.0_vram_used_peak_bytes": 55817211904
+      },
+      {
+        "batch": 18,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 54,
+        "full_batch_active_median": 54.0,
+        "full_batch_active_max": 55,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 54.0,
+              "max": 55.0,
+              "samples": 11
+            },
+            "mamba_evictable_tokens": {
+              "min": 66.0,
+              "median": 73.0,
+              "max": 102.0,
+              "samples": 11
+            },
+            "mamba_available_tokens": {
+              "min": 65.0,
+              "median": 72.0,
+              "max": 90.0,
+              "samples": 11
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 54.0,
+                "median": 54.0,
+                "max": 55.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 66.0,
+                "median": 69.0,
+                "max": 72.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 66.0,
+                "median": 69.0,
+                "max": 72.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56004005888,
+        "0000:56:00.0_vram_used_peak_bytes": 55817166848
+      },
+      {
+        "batch": 19,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 57,
+        "full_batch_active_median": 57,
+        "full_batch_active_max": 57,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 49.0,
+              "max": 57.0,
+              "samples": 11
+            },
+            "mamba_evictable_tokens": {
+              "min": 66.0,
+              "median": 76.0,
+              "max": 102.0,
+              "samples": 11
+            },
+            "mamba_available_tokens": {
+              "min": 64.0,
+              "median": 69.0,
+              "max": 90.0,
+              "samples": 11
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 57.0,
+                "median": 57.0,
+                "max": 57.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 66.0,
+                "median": 68.0,
+                "max": 71.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 64.0,
+                "median": 67.0,
+                "max": 69.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56003952640,
+        "0000:56:00.0_vram_used_peak_bytes": 55817113600
+      },
+      {
+        "batch": 20,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 60,
+        "full_batch_active_median": 60,
+        "full_batch_active_max": 61,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 54.5,
+              "max": 61.0,
+              "samples": 12
+            },
+            "mamba_evictable_tokens": {
+              "min": 62.0,
+              "median": 73.0,
+              "max": 102.0,
+              "samples": 12
+            },
+            "mamba_available_tokens": {
+              "min": 62.0,
+              "median": 69.0,
+              "max": 90.0,
+              "samples": 12
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 60.0,
+                "median": 60.0,
+                "max": 61.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 62.0,
+                "median": 65.0,
+                "max": 70.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 62.0,
+                "median": 66.5,
+                "max": 70.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56003952640,
+        "0000:56:00.0_vram_used_peak_bytes": 55817113600
+      },
+      {
+        "batch": 21,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 63,
+        "full_batch_active_median": 63.0,
+        "full_batch_active_max": 66,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 54.5,
+              "max": 66.0,
+              "samples": 12
+            },
+            "mamba_evictable_tokens": {
+              "min": 60.0,
+              "median": 72.5,
+              "max": 102.0,
+              "samples": 12
+            },
+            "mamba_available_tokens": {
+              "min": 61.0,
+              "median": 69.0,
+              "max": 90.0,
+              "samples": 12
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 63.0,
+                "median": 63.0,
+                "max": 66.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 60.0,
+                "median": 64.0,
+                "max": 67.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 62.0,
+                "median": 64.0,
+                "max": 69.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56003952640,
+        "0000:56:00.0_vram_used_peak_bytes": 55817113600
+      },
+      {
+        "batch": 22,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 66,
+        "full_batch_active_median": 66.0,
+        "full_batch_active_max": 67,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 60.5,
+              "max": 67.0,
+              "samples": 12
+            },
+            "mamba_evictable_tokens": {
+              "min": 58.0,
+              "median": 69.0,
+              "max": 102.0,
+              "samples": 12
+            },
+            "mamba_available_tokens": {
+              "min": 60.0,
+              "median": 66.5,
+              "max": 90.0,
+              "samples": 12
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 66.0,
+                "median": 66.0,
+                "max": 67.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 58.0,
+                "median": 62.0,
+                "max": 66.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 60.0,
+                "median": 64.0,
+                "max": 68.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56003952640,
+        "0000:56:00.0_vram_used_peak_bytes": 55817113600
+      },
+      {
+        "batch": 23,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 69,
+        "full_batch_active_median": 69.0,
+        "full_batch_active_max": 72,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 61.0,
+              "max": 72.0,
+              "samples": 13
+            },
+            "mamba_evictable_tokens": {
+              "min": 56.0,
+              "median": 68.0,
+              "max": 102.0,
+              "samples": 13
+            },
+            "mamba_available_tokens": {
+              "min": 59.0,
+              "median": 67.0,
+              "max": 90.0,
+              "samples": 13
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 69.0,
+                "median": 69.0,
+                "max": 72.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 56.0,
+                "median": 59.5,
+                "max": 64.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 59.0,
+                "median": 62.5,
+                "max": 67.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56003899392,
+        "0000:56:00.0_vram_used_peak_bytes": 55817060352
+      },
+      {
+        "batch": 24,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 72,
+        "full_batch_active_median": 72.0,
+        "full_batch_active_max": 73,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 72.0,
+              "max": 73.0,
+              "samples": 13
+            },
+            "mamba_evictable_tokens": {
+              "min": 54.0,
+              "median": 62.0,
+              "max": 102.0,
+              "samples": 13
+            },
+            "mamba_available_tokens": {
+              "min": 58.0,
+              "median": 65.0,
+              "max": 90.0,
+              "samples": 13
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 72.0,
+                "median": 72.0,
+                "max": 73.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 54.0,
+                "median": 57.5,
+                "max": 62.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 58.0,
+                "median": 62.5,
+                "max": 66.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56003899392,
+        "0000:56:00.0_vram_used_peak_bytes": 55817060352
+      },
+      {
+        "batch": 25,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 75,
+        "full_batch_active_median": 75.0,
+        "full_batch_active_max": 76,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 75.0,
+              "max": 76.0,
+              "samples": 13
+            },
+            "mamba_evictable_tokens": {
+              "min": 52.0,
+              "median": 60.0,
+              "max": 102.0,
+              "samples": 13
+            },
+            "mamba_available_tokens": {
+              "min": 57.0,
+              "median": 64.0,
+              "max": 90.0,
+              "samples": 13
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 75.0,
+                "median": 75.0,
+                "max": 76.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 52.0,
+                "median": 55.5,
+                "max": 60.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 57.0,
+                "median": 61.5,
+                "max": 65.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56005996544,
+        "0000:56:00.0_vram_used_peak_bytes": 55819157504
+      },
+      {
+        "batch": 26,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 78,
+        "full_batch_active_median": 78.0,
+        "full_batch_active_max": 83,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 73.0,
+              "max": 83.0,
+              "samples": 13
+            },
+            "mamba_evictable_tokens": {
+              "min": 50.0,
+              "median": 62.0,
+              "max": 102.0,
+              "samples": 13
+            },
+            "mamba_available_tokens": {
+              "min": 52.0,
+              "median": 64.0,
+              "max": 90.0,
+              "samples": 13
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 78.0,
+                "median": 78.0,
+                "max": 83.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 50.0,
+                "median": 55.0,
+                "max": 58.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 52.0,
+                "median": 59.0,
+                "max": 64.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56006041600,
+        "0000:56:00.0_vram_used_peak_bytes": 55819202560
+      },
+      {
+        "batch": 27,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 81,
+        "full_batch_active_median": 81.0,
+        "full_batch_active_max": 84,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 71.0,
+              "max": 84.0,
+              "samples": 14
+            },
+            "mamba_evictable_tokens": {
+              "min": 48.0,
+              "median": 63.0,
+              "max": 101.0,
+              "samples": 14
+            },
+            "mamba_available_tokens": {
+              "min": 53.0,
+              "median": 63.0,
+              "max": 91.0,
+              "samples": 14
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 81.0,
+                "median": 81.0,
+                "max": 84.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 48.0,
+                "median": 51.5,
+                "max": 56.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 55.0,
+                "median": 59.0,
+                "max": 63.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56006094848,
+        "0000:56:00.0_vram_used_peak_bytes": 55819255808
+      },
+      {
+        "batch": 28,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 84,
+        "full_batch_active_median": 84.0,
+        "full_batch_active_max": 84,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 73.0,
+              "max": 84.0,
+              "samples": 15
+            },
+            "mamba_evictable_tokens": {
+              "min": 46.0,
+              "median": 62.0,
+              "max": 100.0,
+              "samples": 15
+            },
+            "mamba_available_tokens": {
+              "min": 52.0,
+              "median": 62.0,
+              "max": 92.0,
+              "samples": 15
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 84.0,
+                "median": 84.0,
+                "max": 84.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 46.0,
+                "median": 50.0,
+                "max": 56.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 52.0,
+                "median": 58.0,
+                "max": 62.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56006094848,
+        "0000:56:00.0_vram_used_peak_bytes": 55819255808
+      },
+      {
+        "batch": 29,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 87,
+        "full_batch_active_median": 87,
+        "full_batch_active_max": 88,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 80.0,
+              "max": 88.0,
+              "samples": 14
+            },
+            "mamba_evictable_tokens": {
+              "min": 42.0,
+              "median": 58.0,
+              "max": 102.0,
+              "samples": 14
+            },
+            "mamba_available_tokens": {
+              "min": 51.0,
+              "median": 62.0,
+              "max": 90.0,
+              "samples": 14
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 87.0,
+                "median": 87.0,
+                "max": 88.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 42.0,
+                "median": 48.0,
+                "max": 54.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 51.0,
+                "median": 57.0,
+                "max": 63.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56006094848,
+        "0000:56:00.0_vram_used_peak_bytes": 55819255808
+      },
+      {
+        "batch": 30,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 90,
+        "full_batch_active_median": 90,
+        "full_batch_active_max": 91,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 80.0,
+              "max": 91.0,
+              "samples": 14
+            },
+            "mamba_evictable_tokens": {
+              "min": 43.0,
+              "median": 58.0,
+              "max": 100.0,
+              "samples": 14
+            },
+            "mamba_available_tokens": {
+              "min": 50.0,
+              "median": 58.0,
+              "max": 92.0,
+              "samples": 14
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 90.0,
+                "median": 90.0,
+                "max": 91.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 43.0,
+                "median": 47.0,
+                "max": 52.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 50.0,
+                "median": 54.5,
+                "max": 58.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56006103040,
+        "0000:56:00.0_vram_used_peak_bytes": 55819264000
+      },
+      {
+        "batch": 31,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 93,
+        "full_batch_active_median": 93,
+        "full_batch_active_max": 97,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 61.0,
+              "max": 97.0,
+              "samples": 17
+            },
+            "mamba_evictable_tokens": {
+              "min": 41.0,
+              "median": 68.0,
+              "max": 100.0,
+              "samples": 17
+            },
+            "mamba_available_tokens": {
+              "min": 49.0,
+              "median": 63.0,
+              "max": 92.0,
+              "samples": 17
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 93.0,
+                "median": 93.0,
+                "max": 97.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 41.0,
+                "median": 46.0,
+                "max": 50.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 49.0,
+                "median": 53.0,
+                "max": 58.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56006103040,
+        "0000:56:00.0_vram_used_peak_bytes": 55819264000
+      },
+      {
+        "batch": 32,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 96,
+        "full_batch_active_median": 96.0,
+        "full_batch_active_max": 96,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 85.0,
+              "max": 96.0,
+              "samples": 15
+            },
+            "mamba_evictable_tokens": {
+              "min": 38.0,
+              "median": 56.0,
+              "max": 100.0,
+              "samples": 15
+            },
+            "mamba_available_tokens": {
+              "min": 48.0,
+              "median": 58.0,
+              "max": 92.0,
+              "samples": 15
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 96.0,
+                "median": 96.0,
+                "max": 96.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 38.0,
+                "median": 43.0,
+                "max": 48.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 48.0,
+                "median": 53.0,
+                "max": 58.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56006008832,
+        "0000:56:00.0_vram_used_peak_bytes": 55819169792
+      },
+      {
+        "batch": 33,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 99,
+        "full_batch_active_median": 99,
+        "full_batch_active_max": 101,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 99.0,
+              "max": 101.0,
+              "samples": 17
+            },
+            "mamba_evictable_tokens": {
+              "min": 35.0,
+              "median": 46.0,
+              "max": 100.0,
+              "samples": 17
+            },
+            "mamba_available_tokens": {
+              "min": 47.0,
+              "median": 55.0,
+              "max": 92.0,
+              "samples": 17
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 99.0,
+                "median": 99.0,
+                "max": 101.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 35.0,
+                "median": 40.5,
+                "max": 46.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 47.0,
+                "median": 51.5,
+                "max": 58.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 34,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 102,
+        "full_batch_active_median": 102.0,
+        "full_batch_active_max": 110,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 96.5,
+              "max": 110.0,
+              "samples": 16
+            },
+            "mamba_evictable_tokens": {
+              "min": 34.0,
+              "median": 48.0,
+              "max": 100.0,
+              "samples": 16
+            },
+            "mamba_available_tokens": {
+              "min": 40.0,
+              "median": 56.0,
+              "max": 92.0,
+              "samples": 16
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 102.0,
+                "median": 102.0,
+                "max": 110.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 34.0,
+                "median": 39.0,
+                "max": 44.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 40.0,
+                "median": 51.0,
+                "max": 56.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 35,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 105,
+        "full_batch_active_median": 105.0,
+        "full_batch_active_max": 107,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 96.5,
+              "max": 107.0,
+              "samples": 16
+            },
+            "mamba_evictable_tokens": {
+              "min": 32.0,
+              "median": 49.0,
+              "max": 100.0,
+              "samples": 16
+            },
+            "mamba_available_tokens": {
+              "min": 43.0,
+              "median": 53.0,
+              "max": 92.0,
+              "samples": 16
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 105.0,
+                "median": 105.0,
+                "max": 107.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 32.0,
+                "median": 38.0,
+                "max": 42.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 45.0,
+                "median": 49.0,
+                "max": 55.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 36,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 108,
+        "full_batch_active_median": 108,
+        "full_batch_active_max": 110,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 100.0,
+              "max": 110.0,
+              "samples": 17
+            },
+            "mamba_evictable_tokens": {
+              "min": 30.0,
+              "median": 46.0,
+              "max": 100.0,
+              "samples": 17
+            },
+            "mamba_available_tokens": {
+              "min": 42.0,
+              "median": 53.0,
+              "max": 92.0,
+              "samples": 17
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 108.0,
+                "median": 108.5,
+                "max": 110.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 30.0,
+                "median": 35.5,
+                "max": 42.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 42.0,
+                "median": 47.0,
+                "max": 54.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 37,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 111,
+        "full_batch_active_median": 111.0,
+        "full_batch_active_max": 117,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 91.0,
+              "max": 117.0,
+              "samples": 17
+            },
+            "mamba_evictable_tokens": {
+              "min": 27.0,
+              "median": 52.0,
+              "max": 100.0,
+              "samples": 17
+            },
+            "mamba_available_tokens": {
+              "min": 41.0,
+              "median": 54.0,
+              "max": 92.0,
+              "samples": 17
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 111.0,
+                "median": 111.0,
+                "max": 117.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 27.0,
+                "median": 34.0,
+                "max": 38.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 43.0,
+                "median": 45.0,
+                "max": 54.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 38,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 114,
+        "full_batch_active_median": 114.0,
+        "full_batch_active_max": 115,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 109.0,
+              "max": 115.0,
+              "samples": 17
+            },
+            "mamba_evictable_tokens": {
+              "min": 24.0,
+              "median": 42.0,
+              "max": 100.0,
+              "samples": 17
+            },
+            "mamba_available_tokens": {
+              "min": 40.0,
+              "median": 51.0,
+              "max": 92.0,
+              "samples": 17
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 114.0,
+                "median": 114.0,
+                "max": 115.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 24.0,
+                "median": 30.0,
+                "max": 36.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 42.0,
+                "median": 48.0,
+                "max": 54.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115138560,
+        "0000:56:00.0_vram_used_peak_bytes": 55928299520
+      },
+      {
+        "batch": 39,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 117,
+        "full_batch_active_median": 117.0,
+        "full_batch_active_max": 120,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 91.0,
+              "max": 120.0,
+              "samples": 18
+            },
+            "mamba_evictable_tokens": {
+              "min": 24.0,
+              "median": 52.0,
+              "max": 100.0,
+              "samples": 18
+            },
+            "mamba_available_tokens": {
+              "min": 38.0,
+              "median": 50.5,
+              "max": 92.0,
+              "samples": 18
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 117.0,
+                "median": 117.0,
+                "max": 120.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 24.0,
+                "median": 31.0,
+                "max": 36.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 38.0,
+                "median": 44.0,
+                "max": 50.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 40,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 120,
+        "full_batch_active_median": 120,
+        "full_batch_active_max": 121,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 110.0,
+              "max": 121.0,
+              "samples": 18
+            },
+            "mamba_evictable_tokens": {
+              "min": 20.0,
+              "median": 40.0,
+              "max": 100.0,
+              "samples": 18
+            },
+            "mamba_available_tokens": {
+              "min": 38.0,
+              "median": 50.5,
+              "max": 92.0,
+              "samples": 18
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 120.0,
+                "median": 120.0,
+                "max": 121.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 20.0,
+                "median": 28.5,
+                "max": 34.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 38.0,
+                "median": 43.0,
+                "max": 52.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 41,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 123,
+        "full_batch_active_median": 123.0,
+        "full_batch_active_max": 124,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 88.0,
+              "max": 124.0,
+              "samples": 20
+            },
+            "mamba_evictable_tokens": {
+              "min": 18.0,
+              "median": 53.0,
+              "max": 100.0,
+              "samples": 20
+            },
+            "mamba_available_tokens": {
+              "min": 36.0,
+              "median": 52.5,
+              "max": 92.0,
+              "samples": 20
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 123.0,
+                "median": 123.0,
+                "max": 124.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 18.0,
+                "median": 26.0,
+                "max": 32.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 37.0,
+                "median": 43.0,
+                "max": 50.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 42,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 126,
+        "full_batch_active_median": 126.5,
+        "full_batch_active_max": 127,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 100.0,
+              "max": 127.0,
+              "samples": 20
+            },
+            "mamba_evictable_tokens": {
+              "min": 16.0,
+              "median": 47.0,
+              "max": 100.0,
+              "samples": 20
+            },
+            "mamba_available_tokens": {
+              "min": 34.0,
+              "median": 49.5,
+              "max": 92.0,
+              "samples": 20
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 126.0,
+                "median": 126.5,
+                "max": 127.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 16.0,
+                "median": 23.0,
+                "max": 30.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 36.0,
+                "median": 42.5,
+                "max": 50.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56115077120,
+        "0000:56:00.0_vram_used_peak_bytes": 55928238080
+      },
+      {
+        "batch": 43,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 129,
+        "full_batch_active_median": 129,
+        "full_batch_active_max": 132,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 106.0,
+              "max": 132.0,
+              "samples": 20
+            },
+            "mamba_evictable_tokens": {
+              "min": 14.0,
+              "median": 43.0,
+              "max": 100.0,
+              "samples": 20
+            },
+            "mamba_available_tokens": {
+              "min": 33.0,
+              "median": 48.0,
+              "max": 92.0,
+              "samples": 20
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 129.0,
+                "median": 129.0,
+                "max": 132.0,
+                "samples": 9
+              },
+              "mamba_evictable_tokens": {
+                "min": 14.0,
+                "median": 22.0,
+                "max": 30.0,
+                "samples": 9
+              },
+              "mamba_available_tokens": {
+                "min": 33.0,
+                "median": 38.0,
+                "max": 49.0,
+                "samples": 9
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56114737152,
+        "0000:56:00.0_vram_used_peak_bytes": 55927898112
+      },
+      {
+        "batch": 44,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 132,
+        "full_batch_active_median": 132.0,
+        "full_batch_active_max": 140,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 112.0,
+              "max": 140.0,
+              "samples": 20
+            },
+            "mamba_evictable_tokens": {
+              "min": 12.0,
+              "median": 40.0,
+              "max": 100.0,
+              "samples": 20
+            },
+            "mamba_available_tokens": {
+              "min": 32.0,
+              "median": 46.0,
+              "max": 92.0,
+              "samples": 20
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 132.0,
+                "median": 132.0,
+                "max": 140.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 12.0,
+                "median": 19.0,
+                "max": 26.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 34.0,
+                "median": 38.5,
+                "max": 48.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56114814976,
+        "0000:56:00.0_vram_used_peak_bytes": 55927975936
+      },
+      {
+        "batch": 45,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 135,
+        "full_batch_active_median": 135.0,
+        "full_batch_active_max": 137,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 112.0,
+              "max": 137.0,
+              "samples": 20
+            },
+            "mamba_evictable_tokens": {
+              "min": 11.0,
+              "median": 40.0,
+              "max": 99.0,
+              "samples": 20
+            },
+            "mamba_available_tokens": {
+              "min": 31.0,
+              "median": 45.0,
+              "max": 93.0,
+              "samples": 20
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 135.0,
+                "median": 135.0,
+                "max": 137.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 11.0,
+                "median": 18.0,
+                "max": 24.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 33.0,
+                "median": 38.5,
+                "max": 46.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56114888704,
+        "0000:56:00.0_vram_used_peak_bytes": 55928049664
+      },
+      {
+        "batch": 46,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 138,
+        "full_batch_active_median": 138.0,
+        "full_batch_active_max": 139,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 109.0,
+              "max": 139.0,
+              "samples": 21
+            },
+            "mamba_evictable_tokens": {
+              "min": 10.0,
+              "median": 42.0,
+              "max": 100.0,
+              "samples": 21
+            },
+            "mamba_available_tokens": {
+              "min": 30.0,
+              "median": 43.0,
+              "max": 92.0,
+              "samples": 21
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 138.0,
+                "median": 138.0,
+                "max": 139.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 10.0,
+                "median": 17.0,
+                "max": 24.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 30.0,
+                "median": 37.0,
+                "max": 43.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56114900992,
+        "0000:56:00.0_vram_used_peak_bytes": 55928061952
+      },
+      {
+        "batch": 47,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 141,
+        "full_batch_active_median": 141,
+        "full_batch_active_max": 144,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 127.0,
+              "max": 144.0,
+              "samples": 21
+            },
+            "mamba_evictable_tokens": {
+              "min": 6.0,
+              "median": 32.0,
+              "max": 100.0,
+              "samples": 21
+            },
+            "mamba_available_tokens": {
+              "min": 29.0,
+              "median": 43.0,
+              "max": 93.0,
+              "samples": 21
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 141.0,
+                "median": 141.0,
+                "max": 144.0,
+                "samples": 10
+              },
+              "mamba_evictable_tokens": {
+                "min": 6.0,
+                "median": 14.0,
+                "max": 22.0,
+                "samples": 10
+              },
+              "mamba_available_tokens": {
+                "min": 29.0,
+                "median": 34.0,
+                "max": 45.0,
+                "samples": 10
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56114921472,
+        "0000:56:00.0_vram_used_peak_bytes": 55928082432
+      },
+      {
+        "batch": 48,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 144,
+        "full_batch_active_median": 144.0,
+        "full_batch_active_max": 146,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 135.5,
+              "max": 146.0,
+              "samples": 20
+            },
+            "mamba_evictable_tokens": {
+              "min": 4.0,
+              "median": 26.0,
+              "max": 100.0,
+              "samples": 20
+            },
+            "mamba_available_tokens": {
+              "min": 28.0,
+              "median": 41.0,
+              "max": 92.0,
+              "samples": 20
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 144.0,
+                "median": 144.0,
+                "max": 146.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 4.0,
+                "median": 11.0,
+                "max": 18.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 30.0,
+                "median": 36.0,
+                "max": 44.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56114941952,
+        "0000:56:00.0_vram_used_peak_bytes": 55928102912
+      }
+    ],
+    "prefix": {
+      "page_size": 64,
+      "track_interval": 256,
+      "prefix_length": 256,
+      "cached_tokens": [
+        256,
+        256
+      ],
+      "decode_produced_cached_tokens": [
+        16,
+        16
+      ],
+      "cold_cached_tokens": [
+        0,
+        0
+      ],
+      "hit_equals_cold": [
+        true,
+        true
+      ],
+      "baseline_token_matches": {
+        "producer": true,
+        "cold": [
+          true,
+          true
+        ],
+        "hits": [
+          true,
+          true
+        ]
+      },
+      "accepted": true
+    },
+    "live_fork": {
+      "active_hit": 192,
+      "active_cold": 0,
+      "post_abort_hit": 256,
+      "post_abort_cold": 0,
+      "active_equal": true,
+      "post_abort_equal": true,
+      "child_completed_while_parent_active": true
+    },
+    "short_req_pool": {
+      "completed": 48,
+      "observed_full": 17,
+      "full_medians": {
+        "mamba_available_tokens": 0.0,
+        "num_running_reqs": 48.0,
+        "mamba_used_tokens": 96.0,
+        "mamba_evictable_tokens": 96.0
+      },
+      "before": {
+        "num_running_reqs": [
+          0.0
+        ],
+        "mamba_available_tokens": [
+          71.0
+        ],
+        "mamba_evictable_tokens": [
+          118.0
+        ],
+        "mamba_used_tokens": [
+          3.0
+        ]
+      },
+      "after": {
+        "num_running_reqs": [
+          0.0
+        ],
+        "mamba_available_tokens": [
+          97.0
+        ],
+        "mamba_evictable_tokens": [
+          95.0
+        ],
+        "mamba_used_tokens": [
+          0.0
+        ]
+      }
+    },
+    "complex_prefix_tree": {
+      "checks": {
+        "donor_cached": 0,
+        "parent_cached": [
+          256,
+          256
+        ],
+        "cold_cached": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fork_cached": [
+          512,
+          512,
+          512,
+          256
+        ],
+        "fork_hit_equals_cold": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "decode_contribution_at_root": 16,
+        "decode_contribution_at_leaf": 32,
+        "grouped_token_differences": [
+          {
+            "first_difference": 0,
+            "different_positions": 43
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          }
+        ],
+        "serial_parent_cached": [
+          256,
+          256
+        ],
+        "serial_cold_cached": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "serial_fork_cached": [
+          512,
+          512,
+          512,
+          256
+        ],
+        "serial_repeat_cached": [
+          512,
+          512,
+          512,
+          256
+        ],
+        "serial_cold_vs_hot": [
+          {
+            "first_difference": 0,
+            "different_positions": 43
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          }
+        ],
+        "serial_hot_vs_repeat": [
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          }
+        ]
+      }
+    },
+    "serial_controls": {
+      "request_count": 12,
+      "matching_requests": 12
+    }
+  },
+  "B": {
+    "service_error_audit": {
+      "counts": {
+        "1": 24,
+        "2": 25,
+        "3": 35,
+        "4": 30,
+        "5": 32,
+        "6": 34,
+        "7": 40,
+        "8": 33,
+        "9": 44,
+        "10": 44,
+        "11": 41,
+        "12": 43,
+        "13": 45,
+        "14": 50,
+        "15": 48,
+        "16": 52,
+        "17": 50,
+        "18": 56,
+        "19": 61,
+        "20": 62,
+        "21": 65,
+        "22": 62,
+        "23": 70,
+        "24": 64,
+        "25": 65,
+        "26": 67,
+        "27": 76,
+        "28": 73,
+        "29": 86,
+        "30": 75,
+        "31": 83,
+        "32": 77,
+        "33": 89,
+        "34": 89,
+        "35": 91,
+        "36": 94,
+        "37": 89,
+        "38": 96,
+        "39": 99,
+        "40": 97,
+        "41": 107,
+        "42": 110,
+        "43": 105,
+        "44": 105,
+        "45": 113,
+        "46": 115,
+        "47": 113,
+        "48": 108
+      },
+      "issues": [],
+      "all_cases_covered": true
+    },
+    "physical_vram_bytes_range": {
+      "0000:9f:00.0": {
+        "min": 55249289216,
+        "median": 56109215744,
+        "max": 56109228032,
+        "samples": 683
+      },
+      "0000:56:00.0": {
+        "min": 55062478848,
+        "median": 55922405376,
+        "max": 55922417664,
+        "samples": 683
+      }
+    },
+    "memory_per_batch": [
+      {
+        "batch": 1,
+        "full_batch_log_samples": 8,
+        "full_batch_active_min": 2,
+        "full_batch_active_median": 2.0,
+        "full_batch_active_max": 2,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 1.0,
+              "median": 2.0,
+              "max": 2.0,
+              "samples": 5
+            },
+            "mamba_evictable_tokens": {
+              "min": 29.0,
+              "median": 30.0,
+              "max": 32.0,
+              "samples": 5
+            },
+            "mamba_available_tokens": {
+              "min": 158.0,
+              "median": 160.0,
+              "max": 162.0,
+              "samples": 5
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 2.0,
+                "median": 2.0,
+                "max": 2.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 29.0,
+                "median": 30.5,
+                "max": 32.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 158.0,
+                "median": 159.5,
+                "max": 161.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55551373312,
+        "0000:56:00.0_vram_used_peak_bytes": 55364562944
+      },
+      {
+        "batch": 2,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 4,
+        "full_batch_active_median": 4,
+        "full_batch_active_max": 4,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 3.0,
+              "max": 4.0,
+              "samples": 6
+            },
+            "mamba_evictable_tokens": {
+              "min": 34.0,
+              "median": 36.0,
+              "max": 42.0,
+              "samples": 6
+            },
+            "mamba_available_tokens": {
+              "min": 148.0,
+              "median": 152.0,
+              "max": 158.0,
+              "samples": 6
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 4.0,
+                "median": 4.0,
+                "max": 4.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 35.0,
+                "median": 37.0,
+                "max": 40.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 148.0,
+                "median": 151.0,
+                "max": 153.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55551438848,
+        "0000:56:00.0_vram_used_peak_bytes": 55364628480
+      },
+      {
+        "batch": 3,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 6,
+        "full_batch_active_median": 6,
+        "full_batch_active_max": 6,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 4.0,
+              "max": 6.0,
+              "samples": 6
+            },
+            "mamba_evictable_tokens": {
+              "min": 44.0,
+              "median": 45.5,
+              "max": 56.0,
+              "samples": 6
+            },
+            "mamba_available_tokens": {
+              "min": 134.0,
+              "median": 140.5,
+              "max": 148.0,
+              "samples": 6
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 6.0,
+                "median": 6.0,
+                "max": 6.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 44.0,
+                "median": 47.0,
+                "max": 52.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 134.0,
+                "median": 139.0,
+                "max": 142.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55966769152,
+        "0000:56:00.0_vram_used_peak_bytes": 55633084416
+      },
+      {
+        "batch": 4,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 8,
+        "full_batch_active_median": 8.0,
+        "full_batch_active_max": 9,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 8.0,
+              "max": 8.0,
+              "samples": 6
+            },
+            "mamba_evictable_tokens": {
+              "min": 57.0,
+              "median": 58.5,
+              "max": 69.0,
+              "samples": 6
+            },
+            "mamba_available_tokens": {
+              "min": 115.0,
+              "median": 125.5,
+              "max": 135.0,
+              "samples": 6
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 8.0,
+                "median": 8.0,
+                "max": 8.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 60.0,
+                "median": 65.0,
+                "max": 69.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 115.0,
+                "median": 119.0,
+                "max": 124.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55819808768,
+        "0000:56:00.0_vram_used_peak_bytes": 55632998400
+      },
+      {
+        "batch": 5,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 10,
+        "full_batch_active_median": 10.0,
+        "full_batch_active_max": 12,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 10.0,
+              "max": 12.0,
+              "samples": 7
+            },
+            "mamba_evictable_tokens": {
+              "min": 76.0,
+              "median": 76.0,
+              "max": 96.0,
+              "samples": 7
+            },
+            "mamba_available_tokens": {
+              "min": 92.0,
+              "median": 104.0,
+              "max": 116.0,
+              "samples": 7
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 10.0,
+                "median": 10.0,
+                "max": 12.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 76.0,
+                "median": 83.0,
+                "max": 89.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 93.0,
+                "median": 99.0,
+                "max": 104.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 55819808768,
+        "0000:56:00.0_vram_used_peak_bytes": 55632998400
+      },
+      {
+        "batch": 6,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 12,
+        "full_batch_active_median": 12,
+        "full_batch_active_max": 12,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 8.0,
+              "max": 12.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 99.0,
+              "median": 104.0,
+              "max": 127.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 65.0,
+              "median": 76.0,
+              "max": 93.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 12.0,
+                "median": 12.0,
+                "max": 12.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 99.0,
+                "median": 107.0,
+                "max": 115.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 65.0,
+                "median": 73.0,
+                "max": 81.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56105021440,
+        "0000:56:00.0_vram_used_peak_bytes": 55918211072
+      },
+      {
+        "batch": 7,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 14,
+        "full_batch_active_median": 14.0,
+        "full_batch_active_max": 15,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 14.0,
+              "max": 14.0,
+              "samples": 7
+            },
+            "mamba_evictable_tokens": {
+              "min": 127.0,
+              "median": 132.0,
+              "max": 159.0,
+              "samples": 7
+            },
+            "mamba_available_tokens": {
+              "min": 31.0,
+              "median": 46.0,
+              "max": 65.0,
+              "samples": 7
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 14.0,
+                "median": 14.0,
+                "max": 14.0,
+                "samples": 3
+              },
+              "mamba_evictable_tokens": {
+                "min": 132.0,
+                "median": 139.0,
+                "max": 146.0,
+                "samples": 3
+              },
+              "mamba_available_tokens": {
+                "min": 32.0,
+                "median": 39.0,
+                "max": 46.0,
+                "samples": 3
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56105021440,
+        "0000:56:00.0_vram_used_peak_bytes": 55918211072
+      },
+      {
+        "batch": 8,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 16,
+        "full_batch_active_median": 16.0,
+        "full_batch_active_max": 18,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 13.0,
+              "max": 16.0,
+              "samples": 8
+            },
+            "mamba_evictable_tokens": {
+              "min": 161.0,
+              "median": 165.0,
+              "max": 188.0,
+              "samples": 8
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 11.0,
+              "max": 31.0,
+              "samples": 8
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 16.0,
+                "median": 16.0,
+                "max": 16.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 161.0,
+                "median": 171.5,
+                "max": 175.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 4.5,
+                "max": 15.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56105021440,
+        "0000:56:00.0_vram_used_peak_bytes": 55918211072
+      },
+      {
+        "batch": 9,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 18,
+        "full_batch_active_median": 18.0,
+        "full_batch_active_max": 19,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 18.0,
+              "max": 18.0,
+              "samples": 7
+            },
+            "mamba_evictable_tokens": {
+              "min": 171.0,
+              "median": 174.0,
+              "max": 188.0,
+              "samples": 7
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 2.0,
+              "max": 4.0,
+              "samples": 7
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 18.0,
+                "median": 18.0,
+                "max": 18.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 171.0,
+                "median": 172.0,
+                "max": 174.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 0.0,
+                "median": 2.0,
+                "max": 3.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 10,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 20,
+        "full_batch_active_median": 20.0,
+        "full_batch_active_max": 22,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 20.0,
+              "max": 22.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 169.0,
+              "median": 172.0,
+              "max": 185.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 1.0,
+              "max": 7.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 20.0,
+                "median": 20.0,
+                "max": 22.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 169.0,
+                "median": 171.0,
+                "max": 171.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 11,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 22,
+        "full_batch_active_median": 22,
+        "full_batch_active_max": 22,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 22.0,
+              "max": 22.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 168.0,
+              "median": 170.0,
+              "max": 187.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 1.0,
+              "max": 8.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 22.0,
+                "median": 22.0,
+                "max": 22.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 168.0,
+                "median": 169.0,
+                "max": 170.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 0.0,
+                "median": 1.0,
+                "max": 2.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 12,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 24,
+        "full_batch_active_median": 24,
+        "full_batch_active_max": 25,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 24.0,
+              "max": 25.0,
+              "samples": 8
+            },
+            "mamba_evictable_tokens": {
+              "min": 165.0,
+              "median": 168.0,
+              "max": 184.0,
+              "samples": 8
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 1.0,
+              "max": 8.0,
+              "samples": 8
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 24.0,
+                "median": 24.0,
+                "max": 25.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 165.0,
+                "median": 167.0,
+                "max": 168.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 0.0,
+                "median": 1.0,
+                "max": 2.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 13,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 26,
+        "full_batch_active_median": 26,
+        "full_batch_active_max": 26,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 26.0,
+              "max": 26.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 163.0,
+              "median": 166.0,
+              "max": 181.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 1.0,
+              "max": 11.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 26.0,
+                "median": 26.0,
+                "max": 26.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 163.0,
+                "median": 165.0,
+                "max": 166.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 0.0,
+                "median": 1.0,
+                "max": 3.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 14,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 28,
+        "full_batch_active_median": 28.0,
+        "full_batch_active_max": 29,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 28.0,
+              "max": 29.0,
+              "samples": 9
+            },
+            "mamba_evictable_tokens": {
+              "min": 163.0,
+              "median": 164.0,
+              "max": 182.0,
+              "samples": 9
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 1.0,
+              "max": 10.0,
+              "samples": 9
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 28.0,
+                "median": 28.0,
+                "max": 29.0,
+                "samples": 4
+              },
+              "mamba_evictable_tokens": {
+                "min": 163.0,
+                "median": 163.0,
+                "max": 164.0,
+                "samples": 4
+              },
+              "mamba_available_tokens": {
+                "min": 0.0,
+                "median": 0.5,
+                "max": 1.0,
+                "samples": 4
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 15,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 30,
+        "full_batch_active_median": 30.0,
+        "full_batch_active_max": 31,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 28.0,
+              "max": 31.0,
+              "samples": 10
+            },
+            "mamba_evictable_tokens": {
+              "min": 158.0,
+              "median": 163.5,
+              "max": 185.0,
+              "samples": 10
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 2.5,
+              "max": 12.0,
+              "samples": 10
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 30.0,
+                "median": 30.0,
+                "max": 31.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 158.0,
+                "median": 160.0,
+                "max": 161.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 2.0,
+                "max": 4.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 16,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 32,
+        "full_batch_active_median": 32,
+        "full_batch_active_max": 32,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 31.0,
+              "max": 32.0,
+              "samples": 10
+            },
+            "mamba_evictable_tokens": {
+              "min": 156.0,
+              "median": 158.5,
+              "max": 181.0,
+              "samples": 10
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 4.0,
+              "max": 13.0,
+              "samples": 10
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 32.0,
+                "median": 32.0,
+                "max": 32.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 156.0,
+                "median": 156.0,
+                "max": 157.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 3.0,
+                "median": 4.0,
+                "max": 4.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 17,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 34,
+        "full_batch_active_median": 34,
+        "full_batch_active_max": 35,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 32.0,
+              "max": 34.0,
+              "samples": 10
+            },
+            "mamba_evictable_tokens": {
+              "min": 151.0,
+              "median": 158.0,
+              "max": 181.0,
+              "samples": 10
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 2.5,
+              "max": 13.0,
+              "samples": 10
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 34.0,
+                "median": 34.0,
+                "max": 34.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 151.0,
+                "median": 156.0,
+                "max": 156.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 2.0,
+                "median": 2.0,
+                "max": 7.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 18,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 36,
+        "full_batch_active_median": 36.0,
+        "full_batch_active_max": 39,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 36.0,
+              "max": 36.0,
+              "samples": 11
+            },
+            "mamba_evictable_tokens": {
+              "min": 151.0,
+              "median": 156.0,
+              "max": 179.0,
+              "samples": 11
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 5.0,
+              "max": 13.0,
+              "samples": 11
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 36.0,
+                "median": 36.0,
+                "max": 36.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 151.0,
+                "median": 152.0,
+                "max": 156.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 0.0,
+                "median": 4.0,
+                "max": 5.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 19,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 38,
+        "full_batch_active_median": 38,
+        "full_batch_active_max": 41,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 38.0,
+              "max": 41.0,
+              "samples": 11
+            },
+            "mamba_evictable_tokens": {
+              "min": 150.0,
+              "median": 152.0,
+              "max": 181.0,
+              "samples": 11
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 3.0,
+              "max": 11.0,
+              "samples": 11
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 38.0,
+                "median": 38.0,
+                "max": 41.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 150.0,
+                "median": 151.0,
+                "max": 152.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 0.0,
+                "median": 2.5,
+                "max": 3.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 20,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 40,
+        "full_batch_active_median": 40,
+        "full_batch_active_max": 40,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 30.0,
+              "max": 40.0,
+              "samples": 13
+            },
+            "mamba_evictable_tokens": {
+              "min": 145.0,
+              "median": 162.0,
+              "max": 177.0,
+              "samples": 13
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 6.0,
+              "max": 16.0,
+              "samples": 13
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 40.0,
+                "median": 40.0,
+                "max": 40.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 145.0,
+                "median": 147.0,
+                "max": 148.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 4.0,
+                "median": 5.0,
+                "max": 7.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 21,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 42,
+        "full_batch_active_median": 42.0,
+        "full_batch_active_max": 44,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 40.0,
+              "max": 44.0,
+              "samples": 12
+            },
+            "mamba_evictable_tokens": {
+              "min": 142.0,
+              "median": 149.0,
+              "max": 179.0,
+              "samples": 12
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 5.5,
+              "max": 15.0,
+              "samples": 12
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 42.0,
+                "median": 42.0,
+                "max": 44.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 143.0,
+                "median": 148.0,
+                "max": 149.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 2.0,
+                "max": 7.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 22,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 44,
+        "full_batch_active_median": 44.0,
+        "full_batch_active_max": 50,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 42.0,
+              "max": 50.0,
+              "samples": 12
+            },
+            "mamba_evictable_tokens": {
+              "min": 139.0,
+              "median": 147.5,
+              "max": 179.0,
+              "samples": 12
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 3.5,
+              "max": 13.0,
+              "samples": 12
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 44.0,
+                "median": 44.0,
+                "max": 50.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 139.0,
+                "median": 144.0,
+                "max": 147.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 2.5,
+                "max": 9.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 23,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 46,
+        "full_batch_active_median": 46.0,
+        "full_batch_active_max": 50,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 42.0,
+              "max": 50.0,
+              "samples": 12
+            },
+            "mamba_evictable_tokens": {
+              "min": 135.0,
+              "median": 146.0,
+              "max": 184.0,
+              "samples": 12
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 5.5,
+              "max": 11.0,
+              "samples": 12
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 46.0,
+                "median": 46.0,
+                "max": 50.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 135.0,
+                "median": 143.0,
+                "max": 145.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 2.0,
+                "max": 11.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55920308224
+      },
+      {
+        "batch": 24,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 48,
+        "full_batch_active_median": 48,
+        "full_batch_active_max": 49,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 40.0,
+              "max": 49.0,
+              "samples": 13
+            },
+            "mamba_evictable_tokens": {
+              "min": 131.0,
+              "median": 146.0,
+              "max": 179.0,
+              "samples": 13
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 5.0,
+              "max": 14.0,
+              "samples": 13
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 48.0,
+                "median": 48.0,
+                "max": 49.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 131.0,
+                "median": 141.0,
+                "max": 143.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 2.5,
+                "max": 13.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56107118592,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 25,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 50,
+        "full_batch_active_median": 50.0,
+        "full_batch_active_max": 53,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 46.0,
+              "max": 53.0,
+              "samples": 13
+            },
+            "mamba_evictable_tokens": {
+              "min": 129.0,
+              "median": 141.0,
+              "max": 176.0,
+              "samples": 13
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 8.0,
+              "max": 16.0,
+              "samples": 13
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 50.0,
+                "median": 50.0,
+                "max": 53.0,
+                "samples": 5
+              },
+              "mamba_evictable_tokens": {
+                "min": 129.0,
+                "median": 140.0,
+                "max": 141.0,
+                "samples": 5
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 13.0,
+                "samples": 5
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 26,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 52,
+        "full_batch_active_median": 52.0,
+        "full_batch_active_max": 54,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 48.0,
+              "max": 54.0,
+              "samples": 14
+            },
+            "mamba_evictable_tokens": {
+              "min": 131.0,
+              "median": 140.0,
+              "max": 181.0,
+              "samples": 14
+            },
+            "mamba_available_tokens": {
+              "min": 2.0,
+              "median": 6.0,
+              "max": 19.0,
+              "samples": 14
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 52.0,
+                "median": 52.0,
+                "max": 54.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 131.0,
+                "median": 138.0,
+                "max": 138.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 2.0,
+                "median": 2.0,
+                "max": 9.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 27,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 54,
+        "full_batch_active_median": 54,
+        "full_batch_active_max": 55,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 52.0,
+              "max": 55.0,
+              "samples": 13
+            },
+            "mamba_evictable_tokens": {
+              "min": 128.0,
+              "median": 136.0,
+              "max": 172.0,
+              "samples": 13
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 10.0,
+              "max": 20.0,
+              "samples": 13
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 54.0,
+                "median": 54.0,
+                "max": 55.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 128.0,
+                "median": 133.5,
+                "max": 136.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 4.5,
+                "max": 10.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 28,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 56,
+        "full_batch_active_median": 56.5,
+        "full_batch_active_max": 58,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 46.0,
+              "max": 58.0,
+              "samples": 15
+            },
+            "mamba_evictable_tokens": {
+              "min": 120.0,
+              "median": 137.0,
+              "max": 176.0,
+              "samples": 15
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 12.0,
+              "max": 19.0,
+              "samples": 15
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 56.0,
+                "median": 56.5,
+                "max": 58.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 120.0,
+                "median": 132.5,
+                "max": 134.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 3.5,
+                "max": 14.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 29,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 44,
+        "full_batch_active_median": 58,
+        "full_batch_active_max": 59,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 52.0,
+              "max": 59.0,
+              "samples": 14
+            },
+            "mamba_evictable_tokens": {
+              "min": 120.0,
+              "median": 135.0,
+              "max": 178.0,
+              "samples": 14
+            },
+            "mamba_available_tokens": {
+              "min": 2.0,
+              "median": 8.0,
+              "max": 17.0,
+              "samples": 14
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 58.0,
+                "median": 58.0,
+                "max": 59.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 120.0,
+                "median": 126.0,
+                "max": 129.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 4.0,
+                "median": 8.0,
+                "max": 14.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 30,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 60,
+        "full_batch_active_median": 60,
+        "full_batch_active_max": 63,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 54.0,
+              "max": 63.0,
+              "samples": 15
+            },
+            "mamba_evictable_tokens": {
+              "min": 114.0,
+              "median": 130.0,
+              "max": 172.0,
+              "samples": 15
+            },
+            "mamba_available_tokens": {
+              "min": 4.0,
+              "median": 9.0,
+              "max": 20.0,
+              "samples": 15
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 60.0,
+                "median": 60.0,
+                "max": 63.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 114.0,
+                "median": 124.0,
+                "max": 127.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 4.0,
+                "median": 7.0,
+                "max": 18.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 31,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 62,
+        "full_batch_active_median": 62,
+        "full_batch_active_max": 65,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 54.0,
+              "max": 65.0,
+              "samples": 16
+            },
+            "mamba_evictable_tokens": {
+              "min": 114.0,
+              "median": 135.0,
+              "max": 173.0,
+              "samples": 16
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 7.5,
+              "max": 20.0,
+              "samples": 16
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 62.0,
+                "median": 62.0,
+                "max": 65.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 114.0,
+                "median": 124.0,
+                "max": 127.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 3.0,
+                "median": 6.0,
+                "max": 16.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 32,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 64,
+        "full_batch_active_median": 64.0,
+        "full_batch_active_max": 66,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 46.0,
+              "max": 66.0,
+              "samples": 16
+            },
+            "mamba_evictable_tokens": {
+              "min": 107.0,
+              "median": 143.5,
+              "max": 172.0,
+              "samples": 16
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 13.0,
+              "max": 20.0,
+              "samples": 16
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 64.0,
+                "median": 64.0,
+                "max": 66.0,
+                "samples": 6
+              },
+              "mamba_evictable_tokens": {
+                "min": 107.0,
+                "median": 120.5,
+                "max": 122.0,
+                "samples": 6
+              },
+              "mamba_available_tokens": {
+                "min": 6.0,
+                "median": 7.0,
+                "max": 19.0,
+                "samples": 6
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 33,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 66,
+        "full_batch_active_median": 66,
+        "full_batch_active_max": 73,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 64.0,
+              "max": 73.0,
+              "samples": 16
+            },
+            "mamba_evictable_tokens": {
+              "min": 101.0,
+              "median": 123.0,
+              "max": 174.0,
+              "samples": 16
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 4.0,
+              "max": 25.0,
+              "samples": 16
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 66.0,
+                "median": 66.0,
+                "max": 73.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 101.0,
+                "median": 121.5,
+                "max": 124.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 2.0,
+                "median": 4.0,
+                "max": 25.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 34,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 68,
+        "full_batch_active_median": 68.0,
+        "full_batch_active_max": 74,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 65.0,
+              "max": 74.0,
+              "samples": 16
+            },
+            "mamba_evictable_tokens": {
+              "min": 99.0,
+              "median": 122.0,
+              "max": 173.0,
+              "samples": 16
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 4.5,
+              "max": 25.0,
+              "samples": 16
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 68.0,
+                "median": 68.0,
+                "max": 74.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 99.0,
+                "median": 122.0,
+                "max": 122.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 2.0,
+                "median": 2.0,
+                "max": 25.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 35,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 70,
+        "full_batch_active_median": 70,
+        "full_batch_active_max": 71,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 66.0,
+              "max": 71.0,
+              "samples": 16
+            },
+            "mamba_evictable_tokens": {
+              "min": 92.0,
+              "median": 120.0,
+              "max": 175.0,
+              "samples": 16
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 9.0,
+              "max": 30.0,
+              "samples": 16
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 70.0,
+                "median": 70.0,
+                "max": 71.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 92.0,
+                "median": 115.5,
+                "max": 121.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 6.0,
+                "max": 30.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 36,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 72,
+        "full_batch_active_median": 72.0,
+        "full_batch_active_max": 73,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 64.0,
+              "max": 73.0,
+              "samples": 17
+            },
+            "mamba_evictable_tokens": {
+              "min": 87.0,
+              "median": 112.0,
+              "max": 172.0,
+              "samples": 17
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 12.0,
+              "max": 33.0,
+              "samples": 17
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 72.0,
+                "median": 72.0,
+                "max": 73.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 87.0,
+                "median": 105.0,
+                "max": 110.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 10.0,
+                "median": 14.5,
+                "max": 33.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 37,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 74,
+        "full_batch_active_median": 74.5,
+        "full_batch_active_max": 76,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 70.0,
+              "max": 76.0,
+              "samples": 17
+            },
+            "mamba_evictable_tokens": {
+              "min": 83.0,
+              "median": 117.0,
+              "max": 168.0,
+              "samples": 17
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 9.0,
+              "max": 35.0,
+              "samples": 17
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 74.0,
+                "median": 74.0,
+                "max": 76.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 83.0,
+                "median": 111.0,
+                "max": 117.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 7.0,
+                "max": 35.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 38,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 76,
+        "full_batch_active_median": 76,
+        "full_batch_active_max": 77,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 60.0,
+              "max": 77.0,
+              "samples": 18
+            },
+            "mamba_evictable_tokens": {
+              "min": 76.0,
+              "median": 117.0,
+              "max": 173.0,
+              "samples": 18
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 12.5,
+              "max": 40.0,
+              "samples": 18
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 76.0,
+                "median": 76.0,
+                "max": 77.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 76.0,
+                "median": 103.5,
+                "max": 108.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 8.0,
+                "median": 12.5,
+                "max": 40.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 39,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 78,
+        "full_batch_active_median": 79.0,
+        "full_batch_active_max": 80,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 66.0,
+              "max": 80.0,
+              "samples": 18
+            },
+            "mamba_evictable_tokens": {
+              "min": 77.0,
+              "median": 113.5,
+              "max": 171.0,
+              "samples": 18
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 13.0,
+              "max": 37.0,
+              "samples": 18
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 78.0,
+                "median": 79.0,
+                "max": 80.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 77.0,
+                "median": 109.0,
+                "max": 113.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 3.0,
+                "max": 37.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 40,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 80,
+        "full_batch_active_median": 80.5,
+        "full_batch_active_max": 84,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 67.0,
+              "max": 84.0,
+              "samples": 18
+            },
+            "mamba_evictable_tokens": {
+              "min": 64.0,
+              "median": 106.5,
+              "max": 177.0,
+              "samples": 18
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 14.0,
+              "max": 48.0,
+              "samples": 18
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 80.0,
+                "median": 81.0,
+                "max": 84.0,
+                "samples": 7
+              },
+              "mamba_evictable_tokens": {
+                "min": 64.0,
+                "median": 100.0,
+                "max": 106.0,
+                "samples": 7
+              },
+              "mamba_available_tokens": {
+                "min": 6.0,
+                "median": 8.0,
+                "max": 48.0,
+                "samples": 7
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 41,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 82,
+        "full_batch_active_median": 82.0,
+        "full_batch_active_max": 93,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 72.0,
+              "max": 93.0,
+              "samples": 19
+            },
+            "mamba_evictable_tokens": {
+              "min": 64.0,
+              "median": 109.0,
+              "max": 172.0,
+              "samples": 19
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 16.0,
+              "max": 46.0,
+              "samples": 19
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 82.0,
+                "median": 82.0,
+                "max": 93.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 64.0,
+                "median": 96.0,
+                "max": 109.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 9.0,
+                "max": 46.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 42,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 84,
+        "full_batch_active_median": 84,
+        "full_batch_active_max": 85,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 70.0,
+              "max": 85.0,
+              "samples": 21
+            },
+            "mamba_evictable_tokens": {
+              "min": 57.0,
+              "median": 106.0,
+              "max": 180.0,
+              "samples": 21
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 14.0,
+              "max": 51.0,
+              "samples": 21
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 84.0,
+                "median": 84.0,
+                "max": 85.0,
+                "samples": 9
+              },
+              "mamba_evictable_tokens": {
+                "min": 57.0,
+                "median": 90.0,
+                "max": 106.0,
+                "samples": 9
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 18.0,
+                "max": 51.0,
+                "samples": 9
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 43,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 86,
+        "full_batch_active_median": 86,
+        "full_batch_active_max": 93,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 76.0,
+              "max": 93.0,
+              "samples": 20
+            },
+            "mamba_evictable_tokens": {
+              "min": 53.0,
+              "median": 105.0,
+              "max": 181.0,
+              "samples": 20
+            },
+            "mamba_available_tokens": {
+              "min": 0.0,
+              "median": 15.0,
+              "max": 53.0,
+              "samples": 20
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 86.0,
+                "median": 86.0,
+                "max": 93.0,
+                "samples": 9
+              },
+              "mamba_evictable_tokens": {
+                "min": 53.0,
+                "median": 93.0,
+                "max": 105.0,
+                "samples": 9
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 6.0,
+                "max": 53.0,
+                "samples": 9
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 44,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 88,
+        "full_batch_active_median": 88.0,
+        "full_batch_active_max": 89,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 86.0,
+              "max": 89.0,
+              "samples": 19
+            },
+            "mamba_evictable_tokens": {
+              "min": 48.0,
+              "median": 97.0,
+              "max": 168.0,
+              "samples": 19
+            },
+            "mamba_available_tokens": {
+              "min": 2.0,
+              "median": 19.0,
+              "max": 56.0,
+              "samples": 19
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 88.0,
+                "median": 88.0,
+                "max": 89.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 48.0,
+                "median": 88.0,
+                "max": 102.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 2.0,
+                "median": 15.5,
+                "max": 56.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109215744,
+        "0000:56:00.0_vram_used_peak_bytes": 55922405376
+      },
+      {
+        "batch": 45,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 90,
+        "full_batch_active_median": 90.0,
+        "full_batch_active_max": 96,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 76.0,
+              "max": 96.0,
+              "samples": 21
+            },
+            "mamba_evictable_tokens": {
+              "min": 47.0,
+              "median": 100.0,
+              "max": 170.0,
+              "samples": 21
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 22.0,
+              "max": 55.0,
+              "samples": 21
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 90.0,
+                "median": 90.0,
+                "max": 96.0,
+                "samples": 8
+              },
+              "mamba_evictable_tokens": {
+                "min": 47.0,
+                "median": 87.5,
+                "max": 101.0,
+                "samples": 8
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 11.5,
+                "max": 55.0,
+                "samples": 8
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109228032,
+        "0000:56:00.0_vram_used_peak_bytes": 55922417664
+      },
+      {
+        "batch": 46,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 92,
+        "full_batch_active_median": 92.0,
+        "full_batch_active_max": 110,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 78.0,
+              "max": 110.0,
+              "samples": 21
+            },
+            "mamba_evictable_tokens": {
+              "min": 44.0,
+              "median": 95.0,
+              "max": 174.0,
+              "samples": 21
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 19.0,
+              "max": 56.0,
+              "samples": 21
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 92.0,
+                "median": 92.0,
+                "max": 110.0,
+                "samples": 9
+              },
+              "mamba_evictable_tokens": {
+                "min": 44.0,
+                "median": 89.0,
+                "max": 99.0,
+                "samples": 9
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 11.0,
+                "max": 56.0,
+                "samples": 9
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109228032,
+        "0000:56:00.0_vram_used_peak_bytes": 55922417664
+      },
+      {
+        "batch": 47,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 94,
+        "full_batch_active_median": 94,
+        "full_batch_active_max": 102,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 88.0,
+              "max": 102.0,
+              "samples": 21
+            },
+            "mamba_evictable_tokens": {
+              "min": 35.0,
+              "median": 93.0,
+              "max": 163.0,
+              "samples": 21
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 27.0,
+              "max": 63.0,
+              "samples": 21
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 94.0,
+                "median": 94.5,
+                "max": 102.0,
+                "samples": 10
+              },
+              "mamba_evictable_tokens": {
+                "min": 35.0,
+                "median": 86.0,
+                "max": 97.0,
+                "samples": 10
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 4.0,
+                "max": 63.0,
+                "samples": 10
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109228032,
+        "0000:56:00.0_vram_used_peak_bytes": 55922417664
+      },
+      {
+        "batch": 48,
+        "full_batch_log_samples": 7,
+        "full_batch_active_min": 96,
+        "full_batch_active_median": 96,
+        "full_batch_active_max": 99,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 0.0,
+              "median": 78.0,
+              "max": 99.0,
+              "samples": 21
+            },
+            "mamba_evictable_tokens": {
+              "min": 35.0,
+              "median": 94.0,
+              "max": 171.0,
+              "samples": 21
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 24.0,
+              "max": 61.0,
+              "samples": 21
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 96.0,
+                "median": 96.0,
+                "max": 99.0,
+                "samples": 9
+              },
+              "mamba_evictable_tokens": {
+                "min": 35.0,
+                "median": 72.0,
+                "max": 95.0,
+                "samples": 9
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 24.0,
+                "max": 61.0,
+                "samples": 9
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 56109228032,
+        "0000:56:00.0_vram_used_peak_bytes": 55922417664
+      }
+    ],
+    "prefix": {
+      "page_size": 64,
+      "track_interval": 256,
+      "prefix_length": 256,
+      "cached_tokens": [
+        256,
+        256
+      ],
+      "decode_produced_cached_tokens": [
+        16,
+        16
+      ],
+      "cold_cached_tokens": [
+        0,
+        0
+      ],
+      "hit_equals_cold": [
+        true,
+        true
+      ],
+      "baseline_token_matches": {
+        "producer": true,
+        "cold": [
+          true,
+          true
+        ],
+        "hits": [
+          true,
+          true
+        ]
+      },
+      "accepted": true
+    },
+    "live_fork": {
+      "active_hit": 256,
+      "active_cold": 0,
+      "post_abort_hit": 256,
+      "post_abort_cold": 0,
+      "active_equal": true,
+      "post_abort_equal": true,
+      "child_completed_while_parent_active": true
+    },
+    "short_req_pool": {
+      "completed": 48,
+      "observed_full": 9,
+      "full_medians": {
+        "mamba_used_tokens": 48.0,
+        "num_running_reqs": 48.0,
+        "mamba_evictable_tokens": 3.0,
+        "mamba_available_tokens": 141.0
+      },
+      "before": {
+        "num_running_reqs": [
+          0.0
+        ],
+        "mamba_available_tokens": [
+          189.0
+        ],
+        "mamba_evictable_tokens": [
+          3.0
+        ],
+        "mamba_used_tokens": [
+          0.0
+        ]
+      },
+      "after": {
+        "num_running_reqs": [
+          0.0
+        ],
+        "mamba_available_tokens": [
+          189.0
+        ],
+        "mamba_evictable_tokens": [
+          3.0
+        ],
+        "mamba_used_tokens": [
+          0.0
+        ]
+      }
+    },
+    "complex_prefix_tree": {
+      "checks": {
+        "donor_cached": 0,
+        "parent_cached": [
+          256,
+          256
+        ],
+        "cold_cached": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fork_cached": [
+          512,
+          512,
+          512,
+          256
+        ],
+        "fork_hit_equals_cold": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "decode_contribution_at_root": 16,
+        "decode_contribution_at_leaf": 32,
+        "grouped_token_differences": [
+          {
+            "first_difference": 0,
+            "different_positions": 43
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          }
+        ],
+        "serial_parent_cached": [
+          256,
+          256
+        ],
+        "serial_cold_cached": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "serial_fork_cached": [
+          512,
+          512,
+          512,
+          256
+        ],
+        "serial_repeat_cached": [
+          512,
+          512,
+          512,
+          256
+        ],
+        "serial_cold_vs_hot": [
+          {
+            "first_difference": 0,
+            "different_positions": 43
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          }
+        ],
+        "serial_hot_vs_repeat": [
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          },
+          {
+            "first_difference": null,
+            "different_positions": 0
+          }
+        ]
+      },
+      "oracle_matches": {
+        "donor": true,
+        "parents": [
+          true,
+          true
+        ],
+        "cold": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hits": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "serial_oracle_matches": {
+        "donor": [
+          true
+        ],
+        "parents": [
+          true,
+          true
+        ],
+        "cold": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hits": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hot_repeat": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    "serial_controls": {
+      "request_count": 12,
+      "matching_requests": 12
+    }
+  },
+  "B144": {
+    "service_error_audit": {
+      "counts": {
+        "48": 194
+      },
+      "issues": [],
+      "all_cases_covered": true
+    },
+    "physical_vram_bytes_range": {
+      "0000:9f:00.0": {
+        "min": 50905288704,
+        "median": 52046467072,
+        "max": 52159971328,
+        "samples": 39
+      },
+      "0000:56:00.0": {
+        "min": 50718437376,
+        "median": 51859615744,
+        "max": 51973124096,
+        "samples": 39
+      }
+    },
+    "memory_per_batch": [
+      {
+        "batch": 48,
+        "full_batch_log_samples": 6,
+        "full_batch_active_min": 96,
+        "full_batch_active_median": 96.0,
+        "full_batch_active_max": 98,
+        "sampled_slot_gauges": {
+          "engine_type=\"unified\",model_name=\"/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8\",moe_ep_rank=\"0\",pp_rank=\"0\",tp_rank=\"0\"": {
+            "mamba_used_tokens": {
+              "min": 1.0,
+              "median": 89.0,
+              "max": 98.0,
+              "samples": 20
+            },
+            "mamba_evictable_tokens": {
+              "min": 0.0,
+              "median": 0.0,
+              "max": 80.0,
+              "samples": 20
+            },
+            "mamba_available_tokens": {
+              "min": 1.0,
+              "median": 48.0,
+              "max": 143.0,
+              "samples": 20
+            },
+            "at_requested_concurrency": {
+              "mamba_used_tokens": {
+                "min": 96.0,
+                "median": 96.0,
+                "max": 98.0,
+                "samples": 9
+              },
+              "mamba_evictable_tokens": {
+                "min": 0.0,
+                "median": 42.0,
+                "max": 47.0,
+                "samples": 9
+              },
+              "mamba_available_tokens": {
+                "min": 1.0,
+                "median": 6.0,
+                "max": 48.0,
+                "samples": 9
+              }
+            }
+          }
+        },
+        "0000:9f:00.0_vram_used_peak_bytes": 52159942656,
+        "0000:56:00.0_vram_used_peak_bytes": 51973095424
+      }
+    ],
+    "prefix": {
+      "page_size": 64,
+      "track_interval": 256,
+      "prefix_length": 256,
+      "cached_tokens": [
+        256,
+        256
+      ],
+      "decode_produced_cached_tokens": [
+        16,
+        16
+      ],
+      "cold_cached_tokens": [
+        0,
+        0
+      ],
+      "hit_equals_cold": [
+        true,
+        true
+      ],
+      "baseline_token_matches": {
+        "producer": true,
+        "cold": [
+          true,
+          true
+        ],
+        "hits": [
+          true,
+          true
+        ]
+      },
+      "accepted": true
+    }
+  }
+}

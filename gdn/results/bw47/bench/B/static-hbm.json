@@ -1,0 +1,67 @@
+{
+  "launch": "b1",
+  "pool": 192,
+  "scope": "physical device-wide bytes; sample only while service is idle",
+  "actual_samples": [
+    {
+      "unix": 1796002387.2378533,
+      "0000:9f:00.0": 54600765440,
+      "0000:56:00.0": 54413959168
+    },
+    {
+      "unix": 1796002388.238126,
+      "0000:9f:00.0": 54600765440,
+      "0000:56:00.0": 54413959168
+    },
+    {
+      "unix": 1796002389.2383525,
+      "0000:9f:00.0": 54600765440,
+      "0000:56:00.0": 54413959168
+    },
+    {
+      "unix": 1796002390.238619,
+      "0000:9f:00.0": 54600765440,
+      "0000:56:00.0": 54413959168
+    },
+    {
+      "unix": 1796002391.2388637,
+      "0000:9f:00.0": 54600765440,
+      "0000:56:00.0": 54413959168
+    }
+  ],
+  "device_median": {
+    "0000:9f:00.0": 54600765440,
+    "0000:56:00.0": 54413959168
+  },
+  "allocation_lines": [
+    "[2026-11-30 09:32:34 TP1] HCU GDN LOG4 pool: layers=48 rows=49 rolling_conv=(48, 49, 5120, 6); radix checkpoints use the standard temporal/conv slots",
+    "[2026-11-30 09:32:34 TP1] Mamba Cache is allocated. max_mamba_cache_size: 192, conv_state size: 0.27GB, ssm_state size: 13.57GB intermediate_ssm_state_cache size: 0.00GB intermediate_conv_window_cache size: 0.13GB",
+    "[2026-11-30 09:32:34 TP0] HCU GDN LOG4 pool: layers=48 rows=49 rolling_conv=(48, 49, 5120, 6); radix checkpoints use the standard temporal/conv slots",
+    "[2026-11-30 09:32:34 TP0] Mamba Cache is allocated. max_mamba_cache_size: 192, conv_state size: 0.27GB, ssm_state size: 13.57GB intermediate_ssm_state_cache size: 0.00GB intermediate_conv_window_cache size: 0.13GB",
+    "[2026-11-30 09:32:34 TP0] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 255296, K size: 1.95 GB, V size: 1.95 GB",
+    "[2026-11-30 09:32:34 TP0] Memory pool end. avail mem=12.91 GB",
+    "[2026-11-30 09:32:34 TP0] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 255296, K size: 0.12 GB, V size: 0.12 GB",
+    "[2026-11-30 09:32:34 TP0] Memory pool end. avail mem=12.66 GB",
+    "[2026-11-30 09:32:34 TP1] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 255296, K size: 1.95 GB, V size: 1.95 GB",
+    "[2026-11-30 09:32:34 TP1] Memory pool end. avail mem=12.91 GB",
+    "[2026-11-30 09:32:34 TP1] KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 255296, K size: 0.12 GB, V size: 0.12 GB",
+    "[2026-11-30 09:32:34 TP1] Memory pool end. avail mem=12.66 GB"
+  ],
+  "dp_reported_memory": [
+    {
+      "weight": 25.102,
+      "kvcache": 3.896,
+      "startup_available": 13.752,
+      "token_capacity": 255296,
+      "token_capacity_swa": null,
+      "graph": {
+        "prefill": 0.0,
+        "decode": 0.0,
+        "target_verify": 1.051,
+        "draft_prefill": 0.0,
+        "draft_decode": 0.049,
+        "draft_extend": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1042 @@
+diff --git a/docs/hcu-sglang-development.md b/docs/hcu-sglang-development.md
+index 65e54e18831de71cd06f265cb27d6a071e24f5c9..5a2367bf9b28630cd847866e80f564c439935e8d 100644
+--- a/docs/hcu-sglang-development.md
++++ b/docs/hcu-sglang-development.md
+@@ -36,6 +36,7 @@
+ - [2026-11-24：Qwen-Image 2.1 Ulysses 直收 release 更新](#2026-11-24-qwen-image-21-ulysses-直收-release-更新)
+ - [2026-11-24：Diffusion FP8 W8A16 回退](#2026-11-24-diffusion-fp8-w8a16-回退)
+ - [2026-11-27：GDN 与 KDA VERIFY 掩码延迟求值](#2026-11-27-gdn-与-kda-verify-掩码延迟求值)
++- [2026-11-29：Qwen3.8 GDN 四步回放](#2026-11-29-qwen38-gdn-四步回放)
+ - [附录：布局、操作方式与汇总](#附录布局操作方式与汇总)
+ 
+ 两份早期独立开发记录已全文收录。历史结果不代表当前代码已重新验证。
+@@ -5158,3 +5159,13 @@ The bw47 experiment adds opt-in routes for Qwen3.8 GateUp, GQA QKV and GDN QKVZ.
+ SGLANG_HCU_GFX936_LM_HEAD_TRACE=1 仅用于采集带有 M 与 route 的 CPU 注解。真实 graph replay 派发以 GPU kernel 事件确认。启动后置日志记录 TP rank、M 与选路。禁用该注解环境变量可保持正式压测口径。
+ 
+ 对照记录位于同一实验 integration 目录中的 runtime.sha256、plugin-runtime.diff 和 cpu-preflight.log。已经执行 Python 加载来源、入口、政策全覆盖、原 X 传递、流等待和 guard 回退检查，预检使用 HIP_VISIBLE_DEVICES=-1。服务、trace 与压测以相应运行目录证据为准。
++
++## 2026-11-29 Qwen3.8 GDN 四步回放
++
++在 gfx936 的 Qwen3.8-27B Channel INT8 上，设置 `HCU_GDN_LOG4=1`，使用 TP2、PP1、NEXTN 3/1/4 与 `--page-size 64`。启用 overlap 时选择 `--mamba-radix-cache-strategy extra_buffer_lazy`，关闭 overlap 时选择 `extra_buffer`，由对应调度器提供跟踪槽位。计算针对每 rank 8 个 K head、24 个 V head、head_dim 128 的 BF16 投影和 FP32 SSM。首次加载使用 DTK 的 `hipcc` 编译随 wheel 提供的 HIP 源码。
++
++VERIFY 中，融合的 split/conv 写出连续 Q/K/V、逆范数和 β。HIP update 输出四个 token 的注意力结果，每一步保存 FP32 归一化 K、逐值通道残差 δ 和逐 head 衰减系数。四个 conv 窗口共用六个 BF16 值。每层每个 VERIFY 行的临时存储为 127360 字节。采样后从请求的初始 SSM 回放已接受的步数，并将最终 SSM 和 conv 历史写回请求槽位。遇到要跟踪的中间位置，同批提交也把该位置的状态写给已有 radix 树节点的槽位。普通 prefill、单 token decode、radix 命中与 COW 使用框架原有入口。
++
++设备验证在 batch 1、8 下对照 AITER Triton 的 BF16 输出及 FP32 状态逐位比较。另在同一张卡捕获实际 VERIFY 和提交 hook，用两组输入、槽位和接受长度重放同一张 Graph，两层 live、早期检查点、conv 窗口及有效 token 的输出均逐位一致。单卡测试中的输入投影与输出投影由 fixture 提供。端到端数据见本轮服务实验目录的 `bench/`。
++
++L0、wheel 内容校验和 21 项定向测试通过。原样运行仓库 unittest 时，隐藏 GPU 的 ROCm 环境中基线 241 项、候选 242 项，两组均有 5 个现存用例因查询设备报错。按 CPU 后端加载时，基线 275 项、候选 276 项，两组有相同的 3 个 HY4 或 MoriDAS 错误。新增存储池回归在独立 CPU 进程覆盖 5 个用例。原始测试日志、报错对照、wheel 清单和导览渲染截图保存在实验目录的 `tests/validation/`。
+diff --git a/hcu_sglang/layers/attention/linear/csrc/gdn_log4.hip b/hcu_sglang/layers/attention/linear/csrc/gdn_log4.hip
+new file mode 100644
+index 0000000000000000000000000000000000000000..436e2d66d43cbfa4644a62542d4ea30e8212b380
+--- /dev/null
++++ b/hcu_sglang/layers/attention/linear/csrc/gdn_log4.hip
+@@ -0,0 +1,176 @@
++// GDN VERIFY4, gfx936, BF16 Q/K/V with FP32 recurrent state.
++// Each lane group owns one value row. It holds its 128 state elements
++// across four tokens, emitting exact FP32 rank-one update operands.
++#include <hip/hip_runtime.h>
++#include <hip/hip_bfloat16.h>
++#include <cstdint>
++
++using bf16 = hip_bfloat16;
++using i32 = int32_t;
++
++struct Arguments {
++    const bf16 *q, *k, *v, *a, *b;
++    const float *a_log;
++    const void *dt_bias;
++    const float *live;
++    float *keys, *deltas, *decays;
++    const void *slots;
++    const float *inv_q, *inv_k, *beta;
++    bf16 *out;
++    int q_stride, k_stride, v_stride, a_stride, b_stride, bias_is_fp32;
++    int live_capacity, slots_i64;
++    float scale;
++};
++
++__device__ __forceinline__ float fast_exp(float x) {
++    return __builtin_elementwise_exp2(x * 1.4426950408889634f);
++}
++__device__ __forceinline__ float fast_log(float x) {
++    // Match the compensated log2-to-ln conversion emitted by Triton on gfx936.
++    // Its caller passes 1 + exp(x), always at least 1 for a finite input.
++    const float lg=__builtin_amdgcn_logf(x);
++    const float hi=__int_as_float(0x3f317217), lo=__int_as_float(0x3377d1cf);
++    const float prod=lg*hi;
++    const float err=fmaf(lg,hi,-prod);
++    const float correction=fmaf(lg,lo,err);
++    return fmaf(lg,hi,correction);
++}
++template<int Lanes>
++__device__ __forceinline__ float sum_group(float x) {
++    #pragma unroll
++    for (int d = Lanes / 2; d > 0; d /= 2) x += __shfl_xor(x, d, Lanes);
++    return x;
++}
++// The reference first reduces adjacent channels, then channel XOR distances
++// 16, 8, 4, 2, 32 and 64. Each group lane owns four adjacent channels.
++__device__ __forceinline__ float reference_norm2(const float (&x)[4]) {
++    float lo=x[0]*x[0]+x[1]*x[1];
++    float hi=x[2]*x[2]+x[3]*x[3];
++    #pragma unroll
++    for (int d=4;d>=1;d/=2) {
++        lo+=__shfl_xor(lo,d,32);
++        hi+=__shfl_xor(hi,d,32);
++    }
++    float sum=lo+hi;
++    sum+=__shfl_xor(sum,8,32);
++    sum+=__shfl_xor(sum,16,32);
++    return sum;
++}
++__device__ __forceinline__ int read_index(const void *p, int row, int is_i64) {
++    return is_i64 ? static_cast<int>(static_cast<const int64_t*>(p)[row]) : static_cast<const int32_t*>(p)[row];
++}
++using vec4= float __attribute__((ext_vector_type(4)));
++template<int Rows = 2>
++__global__ __launch_bounds__(256) void logged_gdn_verify4(Arguments p) {
++    constexpr int dim=128, heads=8, vh_count=24, steps=4, lane_count=32, threads=256;
++    const int lane=threadIdx.x%lane_count, group=threadIdx.x/lane_count;
++    const int row0=(blockIdx.x*(threads/lane_count)+group)*Rows;
++    const int vh=blockIdx.y, req=blockIdx.z, h=vh/(vh_count/heads);
++    const int first=req*steps, count=steps, scratch=req;
++    const int slot=read_index(p.slots,req,p.slots_i64);
++    if (slot<0 || slot>=p.live_capacity) return;
++    const int entry=vh*dim*dim + row0*dim + 4*lane;
++    vec4 state[Rows];
++    #pragma unroll
++    for (int r=0;r<Rows;++r) {
++        state[r]=*reinterpret_cast<const vec4*>(
++            p.live+static_cast<int64_t>(slot)*vh_count*dim*dim+entry+r*dim);
++    }
++    const float amplitude=fast_exp(p.a_log[vh]);
++    const float bias=p.bias_is_fp32 ? static_cast<const float*>(p.dt_bias)[vh]
++                                    : static_cast<float>(static_cast<const bf16*>(p.dt_bias)[vh]);
++    #pragma unroll 1
++    for (int step=0;step<count;++step) {
++        const int token=first+step;
++        const float x=static_cast<float>(p.a[token*p.a_stride+vh])+bias;
++        const float decay=fast_exp(-amplitude*(x<=20.0f ? fast_log(1.0f+fast_exp(x)) : x));
++        const float beta=p.beta ? p.beta[token*vh_count+vh]
++                                : 1.0f/(1.0f+fast_exp(-static_cast<float>(p.b[token*p.b_stride+vh])));
++        float raw_q[4], raw_k[4];
++        #pragma unroll
++        for (int i=0;i<4;++i) {
++            raw_q[i]=static_cast<float>(p.q[token*p.q_stride+h*dim+4*lane+i]);
++            raw_k[i]=static_cast<float>(p.k[token*p.k_stride+h*dim+4*lane+i]);
++        }
++        const float iq=p.inv_q ? p.inv_q[token*heads+h] : __builtin_amdgcn_rsqf(reference_norm2(raw_q)+1e-6f);
++        const float ik=p.inv_k ? p.inv_k[token*heads+h] : __builtin_amdgcn_rsqf(reference_norm2(raw_k)+1e-6f);
++        vec4 key,query;
++        #pragma unroll
++        for (int i=0;i<4;++i) {
++            key[i]=raw_k[i]*ik;
++            query[i]=(raw_q[i]*iq)*p.scale;
++        }
++
++        const int64_t log_token=static_cast<int64_t>(scratch)*steps+step;
++        if (row0==0) {
++            if (vh%3==0) {
++                const int64_t address=(log_token*heads+h)*dim+4*lane;
++                *reinterpret_cast<vec4*>(p.keys+address)=key;
++            }
++            if (lane==0) p.decays[log_token*vh_count+vh]=decay;
++        }
++        #pragma unroll
++        for (int r=0;r<Rows;++r) {
++            const int vi=(token*vh_count+vh)*dim+row0+r;
++            state[r]*=decay;
++            const vec4 hk=state[r]*key;
++            const float pred=sum_group<32>(((hk[0]+hk[1])+hk[2])+hk[3]);
++            const float delta=(static_cast<float>(p.v[token*p.v_stride+vh*dim+row0+r])-pred)*beta;
++            #pragma unroll
++            for (int i=0;i<4;++i) state[r][i]=fmaf(key[i],delta,state[r][i]);
++            if (lane==0)
++                p.deltas[(log_token*vh_count+vh)*dim+row0+r]=delta;
++            const vec4 hq=state[r]*query;
++            const float out=sum_group<32>(((hq[0]+hq[1])+hq[2])+hq[3]);
++            if (lane==0) p.out[vi]=bf16(out);
++        }
++    }
++    return;
++}
++
++extern "C" int launch_log4(const Arguments *p,int n,void *s) {
++    hipStream_t stream = reinterpret_cast<hipStream_t>(s);
++    hipLaunchKernelGGL(logged_gdn_verify4<2>,dim3(8,24,n),dim3(256),0,stream,*p);
++    return static_cast<int>(hipGetLastError());
++}
++
++struct Commit {
++    float *states;
++    const float *keys, *deltas, *decays;
++    const void *slots, *last, *track_ids, *track_steps;
++    int batch, capacity, scratch_capacity;
++    int slots_i64, last_i64, track_ids_i64, track_steps_i64;
++};
++
++__global__ void commit_log4_rows(Commit p) {
++    constexpr int D=128, VHEADS=24, KHEADS=8;
++    constexpr int64_t ssize=VHEADS*D*D;
++    const int layer=blockIdx.z/p.batch, req=blockIdx.z%p.batch;
++    const int vh=blockIdx.y, elem=blockIdx.x*256+threadIdx.x;
++    const int row=elem/32, k0=(elem%32)*4;
++    const int live=read_index(p.slots,req,p.slots_i64), last=read_index(p.last,req,p.last_i64);
++    if (live<0 || live>=p.capacity || last<0 || last>=4) return;
++    const int id=p.track_ids ? read_index(p.track_ids,req,p.track_ids_i64) : -1;
++    const int tracked=(id>=0 && id<p.capacity) ? read_index(p.track_steps,req,p.track_steps_i64) : -1;
++    const int offset=(vh*D+row)*D+k0;
++    const int64_t layerbase=static_cast<int64_t>(layer)*p.capacity;
++    auto dst=reinterpret_cast<vec4*>(p.states+(layerbase+live)*ssize+offset);
++    vec4 state=*dst;
++    for(int t=0;t<=last;++t) {
++        const int64_t token=(static_cast<int64_t>(layer)*p.scratch_capacity+req)*4+t;
++        const vec4 key=*reinterpret_cast<const vec4*>(p.keys+(token*KHEADS+vh/3)*D+k0);
++        const float delta=p.deltas[(token*VHEADS+vh)*D+row];
++        state*=p.decays[token*VHEADS+vh];
++        #pragma unroll
++        for(int i=0;i<4;++i) state[i]=fmaf(key[i],delta,state[i]);
++        if(t==tracked)
++            *reinterpret_cast<vec4*>(p.states+(layerbase+id)*ssize+offset)=state;
++    }
++    *dst=state;
++}
++
++extern "C" int commit_log4_layers(const Commit *p,int layers,void *s) {
++    hipStream_t stream=reinterpret_cast<hipStream_t>(s);
++    hipLaunchKernelGGL(commit_log4_rows,dim3(16,24,layers*p->batch),dim3(256),0,stream,*p);
++    return static_cast<int>(hipGetLastError());
++}
+diff --git a/hcu_sglang/layers/attention/linear/gdn_log4_front.py b/hcu_sglang/layers/attention/linear/gdn_log4_front.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..7cf1d05e523171b8c5be81452dc06e4ad8d982f4
+--- /dev/null
++++ b/hcu_sglang/layers/attention/linear/gdn_log4_front.py
+@@ -0,0 +1,156 @@
++"""Experimental Qwen TP2 VERIFY4 front end. The producer writes dense Q/K/V."""
++import os
++
++import torch
++import triton
++import triton.language as tl
++
++
++STEPS = 4
++HEAD = 128
++Q_HEADS = 8
++V_HEADS = 24
++QWIDTH = Q_HEADS * HEAD
++VWIDTH = V_HEADS * HEAD
++WIDTH = 2 * QWIDTH + VWIDTH
++
++# Read once before graph capture. Non-norm variants keep their original two waves.
++NORM_WARPS = int(os.environ.get("VERIFY4_FRONT_NORM_WARPS", "2"))
++if NORM_WARPS not in (1, 2):
++    raise ValueError("VERIFY4_FRONT_NORM_WARPS must be 1 or 2")
++
++
++@triton.jit
++def _reference_norm(v):
++    # AITER's aligned BF16 load gives two adjacent channels per wave64 lane.
++    # gfx936 reduces a wave with DPP row_shr 8/4/2/1, then combines 16-lane rows.
++    sq = v * v
++    pairs = tl.sum(tl.reshape(sq, (64, 2)), axis=1)
++    sums8 = tl.sum(tl.reshape(pairs, (4, 2, 8)), axis=1)
++    sums4 = tl.sum(tl.reshape(sums8, (4, 2, 4)), axis=1)
++    sums2 = tl.sum(tl.reshape(sums4, (4, 2, 2)), axis=1)
++    rows = tl.sum(tl.reshape(sums2, (4, 2)), axis=1)
++    halves = tl.sum(tl.reshape(rows, (2, 2)), axis=1)
++    total = tl.sum(halves, axis=0)
++    return tl.rsqrt(total + 1e-6)
++
++
++@triton.jit
++def _front(
++    qkvz, ba, state, windows, weight, slots, dst, z, b, a,
++    inv_q, inv_k, beta_out,
++    qkvz_s0: tl.constexpr, ba_s0: tl.constexpr,
++    s0: tl.constexpr, s1: tl.constexpr, s2: tl.constexpr,
++    m0: tl.constexpr, m1: tl.constexpr, m2: tl.constexpr, m3: tl.constexpr,
++    ROWS: tl.constexpr, Q: tl.constexpr, V: tl.constexpr, H: tl.constexpr,
++    D: tl.constexpr, TILE: tl.constexpr, WITH_NORM: tl.constexpr,
++    WITH_BETA: tl.constexpr,
++):
++    request = tl.program_id(0)
++    tile = tl.program_id(1)
++    channel_start = tile * TILE
++    lanes = tl.arange(0, TILE)
++    c = channel_start + lanes
++    first_row = request * 4
++
++    if channel_start < V:
++        for step in tl.static_range(4):
++            row = first_row + step
++            proj_z = tl.load(qkvz + row * qkvz_s0 + D + c)
++            tl.store(z + row * V + c, proj_z)
++    if channel_start == 0:
++        for step in tl.static_range(4):
++            row = first_row + step
++            gate_b = tl.load(ba + row * ba_s0 + lanes, lanes < H, other=0)
++            gate_a = tl.load(ba + row * ba_s0 + H + lanes, lanes < H, other=0)
++            tl.store(b + row * H + lanes, gate_b, lanes < H)
++            tl.store(a + row * H + lanes, gate_a, lanes < H)
++            if WITH_BETA:
++                beta = 1.0 / (1.0 + tl.exp(-gate_b.to(tl.float32)))
++                tl.store(beta_out + row * H + lanes, beta, lanes < H)
++
++    slot = tl.load(slots + request).to(tl.int64)
++    if slot < 0:
++        # Legacy conv outputs are unspecified for a padded request.
++        return
++    snapshot = request
++    s = state + slot * s0 + c * s1
++    m = windows + snapshot * m0 + c * m2
++    h0 = tl.load(s)
++    h1 = tl.load(s + s2)
++    h2 = tl.load(s + 2 * s2)
++    w = weight + c * 4
++    w0 = tl.load(w)
++    w1 = tl.load(w + 1)
++    w2 = tl.load(w + 2)
++    w3 = tl.load(w + 3)
++
++    offset = tl.where(channel_start < Q, 0, tl.where(channel_start < 2 * Q, Q, 2 * Q))
++    pitch = tl.where(channel_start < 2 * Q, Q, V)
++    out = dst + offset * ROWS + c - offset
++    for step in tl.static_range(4):
++        row = first_row + step
++        current = tl.load(qkvz + row * qkvz_s0 + c)
++        acc = tl.zeros((TILE,), dtype=tl.float32)
++        acc += h0 * w0
++        acc += h1 * w1
++        acc += h2 * w2
++        acc += current * w3
++        # Rounding here matches the baseline's conv store followed by a BF16 Q/K load.
++        value = (acc / (1 + tl.exp(-acc))).to(tl.bfloat16)
++        tl.store(out + row * pitch, value)
++        if WITH_NORM:
++            if channel_start < 2 * Q:
++                fv = value.to(tl.float32)
++                inv = _reference_norm(fv)
++                if channel_start < Q:
++                    tl.store(inv_q + row * (Q // TILE) + tile, inv)
++                else:
++                    tl.store(inv_k + row * (Q // TILE) + tile - Q // TILE, inv)
++        # Scratch and live histories use independent slot maps.
++        if snapshot >= 0:
++            if step == 0:
++                tl.store(m, h1)
++                tl.store(m + m3, h2)
++            tl.store(m + (step+2) * m3, current)
++        h0, h1, h2 = h1, h2, current
++
++    # The sampled accept commits the live window. Skipped requests retain their original history.
++
++
++def launch(qkvz, ba, state, windows, weight, slots):
++    """Split projections, roll four candidate conv windows and emit normalized-gate metadata.
++
++    Missing optional outputs are None. Inverse norms are [rows, 8] FP32, beta is
++    [rows, 24] FP32. Supports independent per-request live and snapshot slots.
++    The caller supplies a six-value rolling view with overlapping step/window
++    strides. Each valid row has four positions and no draft-tree branching.
++    """
++    with_norm = with_beta = True
++    rows = qkvz.shape[0]
++    assert qkvz.shape == (rows, WIDTH + VWIDTH) and rows == STEPS * slots.numel()
++    assert ba.shape == (rows, 2 * V_HEADS)
++    assert state.shape[1:] == (WIDTH, 3) and windows.shape[1:] == (STEPS, WIDTH, 3)
++    assert windows.stride() == (WIDTH * 6, 1, 6, 1)
++    assert weight.shape == (WIDTH, 4) and weight.is_contiguous()
++    assert qkvz.stride(-1) == ba.stride(-1) == 1
++    assert slots.is_contiguous()
++    assert qkvz.dtype == ba.dtype == state.dtype == windows.dtype == weight.dtype == torch.bfloat16
++
++    values = qkvz.new_empty(rows * WIDTH)
++    z = qkvz.new_empty((rows, V_HEADS, HEAD))
++    b = ba.new_empty((rows, V_HEADS))
++    a = ba.new_empty((rows, V_HEADS))
++    inv_q = qkvz.new_empty((rows, Q_HEADS), dtype=torch.float32) if with_norm else None
++    inv_k = qkvz.new_empty((rows, Q_HEADS), dtype=torch.float32) if with_norm else None
++    beta = ba.new_empty((rows, V_HEADS), dtype=torch.float32) if with_beta else None
++
++    _front[(rows // STEPS, WIDTH // HEAD)](
++        qkvz, ba, state, windows, weight, slots, values, z, b, a,
++        inv_q, inv_k, beta, qkvz.stride(0), ba.stride(0), *state.stride(), *windows.stride(),
++        rows, QWIDTH, VWIDTH, V_HEADS, WIDTH, HEAD, with_norm, with_beta,
++        num_warps=(NORM_WARPS if with_norm else 2), num_stages=2,
++    )
++    q, k, v = values.split((rows * QWIDTH, rows * QWIDTH, rows * VWIDTH))
++    return (q.view(1, rows, Q_HEADS, HEAD), k.view(1, rows, Q_HEADS, HEAD),
++            v.view(1, rows, V_HEADS, HEAD), z, b, a, inv_q, inv_k, beta)
+diff --git a/hcu_sglang/layers/attention/linear/gdn_log4_native.py b/hcu_sglang/layers/attention/linear/gdn_log4_native.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..400459b98d136c1a9e4cafcb467823eb418b864a
+--- /dev/null
++++ b/hcu_sglang/layers/attention/linear/gdn_log4_native.py
+@@ -0,0 +1,134 @@
++"""Native FP32 GDN log4 recurrence and batched all-layer commit for gfx936."""
++import ctypes as ct
++import fcntl
++import functools
++import hashlib
++import os
++from pathlib import Path
++import shutil
++import subprocess
++
++import torch
++import triton
++import triton.language as tl
++
++
++def pointer_fields(names):
++    return [(name, ct.c_void_p) for name in names.split()]
++
++
++def integer_fields(names):
++    return [(name, ct.c_int) for name in names.split()]
++
++
++class Verify(ct.Structure):
++    _fields_ = (pointer_fields("q k v a b a_log dt_bias live keys deltas decays slots inv_q inv_k beta out")
++                + integer_fields("q_stride k_stride v_stride a_stride b_stride bias_is_fp32 live_capacity slots_i64")
++                + [("scale", ct.c_float)])
++
++
++class Commit(ct.Structure):
++    _fields_ = (pointer_fields("states keys deltas decays slots last track_ids track_steps")
++                + integer_fields("batch capacity scratch_capacity slots_i64 last_i64 track_ids_i64 track_steps_i64"))
++
++
++@functools.lru_cache(maxsize=1)
++def library():
++    source = Path(__file__).with_name("csrc") / "gdn_log4.hip"
++    compiler = os.environ.get("HIPCC") or shutil.which("hipcc") or "/opt/dtk/bin/hipcc"
++    flags = ["--offload-arch=gfx936", "-O3", "-std=c++17", "-ffp-contract=off", "-fPIC", "-shared", "-x", "hip"]
++    key = hashlib.sha256(source.read_bytes() + repr((compiler, flags, torch.version.hip)).encode()).hexdigest()[:20]
++    build = Path(os.environ.get("SGLANG_HCU_LOG4_BUILD_DIR", Path.home()/".cache/sglang/gdn_log4")) / key
++    build.mkdir(parents=True, exist_ok=True)
++    binary = build / "log4.so"
++    with (build/"build.lock").open("a+") as lock:
++        fcntl.flock(lock,fcntl.LOCK_EX)
++        if not binary.is_file():
++            temporary = binary.with_suffix(f".{os.getpid()}.tmp")
++            subprocess.run([compiler, *flags, str(source), "-o", str(temporary)], check=True)
++            temporary.replace(binary)
++    lib = ct.CDLL(str(binary))
++    for fn, args in ((lib.launch_log4,Verify), (lib.commit_log4_layers,Commit)):
++        fn.argtypes = [ct.POINTER(args),ct.c_int,ct.c_void_p]
++        fn.restype = ct.c_int
++    return lib
++
++
++def ptr(tensor):
++    return tensor.data_ptr() if tensor is not None else None
++
++
++def is_i64(tensor):
++    if tensor is None:
++        return 0
++    if tensor.dtype not in (torch.int32,torch.int64) or not tensor.is_contiguous():
++        raise ValueError("log4 slot and step maps must be contiguous int32 or int64")
++    return int(tensor.dtype == torch.int64)
++
++
++def launch(fn, args, count, device):
++    status = fn(ct.byref(args), count, torch.cuda.current_stream(device).cuda_stream)
++    if status:
++        raise RuntimeError(f"GDN log4 {fn.__name__} failed: HIP {status}")
++
++
++def update(front, state, slots, layer):
++    q,k,v,_,b,a,iq,ik,beta = front
++    live = state.temporal
++    n = slots.numel()
++    if n>state.log4_k.shape[0] or q.shape != (1,4*n,8,128) or v.shape != (1,4*n,24,128):
++        raise ValueError("log4 needs four positions/request and TP2 (8 K heads, 24 V heads, D128)")
++    if live.shape[1:]!=(24,128,128) or live.dtype!=torch.float32 or not live.is_contiguous():
++        raise ValueError(f"log4 needs contiguous FP32 temporal state, got {live.shape}/{live.stride()}/{live.dtype}")
++    if layer.A_log.dtype != torch.float32 or layer.dt_bias.dtype not in (torch.bfloat16,torch.float32):
++        raise ValueError("log4 requires FP32 A_log and BF16/FP32 dt_bias")
++    out = torch.empty_like(v)
++    tensors=(q,k,v,a,b,layer.A_log,layer.dt_bias,live,state.log4_k,state.log4_delta,state.log4_decay,slots,iq,ik,beta,out)
++    args=Verify(*map(ptr,tensors),q.stride(1),k.stride(1),v.stride(1),a.stride(0),b.stride(0),
++                int(layer.dt_bias.dtype==torch.float32),live.shape[0],is_i64(slots),128**-0.5)
++    if n:
++        launch(library().launch_log4,args,n,live.device)
++    return out
++
++
++@triton.jit
++def _commit_conv(windows, hist, slots, accepted, ids, steps,
++                 s0:tl.constexpr,s1:tl.constexpr,s2:tl.constexpr,s3:tl.constexpr,
++                 CAP:tl.constexpr,SCRATCH:tl.constexpr,TRACK:tl.constexpr,BLOCK:tl.constexpr):
++    row, layer = tl.program_id(0), tl.program_id(2)
++    c=tl.program_id(1)*BLOCK+tl.arange(0,BLOCK)
++    live=tl.load(slots+row).to(tl.int64)
++    last=tl.load(accepted+row)
++    if live<0 or live>=CAP or last<0 or last>=4:
++        return
++    win=windows+((layer.to(tl.int64)*SCRATCH+row)*5120+c)*6
++    base=hist+layer.to(tl.int64)*s0+c*s2
++    for j in tl.static_range(3):
++        val=tl.load(win+last+j)
++        tl.store(base+live*s1+j*s3,val)
++    if TRACK:
++        dst=tl.load(ids+row).to(tl.int64)
++        t=tl.load(steps+row)
++        if dst>=0 and dst<CAP and t>=0 and t<=last:
++            for j in tl.static_range(3):
++                checkpoint=tl.load(win+t+j)
++                tl.store(base+dst*s1+j*s3,checkpoint)
++
++
++def commit(pool, slots, accepted, ids, steps):
++    state=pool.mamba_cache
++    live=state.temporal
++    n=slots.numel()
++    if not n:
++        return
++    track=ids is not None and steps is not None
++    ids,steps=(ids[:n],steps[:n]) if track else (None,None)
++    layers,capacity=live.shape[:2]
++    if live.ndim!=5 or not live.is_contiguous() or n>pool.log4_k.shape[1]:
++        raise ValueError("incompatible live pool or scratch capacity for GDN log4 commit")
++    tensors=(live,pool.log4_k,pool.log4_delta,pool.log4_decay,slots,accepted,ids,steps)
++    args=Commit(*map(ptr,tensors),n,capacity,pool.log4_k.shape[1],*map(is_i64,(slots,accepted,ids,steps)))
++    launch(library().commit_log4_layers,args,layers,live.device)
++    hist=state.conv[0]
++    _commit_conv[(n,20,layers)](pool.log4_conv,hist,slots,accepted,ids,steps,
++                               *hist.stride(),capacity,pool.log4_k.shape[1],track,256)
+diff --git a/hcu_sglang/layers/attention/linear/gdn_log4_serving.py b/hcu_sglang/layers/attention/linear/gdn_log4_serving.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..8448e46912656d47154385f9331e8f09f68fe5c6
+--- /dev/null
++++ b/hcu_sglang/layers/attention/linear/gdn_log4_serving.py
+@@ -0,0 +1,51 @@
++"""Process-local GDN VERIFY4 hooks. Decode and prefill keep the normal Qwen path."""
++from functools import lru_cache
++import logging
++import torch
++
++from . import gdn_log4_front as front
++from . import gdn_log4_native as native
++
++log=logging.getLogger(__name__)
++
++
++@lru_cache(maxsize=None)
++def _dispatch(phase, device, capture):
++    log.info("HCU_GDN_LOG4 %s device=%s graph_capture=%s",phase,device,capture)
++
++
++def around_forward(original,self,hidden_states,forward_batch):
++    if not forward_batch.forward_mode.is_target_verify():
++        return original(self,hidden_states,forward_batch)
++    from sglang.srt.model_executor.forward_context import get_attn_backend
++    backend=get_attn_backend()
++    linear=getattr(backend,"linear_attn_backend",backend)
++    req=linear.req_to_token_pool
++    if not getattr(req.mamba_pool,"log4_enabled",False):
++        return original(self,hidden_states,forward_batch)
++    if forward_batch.spec_info.draft_token_num!=4 or self.attn.bias is not None or self.attn.activation not in ("silu","swish"):
++        raise ValueError("GDN log4 expects linear VERIFY4 and a bias-free SiLU convolution")
++    qkvz,ba=self._forward_input_proj(hidden_states)
++    n=qkvz.shape[0]//4
++    state=req.mamba2_layer_cache(self.attn.layer_id)
++    slots=linear.forward_metadata.mamba_cache_indices[:n]
++    prepared=front.launch(qkvz,ba,state.conv[0],state.intermediate_conv_window[0],self.attn.conv_weights,slots)
++    y=native.update(prepared,state,slots,self.attn)
++    z=prepared[3]
++    # Qwen's ordinary BF16 gated norm and row-parallel output projection.
++    y=self.norm(y.reshape(-1,128),z.reshape(-1,128)).reshape(qkvz.shape[0],24*128)
++    _dispatch("VERIFY4",qkvz.device.index,torch.cuda.is_current_stream_capturing())
++    return self.out_proj(y)[0]
++
++
++def around_commit(original,self,last_correct_step_indices,mamba_track_indices,mamba_steps_to_track,
++                  model,req_pool_indices=None):
++    linear=self.linear_attn_backend
++    pool=linear.req_to_token_pool.mamba_pool
++    if not getattr(pool,"log4_enabled",False):
++        return original(self,last_correct_step_indices,mamba_track_indices,mamba_steps_to_track,model,req_pool_indices)
++    n=last_correct_step_indices.numel()
++    slots=linear.forward_metadata.mamba_cache_indices[:n]
++    ids=linear._translate_mamba_indices(mamba_track_indices) if mamba_track_indices is not None else None
++    native.commit(pool,slots,last_correct_step_indices,ids,mamba_steps_to_track)
++    _dispatch("ACCEPT_COMMIT",slots.device.index,torch.cuda.is_current_stream_capturing())
+diff --git a/hcu_sglang/mem_cache/gdn_log4_pool.py b/hcu_sglang/mem_cache/gdn_log4_pool.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab93f51aa40b593c7c8da4406fc6477c30116cbd
+--- /dev/null
++++ b/hcu_sglang/mem_cache/gdn_log4_pool.py
+@@ -0,0 +1,105 @@
++from dataclasses import dataclass
++import logging
++import os
++
++import torch
++from sglang.srt.mem_cache.memory_pool import MambaPool
++
++logger = logging.getLogger(__name__)
++
++
++def enabled():
++    return os.environ.get("HCU_GDN_LOG4", "0") == "1"
++
++
++@dataclass(kw_only=True, frozen=True)
++class Log4State(MambaPool.SpeculativeState):
++    log4_k: torch.Tensor
++    log4_delta: torch.Tensor
++    log4_decay: torch.Tensor
++
++
++def check_geometry(params, steps, topk):
++    shape = params.shape
++    if (params.is_kda or steps != 4 or topk not in (1, None)
++        or tuple(shape.temporal) != (24, 128, 128)
++        or len(shape.conv) != 1 or tuple(shape.conv[0]) != (5120, 3)
++        or getattr(shape, "num_k_heads_per_tp", 8) != 8
++        or params.dtype.temporal != torch.float32 or params.dtype.conv != torch.bfloat16):
++        raise ValueError("HCU_GDN_LOG4 requires linear VERIFY4, BF16 conv[5120,3] and FP32 GDN state[24,128,128] on each TP rank")
++
++
++def allocate_records(layers, slots, device):
++    shape = (layers, slots, 4)
++    return dict(
++        log4_k=torch.empty((*shape, 8, 128), dtype=torch.float32, device=device),
++        log4_delta=torch.empty((*shape, 24, 128), dtype=torch.float32, device=device),
++        log4_decay=torch.empty((*shape, 24), dtype=torch.float32, device=device),
++    )
++
++
++def scratch_bytes_per_layer():
++    records = 4 * (8 * 128 + 24 * 128 + 24) * 4
++    conv = 5120 * 6 * 2
++    return records + conv
++
++
++def scratch_rows(slots, ratio, max_requests):
++    admission_cap = slots // ratio
++    return min(admission_cap, max_requests) if max_requests is not None else admission_cap
++
++
++def charged_bytes(slots, ratio, max_requests, persistent_bytes, scratch_bytes):
++    scratch_slots = scratch_rows(slots, ratio, max_requests)
++    return (slots + 1) * persistent_bytes + (scratch_slots + 1) * scratch_bytes
++
++
++def around_memory_budget(original, config, total_rest_memory):
++    if not enabled() or config.is_draft_worker:
++        return original(config, total_rest_memory)
++    from sglang.srt.runtime_context import get_context, get_exec, get_memory, get_schedule, get_spec
++    mamba = get_exec().mamba
++    spec = get_spec()
++    schedule = get_schedule()
++    tracking_supported = (
++        mamba.enable_mamba_extra_buffer_lazy and not schedule.disable_overlap_schedule
++    ) or (
++        mamba.enable_mamba_extra_buffer and not mamba.enable_mamba_extra_buffer_lazy
++        and schedule.disable_overlap_schedule
++    )
++    if (config.hybrid_gdn_config is None or config.pp_size != 1 or
++        get_memory().disable_radix_cache or not tracking_supported or
++        mamba.enable_linear_replayssm or mamba.enable_linear_replayssm_spec or
++        schedule.page_size != 64):
++        raise ValueError("HCU_GDN_LOG4 requires PP1 GDN with page_size 64 and extra_buffer_lazy (overlap) or extra_buffer (synchronous)")
++    params = config.mambaish_config.mamba2_cache_params
++    check_geometry(params, spec.speculative_num_draft_tokens, spec.speculative_eagle_topk)
++    persistent_bytes = int(params.mamba_cache_per_req + config.extra_mamba_cache_bytes_per_req)
++    scratch_bytes = scratch_bytes_per_layer() * len(params.layers)
++    ratio = config._calculate_mamba_ratio()
++    max_requests = schedule.max_running_requests
++    if max_requests is not None:
++        max_requests //= config.attn_dp_size
++    if schedule.max_mamba_cache_size is not None:
++        slots = schedule.max_mamba_cache_size // config.attn_dp_size
++        source = "mamba_pool.per_dp_shard"
++    else:
++        budget = int(total_rest_memory * (1 << 30) * schedule.mamba_full_memory_ratio
++                     / (1 + schedule.mamba_full_memory_ratio))
++        lo, hi = 0, max(0, budget // persistent_bytes)
++        while lo < hi:
++            mid = (lo + hi + 1) // 2
++            if charged_bytes(mid, ratio, max_requests, persistent_bytes, scratch_bytes) <= budget:
++                lo = mid
++            else:
++                hi = mid - 1
++        slots = lo
++        source = "mamba_pool.memory_budget_spec"
++    if slots < ratio:
++        raise ValueError("insufficient memory for one GDN request and its radix/verify slots")
++    get_context().override(source, max_mamba_cache_size=slots)
++    charged = charged_bytes(slots, ratio, max_requests, persistent_bytes, scratch_bytes)
++    logger.info("HCU GDN LOG4 budget: persistent_slots=%d scratch_slots=%d layers=%d "
++                "bytes_per_scratch_slot_layer=%d charged_bytes=%d", slots + 1,
++                scratch_rows(slots, ratio, max_requests) + 1, len(params.layers), scratch_bytes_per_layer(), charged)
++    return total_rest_memory - charged / (1 << 30)
+diff --git a/hcu_sglang/mem_cache/mamba_pool.py b/hcu_sglang/mem_cache/mamba_pool.py
+index d6582396cc08679f04a5065415efd3a0340fb376..6ef2128c4970af1ed67e147f63758f0f5a9cde49 100644
+--- a/hcu_sglang/mem_cache/mamba_pool.py
++++ b/hcu_sglang/mem_cache/mamba_pool.py
+@@ -38,6 +38,14 @@ def __init__(
+     envelope_layout: bool = False,
+     enable_linear_replayssm_spec: bool = False,
+ ):
++    from hcu_sglang.mem_cache import gdn_log4_pool
++
++    log4 = gdn_log4_pool.enabled() and speculative_num_draft_tokens is not None
++    if log4:
++        gdn_log4_pool.check_geometry(cache_params, speculative_num_draft_tokens, speculative_eagle_topk)
++        if enable_linear_replayssm or enable_linear_replayssm_spec:
++            raise ValueError("HCU_GDN_LOG4 owns verify scratch; disable other ReplaySSM backends")
++    self.log4_enabled = log4
+     conv_state_shape = cache_params.shape.conv
+     temporal_state_shape = cache_params.shape.temporal
+     conv_dtype = cache_params.dtype.conv
+@@ -276,7 +284,7 @@ def __init__(
+             # KDA verify kernel takes intermediate_states_buffer=None (skips the
+             # per-step write, CACHE_INTERMEDIATE_STATES=False) and the commit
+             # replays the ring into the checkpoint instead. This is the memory win.
+-            if enable_linear_replayssm_spec:
++            if enable_linear_replayssm_spec or log4:
+                 intermediate_ssm_state_cache = None
+             else:
+                 intermediate_ssm_state_cache = torch.zeros(
+@@ -312,7 +320,7 @@ def __init__(
+             # `conv_window_dedup_enabled` for the full rationale. The
+             # `fused_conv_window_scatter_with_mask` scatter is layout-agnostic,
+             # so the dense fallback reads correctly through the same code path.
+-            dedup_conv_window = (
++            dedup_conv_window = log4 or (
+                 not cache_params.shape.disable_conv_window_dedup
+                 and conv_window_dedup_enabled(
+                     _is_npu, _is_cpu, speculative_eagle_topk, cache_params.is_kda
+@@ -362,7 +370,20 @@ def __init__(
+                     for conv_shape in dense_conv_shapes
+                 ]
+                 self._intermediate_conv_window_phys = intermediate_conv_window_cache
+-            self.mamba_cache = self.SpeculativeState(
++            records = {}
++            state_type = self.SpeculativeState
++            if log4:
++                records = gdn_log4_pool.allocate_records(num_mamba_layers, spec_state_size + 1, device)
++                state_type = gdn_log4_pool.Log4State
++                self.log4_k = records["log4_k"]
++                self.log4_delta = records["log4_delta"]
++                self.log4_decay = records["log4_decay"]
++                self.log4_conv = self._intermediate_conv_window_phys[0]
++                logger.info("HCU GDN LOG4 pool: layers=%d rows=%d rolling_conv=%s; "
++                            "radix checkpoints use the standard temporal/conv slots",
++                            num_mamba_layers, spec_state_size + 1, tuple(self.log4_conv.shape))
++            self.mamba_cache = state_type(
++                **records,
+                 conv=conv_state,
+                 temporal=temporal_state,
+                 intermediate_ssm=intermediate_ssm_state_cache,
+@@ -543,6 +564,10 @@ def register_hooks():
+         fn = globals()[name]
+         _METHODS[name] = types.FunctionType(fn.__code__, vars(native), name, fn.__defaults__)
+         _METHODS[name].__kwdefaults__ = fn.__kwdefaults__
++    from hcu_sglang.mem_cache.gdn_log4_pool import enabled, around_memory_budget
++    if enabled():
++        HookRegistry.register('sglang.srt.mem_cache.kv_cache_configurator.KVCacheConfigurator._handle_max_mamba_cache',
++                              around_memory_budget, HookType.AROUND)
+     HookRegistry.register('sglang.srt.mem_cache.memory_pool.MambaPool.__init__', around_init, HookType.AROUND)
+     HookRegistry.register('sglang.srt.mem_cache.memory_pool.MambaPool._should_fuse_slot_ops', around_should_fuse_slot_ops, HookType.AROUND)
+ 
+diff --git a/hcu_sglang/models/qwen/qwen3_5.py b/hcu_sglang/models/qwen/qwen3_5.py
+index 70e359f0b241f72de9a9eb0260afc37d2e594081..849b816705a24e4844a09ac8f775735db43abe2b 100644
+--- a/hcu_sglang/models/qwen/qwen3_5.py
++++ b/hcu_sglang/models/qwen/qwen3_5.py
+@@ -56,6 +56,16 @@ def register() -> None:
+             gdn_int8.around_forward,
+             HookType.AROUND,
+         )
++    if get_bool_env_var("HCU_GDN_LOG4") and is_hcu():
++        from hcu_sglang.layers.attention.linear import gdn_log4_serving
++
++        HookRegistry.register(
++            _MODULE + ".Qwen3_5GatedDeltaNet.forward", gdn_log4_serving.around_forward, HookType.AROUND
++        )
++        HookRegistry.register(
++            "sglang.srt.layers.attention.hybrid_linear_attn_backend.HybridLinearAttnBackend.update_mamba_state_after_mtp_verify",
++            gdn_log4_serving.around_commit, HookType.AROUND
++        )
+     for fusion in (qwen_rms_int8, qwen_rms_fp8):
+         if fusion.enabled:
+             for target in (
+diff --git a/tests/contracts/hcu_source_alignment_targets.json b/tests/contracts/hcu_source_alignment_targets.json
+index b9815ae5432a748af31ba201a0944eec33237034..7605a2f8f0063ab39986162fc90e612437c454b6 100644
+--- a/tests/contracts/hcu_source_alignment_targets.json
++++ b/tests/contracts/hcu_source_alignment_targets.json
+@@ -757,6 +757,13 @@
+     "handle_model_capability_adjustments",
+     "handle_model_specific_adjustments"
+   ],
++  "optional_hook_targets": {
++    "HCU_GDN_LOG4=1": [
++      "sglang.srt.layers.attention.hybrid_linear_attn_backend.HybridLinearAttnBackend.update_mamba_state_after_mtp_verify",
++      "sglang.srt.mem_cache.kv_cache_configurator.KVCacheConfigurator._handle_max_mamba_cache",
++      "sglang.srt.models.qwen3_5.Qwen3_5GatedDeltaNet.forward"
++    ]
++  },
+   "official_sha": "baa9befa381511cd4d56f83980951e5a45fffc6d",
+   "profile": "fixed official, HCU default registration; not whole-model equivalence",
+   "source_sha": "15c7204b7a3b6edaa222cff80018d8e5f2b2ad0e"
+diff --git a/tests/runtime/qwen_gdn_log4.py b/tests/runtime/qwen_gdn_log4.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a823b93bfda72e5156e11909a6738e922077da36
+--- /dev/null
++++ b/tests/runtime/qwen_gdn_log4.py
+@@ -0,0 +1,64 @@
++from types import SimpleNamespace
++from unittest import TestCase
++from unittest.mock import Mock, patch
++
++import torch
++
++from hcu_sglang.layers.attention.linear import gdn_log4_serving as log4
++from sglang.srt.model_executor.forward_context import ForwardContext, forward_context
++
++
++class Log4ServingTests(TestCase):
++    def test_prefill_uses_previous_forward(self):
++        batch = SimpleNamespace(forward_mode=SimpleNamespace(is_target_verify=lambda: False))
++        previous = Mock(return_value=object())
++        model, hidden = object(), object()
++        self.assertIs(log4.around_forward(previous, model, hidden, batch), previous.return_value)
++        previous.assert_called_once_with(model, hidden, batch)
++
++    def test_default_pool_uses_previous_commit(self):
++        pool = SimpleNamespace(log4_enabled=False)
++        linear = SimpleNamespace(req_to_token_pool=SimpleNamespace(mamba_pool=pool))
++        hybrid = SimpleNamespace(linear_attn_backend=linear)
++        args = [object() for _ in range(5)]
++        previous = Mock(return_value=object())
++        self.assertIs(log4.around_commit(previous, hybrid, *args), previous.return_value)
++        previous.assert_called_once_with(hybrid, *args)
++
++    def test_hybrid_commit_uses_only_actual_rows_and_translates_checkpoints(self):
++        slots = torch.tensor([6, 2, -1, -1], dtype=torch.int32)
++        accepted = torch.tensor([1, 3], dtype=torch.int32)
++        virtual = torch.tensor([4, -1], dtype=torch.int64)
++        physical = torch.tensor([21, -1], dtype=torch.int64)
++        steps = torch.tensor([0, -1], dtype=torch.int32)
++        pool = SimpleNamespace(log4_enabled=True)
++        linear = SimpleNamespace(
++            req_to_token_pool=SimpleNamespace(mamba_pool=pool),
++            forward_metadata=SimpleNamespace(mamba_cache_indices=slots),
++            _translate_mamba_indices=Mock(return_value=physical),
++        )
++        hybrid = SimpleNamespace(linear_attn_backend=linear)
++        previous = Mock()
++        with (patch.object(log4.native, "commit") as commit,
++              patch.object(log4.torch.cuda, "is_current_stream_capturing", return_value=False)):
++            log4.around_commit(previous, hybrid, accepted, virtual, steps, None)
++        previous.assert_not_called()
++        linear._translate_mamba_indices.assert_called_once_with(virtual)
++        owner, rows, last, ids, tracked = commit.call_args.args
++        self.assertIs(owner, pool)
++        self.assertEqual(rows.tolist(), [6, 2])
++        self.assertEqual(rows.data_ptr(), slots.data_ptr())
++        self.assertIs(last, accepted)
++        self.assertIs(ids, physical)
++        self.assertIs(tracked, steps)
++
++    def test_verify_with_checkpoint_pool_uses_current_forward_context(self):
++        batch = SimpleNamespace(forward_mode=SimpleNamespace(is_target_verify=lambda: True))
++        req = SimpleNamespace(mamba_pool=SimpleNamespace(log4_enabled=False))
++        backend = SimpleNamespace(linear_attn_backend=SimpleNamespace(req_to_token_pool=req))
++        previous = Mock(return_value=object())
++        model, hidden = object(), object()
++        with forward_context(ForwardContext(backend)):
++            actual = log4.around_forward(previous, model, hidden, batch)
++        self.assertIs(actual, previous.return_value)
++        previous.assert_called_once_with(model, hidden, batch)
+diff --git a/tests/test_gdn_log4_pool.py b/tests/test_gdn_log4_pool.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0d505c1feea03e466e0dbd16910298af7e900a59
+--- /dev/null
++++ b/tests/test_gdn_log4_pool.py
+@@ -0,0 +1,179 @@
++from contextlib import ExitStack
++from importlib.util import find_spec
++from types import FunctionType, SimpleNamespace
++from pathlib import Path
++import os
++import subprocess
++import sys
++import unittest
++from unittest.mock import Mock, patch
++
++
++@unittest.skipUnless(find_spec("torch") and find_spec("sglang"), "requires torch and SGLang")
++class Log4PoolTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        import torch
++        from hcu_sglang.mem_cache import gdn_log4_pool, mamba_pool
++        from sglang.srt.mem_cache import memory_pool
++        from sglang.srt import runtime_context
++
++        cls.torch = torch
++        cls.feature = gdn_log4_pool
++        cls.native = memory_pool
++        cls.runtime = runtime_context
++        init = mamba_pool.__init__
++        constructor = FunctionType(init.__code__, vars(memory_pool), "__init__", init.__defaults__)
++        constructor.__kwdefaults__ = init.__kwdefaults__
++        cls.constructor = staticmethod(constructor)
++
++    def setUp(self):
++        self.params = SimpleNamespace(
++            shape=SimpleNamespace(
++                temporal=(24, 128, 128), conv=[(5120, 3)], conv_kernel=4,
++                num_k_heads_per_tp=8, disable_conv_window_dedup=False,
++            ),
++            dtype=SimpleNamespace(temporal=self.torch.float32, conv=self.torch.bfloat16),
++            is_kda=False, use_hcu_kda=False, layers=[1, 2],
++            mamba_cache_per_req=2 * (24 * 128 * 128 * 4 + 5120 * 3 * 2),
++        )
++
++    def build(self, enabled):
++        native = self.native
++        pool = object.__new__(native.MambaPool)
++        with ExitStack() as stack:
++            stack.enter_context(patch.dict("os.environ", {"HCU_GDN_LOG4": str(int(enabled))}))
++            stack.enter_context(patch.object(native.MambaPool, "_warmup_fused_copy_slot_kernel", lambda _: None))
++            stack.enter_context(patch.object(native, "_is_cpu", False))
++            stack.enter_context(patch.object(native, "conv_window_dedup_enabled", return_value=False))
++            self.constructor(
++                pool, size=3, spec_state_size=1, cache_params=self.params,
++                mamba_layer_ids=self.params.layers, device="cpu",
++                speculative_num_draft_tokens=4, speculative_eagle_topk=1,
++            )
++        return pool
++
++    def test_log4_physical_storage_and_native_cow(self):
++        pool = self.build(True)
++        self.assertTrue(pool.log4_enabled)
++        self.assertIsNone(pool.mamba_cache.intermediate_ssm)
++        self.assertEqual(tuple(pool.log4_conv.shape), (2, 2, 5120, 6))
++        state = pool.mamba_cache.at_layer_idx(1)
++        self.assertEqual(state.intermediate_conv_window[0].stride(), (30720, 1, 6, 1))
++        self.assertEqual(state.intermediate_conv_window[0].data_ptr(), pool.log4_conv[1].data_ptr())
++        for key, shape in (("log4_k", (2, 4, 8, 128)), ("log4_delta", (2, 4, 24, 128)), ("log4_decay", (2, 4, 24))):
++            with self.subTest(key=key):
++                view = getattr(state, key)
++                self.assertEqual(tuple(view.shape), shape)
++                self.assertEqual(view.dtype, self.torch.float32)
++                self.assertEqual(view.data_ptr(), getattr(pool, key)[1].data_ptr())
++        tensors = (pool.log4_conv, pool.log4_k, pool.log4_delta, pool.log4_decay)
++        physical_scratch = sum(t.numel() * t.element_size() for t in tensors)
++        self.assertEqual(physical_scratch, 2 * 2 * self.feature.scratch_bytes_per_layer())
++        expected = self.feature.charged_bytes(3, 3, 1, self.params.mamba_cache_per_req, physical_scratch // 2)
++        self.assertEqual(int(pool.mem_usage * (1 << 30)), expected)
++        source, destination = self.torch.tensor([1]), self.torch.tensor([2])
++        state.temporal[1].fill_(2.5)
++        state.conv[0][1].fill_(7)
++        with patch.object(self.native.MambaPool, "_should_fuse_slot_ops", lambda _: False):
++            pool.copy_from(source, destination)
++        state.temporal[1].zero_()
++        state.conv[0][1].zero_()
++        self.assertTrue(self.torch.all(state.temporal[2] == 2.5))
++        self.assertTrue(self.torch.all(state.conv[0][2] == 7))
++
++    def test_disabled_uses_full_snapshots_and_original_budget(self):
++        pool = self.build(False)
++        self.assertFalse(pool.log4_enabled)
++        self.assertFalse(hasattr(pool, "log4_k"))
++        state = pool.mamba_cache
++        self.assertIs(type(state), self.native.MambaPool.SpeculativeState)
++        self.assertEqual(tuple(state.intermediate_ssm.shape), (2, 2, 4, 24, 128, 128))
++        self.assertEqual(tuple(state.intermediate_conv_window[0].shape), (2, 2, 4, 5120, 3))
++        self.assertTrue(state.intermediate_conv_window[0].is_contiguous())
++        original = Mock(return_value=3.5)
++        config = SimpleNamespace(is_draft_worker=False)
++        with patch.dict("os.environ", {"HCU_GDN_LOG4": "0"}):
++            self.assertEqual(self.feature.around_memory_budget(original, config, 4), 3.5)
++        original.assert_called_once_with(config, 4)
++
++    def get_budget(self, slots=160, max_requests=48, ratio=4, lazy=True, overlap=True, rest=2, dp=1):
++        config = SimpleNamespace(
++            is_draft_worker=False, hybrid_gdn_config=object(), pp_size=1, attn_dp_size=dp,
++            extra_mamba_cache_bytes_per_req=32, _calculate_mamba_ratio=lambda: ratio,
++            mambaish_config=SimpleNamespace(mamba2_cache_params=self.params),
++        )
++        context = Mock()
++        values = dict(
++            get_context=context, get_memory=SimpleNamespace(disable_radix_cache=False),
++            get_spec=SimpleNamespace(speculative_num_draft_tokens=4, speculative_eagle_topk=1),
++            get_schedule=SimpleNamespace(
++                max_running_requests=max_requests, max_mamba_cache_size=slots,
++                mamba_full_memory_ratio=1, page_size=64, disable_overlap_schedule=not overlap,
++            ),
++            get_exec=SimpleNamespace(mamba=SimpleNamespace(
++                enable_mamba_extra_buffer=True, enable_mamba_extra_buffer_lazy=lazy,
++                enable_linear_replayssm=False, enable_linear_replayssm_spec=False,
++            )),
++        )
++        with ExitStack() as stack:
++            stack.enter_context(patch.dict("os.environ", {"HCU_GDN_LOG4": "1"}))
++            for key, value in values.items():
++                stack.enter_context(patch.object(self.runtime, key, return_value=value))
++            new_rest = self.feature.around_memory_budget(Mock(side_effect=AssertionError), config, rest)
++        return context.override.call_args.kwargs["max_mamba_cache_size"], int((rest - new_rest) * (1 << 30))
++
++    def test_budget_counts_admitted_rows_padding_and_dp_shards(self):
++        for dp, ratio, lazy, overlap in ((1, 4, True, True), (2, 4, True, True), (1, 3, False, False)):
++            with self.subTest(dp=dp, ratio=ratio):
++                slots, charge = self.get_budget(dp=dp, ratio=ratio, lazy=lazy, overlap=overlap)
++                self.assertEqual(slots, 160 // dp)
++                scratch_rows = min(slots // ratio, 48 // dp) + 1
++                self.assertEqual(charge, (slots + 1) * (self.params.mamba_cache_per_req + 32)
++                                 + scratch_rows * 2 * 127360)
++
++    def test_auto_budget_is_maximal_and_supports_default_max_requests(self):
++        for request_cap in (48, None):
++            with self.subTest(request_cap=request_cap):
++                slots, charge = self.get_budget(slots=None, max_requests=request_cap)
++                self.assertLessEqual(charge, 1 << 30)
++                next_charge = self.feature.charged_bytes(
++                    slots + 1, 4, request_cap, self.params.mamba_cache_per_req + 32, 2 * 127360
++                )
++                self.assertGreater(next_charge, 1 << 30)
++
++    def test_geometry_and_tracking_reject_incompatible_modes(self):
++        with self.assertRaises(ValueError):
++            self.feature.check_geometry(self.params, 3, 1)
++        self.params.dtype.temporal = self.torch.bfloat16
++        with self.assertRaises(ValueError):
++            self.feature.check_geometry(self.params, 4, 1)
++        self.params.dtype.temporal = self.torch.float32
++        with self.assertRaises(ValueError):
++            self.get_budget(lazy=True, overlap=False)
++
++def load_tests(loader, suite, pattern):
++    if __name__ == "__main__" or not (find_spec("torch") and find_spec("sglang")):
++        return suite
++
++    def run_cpu_only_pool_suite():
++        project = Path(__file__).resolve().parents[1]
++        env = dict(os.environ, HIP_VISIBLE_DEVICES="", CUDA_VISIBLE_DEVICES="",
++                   ROCR_VISIBLE_DEVICES="", HCU_ADAPTER_HOST="none", SGLANG_PLUGINS="",
++                   OMP_NUM_THREADS="1")
++        env["PYTHONPATH"] = os.pathsep.join([str(project), env.get("PYTHONPATH", "")])
++        result = subprocess.run([sys.executable, __file__], env=env, cwd=project,
++                                capture_output=True, text=True)
++        if result.returncode:
++            raise AssertionError(result.stdout + result.stderr)
++
++    return unittest.TestSuite([unittest.FunctionTestCase(run_cpu_only_pool_suite)])
++
++
++if __name__ == "__main__":
++    if find_spec("torch"):
++        import torch
++
++        torch.version.hip = None
++        torch.version.cuda = None
++    unittest.main(verbosity=2)
