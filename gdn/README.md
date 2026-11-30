@@ -6,6 +6,8 @@
 
 Q/K 归一化、衰减门前移和 VERIFY 后端调优的源码补丁、逐位校验、两轮 BS1–48 计时及 BS32 硬件计数器见 [VERIFY4 算子实验](experiments/verify4-prenorm/README.md)。以预计算 Q/K 和 γ 的 HIP 16 行配置为基线，Triton 8 行／1 wave64 的 VERIFY 延迟在两轮分别下降 13.65% 和 13.56%，含接受后提交的算子链分别下降 5.93% 和 5.96%。
 
+采样后的 [Triton 融合提交实验](experiments/log4-triton-commit/README.md) 用一次 kernel launch 提交 live SSM 和 Conv 历史，并验证关闭 Radix 时自动跳过 checkpoint。
+
 ## 数据路径
 
 1. 融合 split 和四步 causal Conv1D，直接写连续 BF16 Q/K/V，以及 FP32 的 Q/K 逆范数和 β。Conv 保留每通道六个 BF16 值，涵盖四个候选窗口。
