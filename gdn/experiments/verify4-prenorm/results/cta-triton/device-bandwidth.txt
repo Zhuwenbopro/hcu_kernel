@@ -1,0 +1,34 @@
+device_bandwidth_calibration:
+  timestamp_utc: 2026-11-30T05:05:08Z
+  host: bw47
+  cwd: /home/gdn-log4-cta-triton-20261130
+  python: 3.12.12
+  torch: 2.11.0
+  hip: 7.2.26365
+  hip_visible_devices: 2
+  device_index: 0
+  device_name: BW1000 64G
+  gcn_arch: gfx936:sramecc+:xnack-
+  dtype: float32
+  buffer_bytes: 268435456
+  total_mem_bytes: 68702699520
+  free_mem_bytes_at_start: 6360662016
+  warmup: 10
+  iters: 30
+  results:
+    write_fill:
+      tbps: 1.206948
+      us_per_iter: 222.408
+      bytes_moved: 268435456
+    copy_read_write:
+      tbps: 1.353019
+      us_per_iter: 396.795
+      bytes_moved: 536870912
+    triad_2read_1write:
+      tbps: 1.292316
+      us_per_iter: 623.150
+      bytes_moved: 805306368
+    read_reduce:
+      tbps: 1.183489
+      us_per_iter: 226.817
+      bytes_moved: 268435456

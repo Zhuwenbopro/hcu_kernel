@@ -2,6 +2,10 @@
 
 本目录保存 Qwen3.8-27B TP2 在 gfx936 上的 SGLang GDN VERIFY4 实现。BW47 实测在 KV 容量 255,296 token、page size 64、实际 batch 48 下，Mamba 预分配池可从每 rank 192 槽缩至 144 槽。每张卡启动占用下降约 **3.44 GiB**，BS48 的采样峰值下降约 **3.68 GiB**。
 
+## VERIFY4 独立算子实验
+
+Q/K 归一化、衰减门前移和 VERIFY 后端调优的源码补丁、逐位校验、两轮 BS1–48 计时及 BS32 硬件计数器见 [VERIFY4 算子实验](experiments/verify4-prenorm/README.md)。以预计算 Q/K 和 γ 的 HIP 16 行配置为基线，Triton 8 行／1 wave64 的 VERIFY 延迟在两轮分别下降 13.65% 和 13.56%，含接受后提交的算子链分别下降 5.93% 和 5.96%。
+
 ## 数据路径
 
 1. 融合 split 和四步 causal Conv1D，直接写连续 BF16 Q/K/V，以及 FP32 的 Q/K 逆范数和 β。Conv 保留每通道六个 BF16 值，涵盖四个候选窗口。

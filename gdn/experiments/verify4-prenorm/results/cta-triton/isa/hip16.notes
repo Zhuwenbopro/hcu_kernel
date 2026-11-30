@@ -1,0 +1,220 @@
+
+File: /home/gdn-log4-cta-triton-20261130/results/isa/hip16.so.0.hipv4-amdgcn-amd-amdhsa--gfx936
+Format: elf64-amdgpu
+Arch: amdgcn
+AddressSize: 64bit
+LoadName: <Not found>
+NoteSections [
+  NoteSection {
+    Name: .note
+    Offset: 0x200
+    Size: 0xCA4
+    Notes [
+      {
+        Owner: AMDGPU
+        Data size: 0xC90
+        Type: NT_AMDGPU_METADATA (AMDGPU Metadata)
+        AMDGPU Metadata: ---
+amdhsa.kernels:
+  - .args:
+      - .offset:         0
+        .size:           96
+        .value_kind:     by_value
+    .fp64_status:    0
+    .group_segment_fixed_size: 0
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 96
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 256
+    .name:           _Z16commit_log4_rows6Commit
+    .private_segment_fixed_size: 0
+    .sgpr_count:     48
+    .sgpr_spill_count: 0
+    .symbol:         _Z16commit_log4_rows6Commit.kd
+    .unfolded_args:
+      - .address_space:  generic
+        .offset:         0
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         16
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         24
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         32
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         40
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         48
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         56
+        .size:           8
+        .value_kind:     global_buffer
+      - .offset:         64
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         68
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         72
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         76
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         80
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         84
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         88
+        .size:           4
+        .value_kind:     by_value
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     20
+    .vgpr_spill_count: 0
+    .wavefront_size: 64
+  - .args:
+      - .offset:         0
+        .size:           168
+        .value_kind:     by_value
+    .fp64_status:    0
+    .group_segment_fixed_size: 0
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 168
+    .language:       OpenCL C
+    .language_version:
+      - 2
+      - 0
+    .max_flat_workgroup_size: 256
+    .name:           _Z18logged_gdn_verify4ILi2EEv9Arguments
+    .private_segment_fixed_size: 0
+    .sgpr_count:     41
+    .sgpr_spill_count: 0
+    .symbol:         _Z18logged_gdn_verify4ILi2EEv9Arguments.kd
+    .unfolded_args:
+      - .address_space:  generic
+        .offset:         0
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         16
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         24
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         32
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         40
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         48
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         56
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         64
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         72
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         80
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         88
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         96
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         104
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         112
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  generic
+        .offset:         120
+        .size:           8
+        .value_kind:     global_buffer
+      - .offset:         128
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         132
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         136
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         140
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         144
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         148
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         152
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         156
+        .size:           4
+        .value_kind:     by_value
+      - .offset:         160
+        .size:           4
+        .value_kind:     by_value
+    .uniform_work_group_size: 1
+    .uses_dynamic_stack: false
+    .vgpr_count:     38
+    .vgpr_spill_count: 0
+    .wavefront_size: 64
+amdhsa.target:   'amdgcn-amd-amdhsa--gfx936:sramecc+'
+amdhsa.version:
+  - 1
+  - 2
+...
+
+      }
+    ]
+  }
+]

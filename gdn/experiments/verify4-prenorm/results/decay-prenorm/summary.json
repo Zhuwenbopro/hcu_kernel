@@ -1,0 +1,349 @@
+{
+  "bitwise_passed": 16,
+  "clock_samples": 51,
+  "clock_values": [
+    "(1500Mhz) (1800Mhz) manual"
+  ],
+  "sweeps": {
+    "forward": {
+      "front": {
+        "geomean_reduction_pct": -3.1822392509118114,
+        "wins": 24,
+        "range_reduction_pct": [
+          -15.13792279334021,
+          3.8524977693362494
+        ],
+        "points": [
+          {
+            "sweep": "forward",
+            "batch": 1,
+            "stage": "front",
+            "baseline_us": 8.4906667470932,
+            "gamma_us": 9.621333082516989,
+            "reduction_pct": -13.316578887174835
+          },
+          {
+            "sweep": "forward",
+            "batch": 16,
+            "stage": "front",
+            "baseline_us": 10.06926695505778,
+            "gamma_us": 11.274666587511698,
+            "reduction_pct": -11.971076323966635
+          },
+          {
+            "sweep": "forward",
+            "batch": 32,
+            "stage": "front",
+            "baseline_us": 15.306666493415833,
+            "gamma_us": 15.050599972407023,
+            "reduction_pct": 1.6729084750030765
+          },
+          {
+            "sweep": "forward",
+            "batch": 48,
+            "stage": "front",
+            "baseline_us": 21.290665864944458,
+            "gamma_us": 20.800000429153442,
+            "reduction_pct": 2.304603523926918
+          }
+        ]
+      },
+      "verify": {
+        "geomean_reduction_pct": 16.018650457659334,
+        "wins": 48,
+        "range_reduction_pct": [
+          10.804935536810545,
+          16.90989173370078
+        ],
+        "points": [
+          {
+            "sweep": "forward",
+            "batch": 1,
+            "stage": "verify",
+            "baseline_us": 12.693333625793457,
+            "gamma_us": 11.199999849001566,
+            "reduction_pct": 11.764709104922332
+          },
+          {
+            "sweep": "forward",
+            "batch": 16,
+            "stage": "verify",
+            "baseline_us": 76.82126363118489,
+            "gamma_us": 64.4159992535909,
+            "reduction_pct": 16.148217031616475
+          },
+          {
+            "sweep": "forward",
+            "batch": 32,
+            "stage": "verify",
+            "baseline_us": 142.33585993448892,
+            "gamma_us": 118.70927015940349,
+            "reduction_pct": 16.599182936724265
+          },
+          {
+            "sweep": "forward",
+            "batch": 48,
+            "stage": "verify",
+            "baseline_us": 208.01053047180176,
+            "gamma_us": 173.16253980000815,
+            "reduction_pct": 16.752993510834614
+          }
+        ]
+      },
+      "chain": {
+        "geomean_reduction_pct": 12.975561118731093,
+        "wins": 48,
+        "range_reduction_pct": [
+          2.5735319293971437,
+          15.51259169685827
+        ],
+        "points": [
+          {
+            "sweep": "forward",
+            "batch": 1,
+            "stage": "chain",
+            "baseline_us": 20.309333006540935,
+            "gamma_us": 19.786665836970013,
+            "reduction_pct": 2.5735319293971437
+          },
+          {
+            "sweep": "forward",
+            "batch": 16,
+            "stage": "chain",
+            "baseline_us": 88.50127061208089,
+            "gamma_us": 77.51460075378418,
+            "reduction_pct": 12.414137991818809
+          },
+          {
+            "sweep": "forward",
+            "batch": 32,
+            "stage": "chain",
+            "baseline_us": 158.60253969828287,
+            "gamma_us": 134.82659657796225,
+            "reduction_pct": 14.990896845378842
+          },
+          {
+            "sweep": "forward",
+            "batch": 48,
+            "stage": "chain",
+            "baseline_us": 229.30119832356772,
+            "gamma_us": 193.85587374369302,
+            "reduction_pct": 15.45797616367346
+          }
+        ]
+      },
+      "chain_commit": {
+        "geomean_reduction_pct": 7.268429189378711,
+        "wins": 48,
+        "range_reduction_pct": [
+          1.4038804778179648,
+          8.906982968332944
+        ],
+        "points": [
+          {
+            "sweep": "forward",
+            "batch": 1,
+            "stage": "chain_commit",
+            "baseline_us": 28.117332855860393,
+            "gamma_us": 27.722599109013874,
+            "reduction_pct": 1.4038804778179648
+          },
+          {
+            "sweep": "forward",
+            "batch": 16,
+            "stage": "chain_commit",
+            "baseline_us": 147.82926241556802,
+            "gamma_us": 139.08260663350424,
+            "reduction_pct": 5.9167282844689755
+          },
+          {
+            "sweep": "forward",
+            "batch": 32,
+            "stage": "chain_commit",
+            "baseline_us": 273.86646270751953,
+            "gamma_us": 249.9518076578776,
+            "reduction_pct": 8.732232056899214
+          },
+          {
+            "sweep": "forward",
+            "batch": 48,
+            "stage": "chain_commit",
+            "baseline_us": 399.3703206380208,
+            "gamma_us": 364.0210151672363,
+            "reduction_pct": 8.851260007081052
+          }
+        ]
+      }
+    },
+    "reverse": {
+      "front": {
+        "geomean_reduction_pct": -3.103802944166145,
+        "wins": 23,
+        "range_reduction_pct": [
+          -12.990204106881587,
+          3.5495799364125946
+        ],
+        "points": [
+          {
+            "sweep": "reverse",
+            "batch": 1,
+            "stage": "front",
+            "baseline_us": 8.4906667470932,
+            "gamma_us": 9.589333335558573,
+            "reduction_pct": -12.939697448866472
+          },
+          {
+            "sweep": "reverse",
+            "batch": 16,
+            "stage": "front",
+            "baseline_us": 9.983999530474344,
+            "gamma_us": 11.136000355084738,
+            "reduction_pct": -11.53847034040938
+          },
+          {
+            "sweep": "reverse",
+            "batch": 32,
+            "stage": "front",
+            "baseline_us": 15.200000007947287,
+            "gamma_us": 14.944000045458475,
+            "reduction_pct": 1.684210278651066
+          },
+          {
+            "sweep": "reverse",
+            "batch": 48,
+            "stage": "front",
+            "baseline_us": 21.034600337346394,
+            "gamma_us": 20.53333322207133,
+            "reduction_pct": 2.383059850132141
+          }
+        ]
+      },
+      "verify": {
+        "geomean_reduction_pct": 16.169184879369457,
+        "wins": 48,
+        "range_reduction_pct": [
+          12.944162876504105,
+          16.929005187028213
+        ],
+        "points": [
+          {
+            "sweep": "reverse",
+            "batch": 1,
+            "stage": "verify",
+            "baseline_us": 12.970667084058126,
+            "gamma_us": 11.168000102043152,
+            "reduction_pct": 13.898028299797938
+          },
+          {
+            "sweep": "reverse",
+            "batch": 16,
+            "stage": "verify",
+            "baseline_us": 76.8532673517863,
+            "gamma_us": 64.38393195470174,
+            "reduction_pct": 16.22486047341062
+          },
+          {
+            "sweep": "reverse",
+            "batch": 32,
+            "stage": "verify",
+            "baseline_us": 142.3572063446045,
+            "gamma_us": 118.66652965545654,
+            "reduction_pct": 16.641712279601684
+          },
+          {
+            "sweep": "reverse",
+            "batch": 48,
+            "stage": "verify",
+            "baseline_us": 208.05320739746094,
+            "gamma_us": 172.8318691253662,
+            "reduction_pct": 16.929005187028213
+          }
+        ]
+      },
+      "chain": {
+        "geomean_reduction_pct": 12.975703451442321,
+        "wins": 48,
+        "range_reduction_pct": [
+          2.6876574103629536,
+          15.602909887365701
+        ],
+        "points": [
+          {
+            "sweep": "reverse",
+            "batch": 1,
+            "stage": "chain",
+            "baseline_us": 20.639999707539875,
+            "gamma_us": 20.085267225901287,
+            "reduction_pct": 2.6876574103629536
+          },
+          {
+            "sweep": "reverse",
+            "batch": 16,
+            "stage": "chain",
+            "baseline_us": 88.31992944081624,
+            "gamma_us": 77.50393549601237,
+            "reduction_pct": 12.246379739299652
+          },
+          {
+            "sweep": "reverse",
+            "batch": 32,
+            "stage": "chain",
+            "baseline_us": 158.36787223815918,
+            "gamma_us": 134.62394078572592,
+            "reduction_pct": 14.992896675865097
+          },
+          {
+            "sweep": "reverse",
+            "batch": 48,
+            "stage": "chain",
+            "baseline_us": 229.2905330657959,
+            "gamma_us": 193.5145378112793,
+            "reduction_pct": 15.602909887365701
+          }
+        ]
+      },
+      "chain_commit": {
+        "geomean_reduction_pct": 7.566441405072977,
+        "wins": 48,
+        "range_reduction_pct": [
+          1.1387582936304819,
+          9.03991318753532
+        ],
+        "points": [
+          {
+            "sweep": "reverse",
+            "batch": 1,
+            "stage": "chain_commit",
+            "baseline_us": 28.10666759808858,
+            "gamma_us": 27.786600589752197,
+            "reduction_pct": 1.1387582936304819
+          },
+          {
+            "sweep": "reverse",
+            "batch": 16,
+            "stage": "chain_commit",
+            "baseline_us": 147.59459495544434,
+            "gamma_us": 137.81320254007974,
+            "reduction_pct": 6.627202316126402
+          },
+          {
+            "sweep": "reverse",
+            "batch": 32,
+            "stage": "chain_commit",
+            "baseline_us": 273.98379643758136,
+            "gamma_us": 250.27179718017578,
+            "reduction_pct": 8.654526131003381
+          },
+          {
+            "sweep": "reverse",
+            "batch": 48,
+            "stage": "chain_commit",
+            "baseline_us": 400.4049936930339,
+            "gamma_us": 364.7464116414388,
+            "reduction_pct": 8.905628704254465
+          }
+        ]
+      }
+    }
+  }
+}

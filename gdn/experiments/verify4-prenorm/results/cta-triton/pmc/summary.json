@@ -1,0 +1,286 @@
+{
+  "hip16": {
+    "kernel": "_Z18logged_gdn_verify4ILi2EEv9Arguments",
+    "dispatches": 5,
+    "metrics": {
+      "SQ_INSTS_VMEM_RD": {
+        "median": 638976,
+        "min": 638976,
+        "max": 638976
+      },
+      "SQ_INSTS_VALU": {
+        "median": 11354112,
+        "min": 11354112,
+        "max": 11354112
+      },
+      "SQ_INSTS_LDS": {
+        "median": 1966080,
+        "min": 1966080,
+        "max": 1966080
+      },
+      "SQ_LDS_BANK_CONFLICT": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "SQ_WAIT_INST_LDS": {
+        "median": 2611005,
+        "min": 2591864,
+        "max": 2627984
+      },
+      "arch_vgpr": {
+        "median": 40,
+        "min": 40,
+        "max": 40
+      },
+      "sgpr": {
+        "median": 48,
+        "min": 48,
+        "max": 48
+      },
+      "wgr": {
+        "median": 256,
+        "min": 256,
+        "max": 256
+      },
+      "grd": {
+        "median": 1572864,
+        "min": 1572864,
+        "max": 1572864
+      },
+      "lds": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "scr": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "TCC_EA_RDREQ.total": {
+        "median": 815553,
+        "min": 815552,
+        "max": 815556
+      },
+      "TA_FLAT_READ_WAVEFRONTS.total": {
+        "median": 638976,
+        "min": 638976,
+        "max": 638976
+      }
+    }
+  },
+  "hip32": {
+    "kernel": "_Z18logged_gdn_verify4ILi4EEv9Arguments",
+    "dispatches": 5,
+    "metrics": {
+      "SQ_INSTS_VMEM_RD": {
+        "median": 442368,
+        "min": 442368,
+        "max": 442368
+      },
+      "SQ_INSTS_VALU": {
+        "median": 10420224,
+        "min": 10420224,
+        "max": 10420224
+      },
+      "SQ_INSTS_LDS": {
+        "median": 1966080,
+        "min": 1966080,
+        "max": 1966080
+      },
+      "SQ_LDS_BANK_CONFLICT": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "SQ_WAIT_INST_LDS": {
+        "median": 5027213,
+        "min": 4974348,
+        "max": 5084858
+      },
+      "arch_vgpr": {
+        "median": 52,
+        "min": 52,
+        "max": 52
+      },
+      "sgpr": {
+        "median": 48,
+        "min": 48,
+        "max": 48
+      },
+      "wgr": {
+        "median": 256,
+        "min": 256,
+        "max": 256
+      },
+      "grd": {
+        "median": 786432,
+        "min": 786432,
+        "max": 786432
+      },
+      "lds": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "scr": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "TCC_EA_RDREQ.total": {
+        "median": 815570,
+        "min": 815567,
+        "max": 815575
+      },
+      "TA_FLAT_READ_WAVEFRONTS.total": {
+        "median": 442368,
+        "min": 442368,
+        "max": 442368
+      }
+    }
+  },
+  "language-16-2": {
+    "kernel": "_verify",
+    "dispatches": 5,
+    "metrics": {
+      "SQ_INSTS_VMEM_RD": {
+        "median": 442368,
+        "min": 442368,
+        "max": 442368
+      },
+      "SQ_INSTS_VALU": {
+        "median": 11268096,
+        "min": 11268096,
+        "max": 11268096
+      },
+      "SQ_INSTS_LDS": {
+        "median": 933888,
+        "min": 933888,
+        "max": 933888
+      },
+      "SQ_LDS_BANK_CONFLICT": {
+        "median": 196608,
+        "min": 196608,
+        "max": 196608
+      },
+      "SQ_WAIT_INST_LDS": {
+        "median": 322087,
+        "min": 315494,
+        "max": 339177
+      },
+      "arch_vgpr": {
+        "median": 88,
+        "min": 88,
+        "max": 88
+      },
+      "sgpr": {
+        "median": 80,
+        "min": 80,
+        "max": 80
+      },
+      "wgr": {
+        "median": 128,
+        "min": 128,
+        "max": 128
+      },
+      "grd": {
+        "median": 786432,
+        "min": 786432,
+        "max": 786432
+      },
+      "lds": {
+        "median": 512,
+        "min": 512,
+        "max": 512
+      },
+      "scr": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "TCC_EA_RDREQ.total": {
+        "median": 815558,
+        "min": 815555,
+        "max": 815558
+      },
+      "TA_FLAT_READ_WAVEFRONTS.total": {
+        "median": 98304,
+        "min": 98304,
+        "max": 98304
+      }
+    }
+  },
+  "language-8-1": {
+    "kernel": "_verify",
+    "dispatches": 5,
+    "metrics": {
+      "SQ_INSTS_VMEM_RD": {
+        "median": 442368,
+        "min": 442368,
+        "max": 442368
+      },
+      "SQ_INSTS_VALU": {
+        "median": 11243520,
+        "min": 11243520,
+        "max": 11243520
+      },
+      "SQ_INSTS_LDS": {
+        "median": 1130496,
+        "min": 1130496,
+        "max": 1130496
+      },
+      "SQ_LDS_BANK_CONFLICT": {
+        "median": 786432,
+        "min": 786432,
+        "max": 786432
+      },
+      "SQ_WAIT_INST_LDS": {
+        "median": 815050,
+        "min": 784009,
+        "max": 838073
+      },
+      "arch_vgpr": {
+        "median": 64,
+        "min": 64,
+        "max": 64
+      },
+      "sgpr": {
+        "median": 48,
+        "min": 48,
+        "max": 48
+      },
+      "wgr": {
+        "median": 64,
+        "min": 64,
+        "max": 64
+      },
+      "grd": {
+        "median": 786432,
+        "min": 786432,
+        "max": 786432
+      },
+      "lds": {
+        "median": 32,
+        "min": 32,
+        "max": 32
+      },
+      "scr": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "TCC_EA_RDREQ.total": {
+        "median": 815556,
+        "min": 815554,
+        "max": 815559
+      },
+      "TA_FLAT_READ_WAVEFRONTS.total": {
+        "median": 98304,
+        "min": 98304,
+        "max": 98304
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+diff -ru '--exclude=__pycache__' baseline/csrc/gdn_log4.hip candidate/csrc/gdn_log4.hip
+--- baseline/csrc/gdn_log4.hip	2026-11-30 12:22:00.146557036 +0800
++++ candidate/csrc/gdn_log4.hip	2026-11-30 12:26:06.296075525 +0800
+@@ -26,16 +26,6 @@
+ __device__ __forceinline__ float fast_exp(float x) {
+     return __builtin_elementwise_exp2(x * 1.4426950408889634f);
+ }
+-__device__ __forceinline__ float fast_log(float x) {
+-    // Match the compensated log2-to-ln conversion emitted by Triton on gfx936.
+-    // Its caller passes 1 + exp(x), always at least 1 for a finite input.
+-    const float lg=__builtin_amdgcn_logf(x);
+-    const float hi=__int_as_float(0x3f317217), lo=__int_as_float(0x3377d1cf);
+-    const float prod=lg*hi;
+-    const float err=fmaf(lg,hi,-prod);
+-    const float correction=fmaf(lg,lo,err);
+-    return fmaf(lg,hi,correction);
+-}
+ template<int Lanes>
+ __device__ __forceinline__ float sum_group(float x) {
+     #pragma unroll
+@@ -77,22 +67,17 @@
+         state[r]=*reinterpret_cast<const vec4*>(
+             p.live+static_cast<int64_t>(slot)*vh_count*dim*dim+entry+r*dim);
+     }
+-    const float amplitude=fast_exp(p.a_log[vh]);
+-    const float bias=p.bias_is_fp32 ? static_cast<const float*>(p.dt_bias)[vh]
+-                                    : static_cast<float>(static_cast<const bf16*>(p.dt_bias)[vh]);
+     #pragma unroll 1
+     for (int step=0;step<count;++step) {
+         const int token=first+step;
+-        const float x=static_cast<float>(p.a[token*p.a_stride+vh])+bias;
+-        const float decay=fast_exp(-amplitude*(x<=20.0f ? fast_log(1.0f+fast_exp(x)) : x));
++        const int64_t log_token=static_cast<int64_t>(scratch)*steps+step;
++        const float decay=p.decays[log_token*vh_count+vh];
+         const float beta=p.beta ? p.beta[token*vh_count+vh]
+                                 : 1.0f/(1.0f+fast_exp(-static_cast<float>(p.b[token*p.b_stride+vh])));
+         const vec4 key=*reinterpret_cast<const vec4*>(
+             p.k+token*p.k_stride+h*dim+4*lane);
+         const vec4 query=*reinterpret_cast<const vec4*>(
+             p.q+token*p.q_stride+h*dim+4*lane);
+-        const int64_t log_token=static_cast<int64_t>(scratch)*steps+step;
+-        if (row0==0 && lane==0) p.decays[log_token*vh_count+vh]=decay;
+         #pragma unroll
+         for (int r=0;r<Rows;++r) {
+             const int vi=(token*vh_count+vh)*dim+row0+r;
+diff -ru '--exclude=__pycache__' baseline/gdn_log4_front.py candidate/gdn_log4_front.py
+--- baseline/gdn_log4_front.py	2026-11-30 12:22:00.144557016 +0800
++++ candidate/gdn_log4_front.py	2026-11-30 12:26:06.296075525 +0800
+@@ -36,9 +36,32 @@
+ 
+ 
+ @triton.jit
++def _hip_exp(x):
++    exponent = x * 1.4426950408889634
++    subnormal = exponent < -126.0
++    adjusted = exponent + tl.where(subnormal, 64.0, 0.0)
++    value = tl.inline_asm_elementwise("v_exp_f32_e32 $0, $1", "=v,v", [adjusted],
++                                      dtype=tl.float32, is_pure=True, pack=1)
++    tiny_scale = tl.full((), 0x1f800000, tl.int32).to(tl.float32, bitcast=True)
++    return value * tl.where(subnormal, tiny_scale, 1.0)
++
++
++@triton.jit
++def _hip_log(x):
++    lg = tl.inline_asm_elementwise("v_log_f32_e32 $0, $1", "=v,v", [x],
++                                   dtype=tl.float32, is_pure=True, pack=1)
++    hi = tl.full((), 0x3f317217, tl.int32).to(tl.float32, bitcast=True)
++    lo = tl.full((), 0x3377d1cf, tl.int32).to(tl.float32, bitcast=True)
++    prod = lg * hi
++    err = tl.fma(lg, hi, -prod)
++    correction = tl.fma(lg, lo, err)
++    return tl.fma(lg, hi, correction)
++
++
++@triton.jit
+ def _front(
+-    qkvz, ba, state, windows, weight, slots, dst, z, b, a,
+-    out_q, log4_k, beta_out,
++    qkvz, ba, state, windows, weight, slots, dst, z, b,
++    out_q, log4_k, beta_out, log4_decay, a_log, dt_bias,
+     qkvz_s0: tl.constexpr, ba_s0: tl.constexpr,
+     s0: tl.constexpr, s1: tl.constexpr, s2: tl.constexpr,
+     m0: tl.constexpr, m1: tl.constexpr, m2: tl.constexpr, m3: tl.constexpr,
+@@ -52,6 +75,7 @@
+     lanes = tl.arange(0, TILE)
+     c = channel_start + lanes
+     first_row = request * 4
++    slot = tl.load(slots + request).to(tl.int64)
+ 
+     if channel_start < V:
+         for step in tl.static_range(4):
+@@ -59,17 +83,23 @@
+             proj_z = tl.load(qkvz + row * qkvz_s0 + D + c)
+             tl.store(z + row * V + c, proj_z)
+     if channel_start == 0:
++        gate_mask = lanes < H
++        amplitude = _hip_exp(tl.load(a_log + lanes, gate_mask, other=0))
++        bias = tl.load(dt_bias + lanes, gate_mask, other=0).to(tl.float32)
+         for step in tl.static_range(4):
+             row = first_row + step
+-            gate_b = tl.load(ba + row * ba_s0 + lanes, lanes < H, other=0)
+-            gate_a = tl.load(ba + row * ba_s0 + H + lanes, lanes < H, other=0)
+-            tl.store(b + row * H + lanes, gate_b, lanes < H)
+-            tl.store(a + row * H + lanes, gate_a, lanes < H)
++            gate_b = tl.load(ba + row * ba_s0 + lanes, gate_mask, other=0)
++            tl.store(b + row * H + lanes, gate_b, gate_mask)
+             if WITH_BETA:
+                 beta = 1.0 / (1.0 + tl.exp(-gate_b.to(tl.float32)))
+-                tl.store(beta_out + row * H + lanes, beta, lanes < H)
++                tl.store(beta_out + row * H + lanes, beta, gate_mask)
++            if slot >= 0:
++                gate_a = tl.load(ba + row * ba_s0 + H + lanes, gate_mask, other=0)
++                x = gate_a.to(tl.float32) + bias
++                softplus = tl.where(x <= 20.0, _hip_log(1.0 + _hip_exp(x)), x)
++                decay = _hip_exp(-amplitude * softplus)
++                tl.store(log4_decay + row * H + lanes, decay, gate_mask)
+ 
+-    slot = tl.load(slots + request).to(tl.int64)
+     if slot < 0:
+         # Legacy conv outputs are unspecified for a padded request.
+         return
+@@ -115,8 +145,9 @@
+     # The sampled accept commits the live window. Skipped requests retain their original history.
+ 
+ 
+-def launch(qkvz, ba, state, windows, weight, slots, log4_k):
+-    """Write FP32 Q and reuse the FP32 K log as the VERIFY input."""
++def launch(qkvz, ba, state, windows, weight, slots, log4_k, log4_decay,
++           a_log, dt_bias):
++    """Write FP32 Q and the replay logs for K and the decay gate."""
+     with_beta = True
+     rows = qkvz.shape[0]
+     assert qkvz.shape == (rows, WIDTH + VWIDTH) and rows == STEPS * slots.numel()
+@@ -135,13 +166,18 @@
+     v = qkvz.new_empty((1, rows, V_HEADS, HEAD))
+     z = qkvz.new_empty((rows, V_HEADS, HEAD))
+     b = ba.new_empty((rows, V_HEADS))
+-    a = ba.new_empty((rows, V_HEADS))
++    assert log4_decay.is_contiguous() and log4_decay.dtype == torch.float32
++    assert log4_decay.shape[0] >= slots.numel() and log4_decay.shape[1:] == (STEPS, V_HEADS)
++    assert a_log.shape == dt_bias.shape == (V_HEADS,)
++    assert a_log.is_contiguous() and dt_bias.is_contiguous()
++    assert a_log.dtype == torch.float32 and dt_bias.dtype in (torch.bfloat16, torch.float32)
+     beta = ba.new_empty((rows, V_HEADS), dtype=torch.float32) if with_beta else None
+ 
+     _front[(rows // STEPS, WIDTH // HEAD)](
+-        qkvz, ba, state, windows, weight, slots, v, z, b, a,
+-        q, k, beta, qkvz.stride(0), ba.stride(0), *state.stride(), *windows.stride(),
++        qkvz, ba, state, windows, weight, slots, v, z, b,
++        q, k, beta, log4_decay, a_log, dt_bias,
++        qkvz.stride(0), ba.stride(0), *state.stride(), *windows.stride(),
+         rows, QWIDTH, VWIDTH, V_HEADS, WIDTH, HEAD, HEAD**-0.5, with_beta,
+         num_warps=NORM_WARPS, num_stages=2,
+     )
+-    return q, k, v, z, b, a, None, None, beta
++    return q, k, v, z, b, None, None, None, beta
+diff -ru '--exclude=__pycache__' baseline/gdn_log4_native.py candidate/gdn_log4_native.py
+--- baseline/gdn_log4_native.py	2026-11-30 12:22:00.144557016 +0800
++++ candidate/gdn_log4_native.py	2026-11-30 12:26:06.296075525 +0800
+@@ -73,7 +73,7 @@
+ 
+ 
+ def update(front, state, slots, layer):
+-    q,k,v,_,b,a,iq,ik,beta = front
++    q,k,v,_,b,_,iq,ik,beta = front
+     live = state.temporal
+     if q.dtype != torch.float32 or k.dtype != torch.float32 or k.data_ptr() != state.log4_k.data_ptr():
+         raise ValueError("VERIFY expects FP32 Q and K backed by the replay log")
+@@ -82,12 +82,10 @@
+         raise ValueError("log4 needs four positions/request and TP2 (8 K heads, 24 V heads, D128)")
+     if live.shape[1:]!=(24,128,128) or live.dtype!=torch.float32 or not live.is_contiguous():
+         raise ValueError(f"log4 needs contiguous FP32 temporal state, got {live.shape}/{live.stride()}/{live.dtype}")
+-    if layer.A_log.dtype != torch.float32 or layer.dt_bias.dtype not in (torch.bfloat16,torch.float32):
+-        raise ValueError("log4 requires FP32 A_log and BF16/FP32 dt_bias")
+     out = torch.empty_like(v)
+-    tensors=(q,k,v,a,b,layer.A_log,layer.dt_bias,live,state.log4_k,state.log4_delta,state.log4_decay,slots,iq,ik,beta,out)
+-    args=Verify(*map(ptr,tensors),q.stride(1),k.stride(1),v.stride(1),a.stride(0),b.stride(0),
+-                int(layer.dt_bias.dtype==torch.float32),live.shape[0],is_i64(slots),128**-0.5)
++    tensors=(q,k,v,None,b,None,None,live,state.log4_k,state.log4_delta,state.log4_decay,slots,iq,ik,beta,out)
++    args=Verify(*map(ptr,tensors),q.stride(1),k.stride(1),v.stride(1),0,b.stride(0),
++                0,live.shape[0],is_i64(slots),128**-0.5)
+     if n:
+         launch(library().launch_log4,args,n,live.device)
+     return out

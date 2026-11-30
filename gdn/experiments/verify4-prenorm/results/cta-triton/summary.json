@@ -1,0 +1,946 @@
+{
+  "hip-forward": {
+    "verify": {
+      "hip32": {
+        "geomean_reduction_pct": -4.391027462978592,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 11.231999595959982,
+            "candidate_us": 16.255933046340942,
+            "reduction_pct": -44.72875383816797
+          },
+          {
+            "batch": 8,
+            "hip16_us": 37.919934590657554,
+            "candidate_us": 43.9359982808431,
+            "reduction_pct": -15.86517422861733
+          },
+          {
+            "batch": 16,
+            "hip16_us": 64.33066527048747,
+            "candidate_us": 68.91726652781169,
+            "reduction_pct": -7.129727693688848
+          },
+          {
+            "batch": 32,
+            "hip16_us": 118.66652965545654,
+            "candidate_us": 118.39993000030518,
+            "reduction_pct": 0.2246628901388048
+          },
+          {
+            "batch": 48,
+            "hip16_us": 172.8104591369629,
+            "candidate_us": 168.91719500223795,
+            "reduction_pct": 2.252910011447451
+          }
+        ]
+      }
+    },
+    "chain": {
+      "hip32": {
+        "geomean_reduction_pct": -3.319506944046968,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 19.882667064666748,
+            "candidate_us": 24.895999828974407,
+            "reduction_pct": -25.2145889080283
+          },
+          {
+            "batch": 8,
+            "hip16_us": 49.13059870402018,
+            "candidate_us": 55.29593229293823,
+            "reduction_pct": -12.548867206076952
+          },
+          {
+            "batch": 16,
+            "hip16_us": 77.41859753926595,
+            "candidate_us": 81.91993236541748,
+            "reduction_pct": -5.81428102448962
+          },
+          {
+            "batch": 32,
+            "hip16_us": 135.03986994425455,
+            "candidate_us": 134.7626050313314,
+            "reduction_pct": 0.20532077899483303
+          },
+          {
+            "batch": 48,
+            "hip16_us": 193.983793258667,
+            "candidate_us": 189.941136042277,
+            "reduction_pct": 2.084018024639467
+          }
+        ]
+      }
+    },
+    "chain_commit": {
+      "hip32": {
+        "geomean_reduction_pct": -2.071471035914607,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 27.679999669392902,
+            "candidate_us": 32.65059987703959,
+            "reduction_pct": -17.957370906846215
+          },
+          {
+            "batch": 8,
+            "hip16_us": 82.15459982554118,
+            "candidate_us": 87.89326349894206,
+            "reduction_pct": -6.98520068941626
+          },
+          {
+            "batch": 16,
+            "hip16_us": 136.72520319620767,
+            "candidate_us": 141.43986701965332,
+            "reduction_pct": -3.448277064675387
+          },
+          {
+            "batch": 32,
+            "hip16_us": 250.23980140686035,
+            "candidate_us": 249.91973241170248,
+            "reduction_pct": 0.12790491095278078
+          },
+          {
+            "batch": 48,
+            "hip16_us": 364.0743891398112,
+            "candidate_us": 360.6397310892741,
+            "reduction_pct": 0.9433945789628528
+          }
+        ]
+      }
+    }
+  },
+  "hip-reverse": {
+    "verify": {
+      "hip32": {
+        "geomean_reduction_pct": -4.433356622629803,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 11.520000298817953,
+            "candidate_us": 16.544000307718914,
+            "reduction_pct": -43.61111005714526
+          },
+          {
+            "batch": 8,
+            "hip16_us": 38.20799986521403,
+            "candidate_us": 44.18133497238159,
+            "reduction_pct": -15.633728874161523
+          },
+          {
+            "batch": 16,
+            "hip16_us": 64.61866696675618,
+            "candidate_us": 69.29066975911458,
+            "reduction_pct": -7.230113234558
+          },
+          {
+            "batch": 32,
+            "hip16_us": 119.0611998240153,
+            "candidate_us": 118.90119711558025,
+            "reduction_pct": 0.13438694442149401
+          },
+          {
+            "batch": 48,
+            "hip16_us": 172.85319964090982,
+            "candidate_us": 169.00253295898438,
+            "reduction_pct": 2.2277092295224676
+          }
+        ]
+      }
+    },
+    "chain": {
+      "hip32": {
+        "geomean_reduction_pct": -3.3503693555051894,
+        "wins": 16,
+        "smallest_batch_win": 33,
+        "first_sustained_win": 33,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 19.850667317708332,
+            "candidate_us": 25.183933973312378,
+            "reduction_pct": -26.866938880419198
+          },
+          {
+            "batch": 8,
+            "hip16_us": 49.173335234324135,
+            "candidate_us": 55.33860127131144,
+            "reduction_pct": -12.537823614379938
+          },
+          {
+            "batch": 16,
+            "hip16_us": 77.61060396830241,
+            "candidate_us": 82.37860202789307,
+            "reduction_pct": -6.143487894435129
+          },
+          {
+            "batch": 32,
+            "hip16_us": 134.92253621419272,
+            "candidate_us": 134.9332650502523,
+            "reduction_pct": -0.007951848787168814
+          },
+          {
+            "batch": 48,
+            "hip16_us": 193.53580474853516,
+            "candidate_us": 189.80253537495932,
+            "reduction_pct": 1.9289812437685905
+          }
+        ]
+      }
+    },
+    "chain_commit": {
+      "hip32": {
+        "geomean_reduction_pct": -2.6834379721681234,
+        "wins": 12,
+        "smallest_batch_win": 36,
+        "first_sustained_win": 42,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 27.722599109013874,
+            "candidate_us": 32.62926737467448,
+            "reduction_pct": -17.699163943344765
+          },
+          {
+            "batch": 8,
+            "hip16_us": 82.4212630589803,
+            "candidate_us": 90.65593083699544,
+            "reduction_pct": -9.990950723628744
+          },
+          {
+            "batch": 16,
+            "hip16_us": 136.97059949239096,
+            "candidate_us": 142.78392791748047,
+            "reduction_pct": -4.24421623810769
+          },
+          {
+            "batch": 32,
+            "hip16_us": 250.04773139953613,
+            "candidate_us": 252.54379908243814,
+            "reduction_pct": -0.9982364842629599
+          },
+          {
+            "batch": 48,
+            "hip16_us": 364.93838628133136,
+            "candidate_us": 361.1837387084961,
+            "reduction_pct": 1.02884424165256
+          }
+        ]
+      }
+    }
+  },
+  "final-forward": {
+    "verify": {
+      "hip32": {
+        "geomean_reduction_pct": -4.3818562354155155,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 11.199999849001566,
+            "candidate_us": 16.255999604860943,
+            "reduction_pct": -45.14285557164626
+          },
+          {
+            "batch": 8,
+            "hip16_us": 37.9093329111735,
+            "candidate_us": 43.89333327611288,
+            "reduction_pct": -15.785032089487494
+          },
+          {
+            "batch": 16,
+            "hip16_us": 64.38393195470174,
+            "candidate_us": 68.97060076395671,
+            "reduction_pct": -7.123933984774333
+          },
+          {
+            "batch": 32,
+            "hip16_us": 118.9652681350708,
+            "candidate_us": 118.79460016886394,
+            "reduction_pct": 0.14346032996209734
+          },
+          {
+            "batch": 48,
+            "hip16_us": 173.1839338938395,
+            "candidate_us": 169.14119720458984,
+            "reduction_pct": 2.334360121261503
+          }
+        ]
+      },
+      "language-8-1": {
+        "geomean_reduction_pct": 13.645663884381253,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 11.199999849001566,
+            "candidate_us": 9.802666306495667,
+            "reduction_pct": 12.476192512006733
+          },
+          {
+            "batch": 8,
+            "hip16_us": 37.9093329111735,
+            "candidate_us": 31.62660002708435,
+            "reduction_pct": 16.573050490786557
+          },
+          {
+            "batch": 16,
+            "hip16_us": 64.38393195470174,
+            "candidate_us": 55.775932470957436,
+            "reduction_pct": 13.369794640377952
+          },
+          {
+            "batch": 32,
+            "hip16_us": 118.9652681350708,
+            "candidate_us": 103.16793123881023,
+            "reduction_pct": 13.278948674603575
+          },
+          {
+            "batch": 48,
+            "hip16_us": 173.1839338938395,
+            "candidate_us": 150.02652804056802,
+            "reduction_pct": 13.371567057407763
+          }
+        ]
+      },
+      "language-16-2": {
+        "geomean_reduction_pct": 9.893918109764833,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 11.199999849001566,
+            "candidate_us": 9.90933378537496,
+            "reduction_pct": 11.52380429488723
+          },
+          {
+            "batch": 8,
+            "hip16_us": 37.9093329111735,
+            "candidate_us": 34.26133394241333,
+            "reduction_pct": 9.622957431901813
+          },
+          {
+            "batch": 16,
+            "hip16_us": 64.38393195470174,
+            "candidate_us": 58.65593353907267,
+            "reduction_pct": 8.896627220063358
+          },
+          {
+            "batch": 32,
+            "hip16_us": 118.9652681350708,
+            "candidate_us": 106.1972697575887,
+            "reduction_pct": 10.732542848544302
+          },
+          {
+            "batch": 48,
+            "hip16_us": 173.1839338938395,
+            "candidate_us": 153.86659304300943,
+            "reduction_pct": 11.15423377706125
+          }
+        ]
+      }
+    },
+    "chain": {
+      "hip32": {
+        "geomean_reduction_pct": -3.420469105050028,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 19.89333430926005,
+            "candidate_us": 24.88526701927185,
+            "reduction_pct": -25.09349429516261
+          },
+          {
+            "batch": 8,
+            "hip16_us": 49.19466574986776,
+            "candidate_us": 55.413333574930824,
+            "reduction_pct": -12.640939277201579
+          },
+          {
+            "batch": 16,
+            "hip16_us": 77.34386920928955,
+            "candidate_us": 82.13326930999756,
+            "reduction_pct": -6.192346141551397
+          },
+          {
+            "batch": 32,
+            "hip16_us": 135.14660199483237,
+            "candidate_us": 135.00787417093912,
+            "reduction_pct": 0.10264987934994751
+          },
+          {
+            "batch": 48,
+            "hip16_us": 194.0052032470703,
+            "candidate_us": 190.2505397796631,
+            "reduction_pct": 1.9353416323713568
+          }
+        ]
+      },
+      "language-8-1": {
+        "geomean_reduction_pct": 11.033436775034222,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 19.89333430926005,
+            "candidate_us": 18.474666277567547,
+            "reduction_pct": 7.131373804099472
+          },
+          {
+            "batch": 8,
+            "hip16_us": 49.19466574986776,
+            "candidate_us": 43.17866563796997,
+            "reduction_pct": 12.228968365160531
+          },
+          {
+            "batch": 16,
+            "hip16_us": 77.34386920928955,
+            "candidate_us": 68.66126855214436,
+            "reduction_pct": 11.225971425932158
+          },
+          {
+            "batch": 32,
+            "hip16_us": 135.14660199483237,
+            "candidate_us": 119.10393238067627,
+            "reduction_pct": 11.870568240235535
+          },
+          {
+            "batch": 48,
+            "hip16_us": 194.0052032470703,
+            "candidate_us": 172.5331942240397,
+            "reduction_pct": 11.067749041599406
+          }
+        ]
+      },
+      "language-16-2": {
+        "geomean_reduction_pct": 8.183122542600174,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 19.89333430926005,
+            "candidate_us": 18.538665771484375,
+            "reduction_pct": 6.8096605461714805
+          },
+          {
+            "batch": 8,
+            "hip16_us": 49.19466574986776,
+            "candidate_us": 45.56793371836344,
+            "reduction_pct": 7.372205860579639
+          },
+          {
+            "batch": 16,
+            "hip16_us": 77.34386920928955,
+            "candidate_us": 71.67999744415283,
+            "reduction_pct": 7.32297442969978
+          },
+          {
+            "batch": 32,
+            "hip16_us": 135.14660199483237,
+            "candidate_us": 122.4212646484375,
+            "reduction_pct": 9.415950648083216
+          },
+          {
+            "batch": 48,
+            "hip16_us": 194.0052032470703,
+            "candidate_us": 175.15719731648764,
+            "reduction_pct": 9.715206404324771
+          }
+        ]
+      }
+    },
+    "chain_commit": {
+      "hip32": {
+        "geomean_reduction_pct": -2.1117558438016326,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 27.658599615097046,
+            "candidate_us": 32.59733319282532,
+            "reduction_pct": -17.8560507272846
+          },
+          {
+            "batch": 8,
+            "hip16_us": 82.18660354614258,
+            "candidate_us": 88.09593518575032,
+            "reduction_pct": -7.190139736447465
+          },
+          {
+            "batch": 16,
+            "hip16_us": 136.78927421569824,
+            "candidate_us": 141.5465990702311,
+            "reduction_pct": -3.4778493283261547
+          },
+          {
+            "batch": 32,
+            "hip16_us": 250.1118024190267,
+            "candidate_us": 249.87713495890299,
+            "reduction_pct": 0.09382502459063247
+          },
+          {
+            "batch": 48,
+            "hip16_us": 364.3090565999349,
+            "candidate_us": 360.8530680338542,
+            "reduction_pct": 0.9486419575552518
+          }
+        ]
+      },
+      "language-8-1": {
+        "geomean_reduction_pct": 5.93331088306871,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 27.658599615097046,
+            "candidate_us": 27.11459994316101,
+            "reduction_pct": 1.966837365255114
+          },
+          {
+            "batch": 8,
+            "hip16_us": 82.18660354614258,
+            "candidate_us": 77.16259956359863,
+            "reduction_pct": 6.1129232329491305
+          },
+          {
+            "batch": 16,
+            "hip16_us": 136.78927421569824,
+            "candidate_us": 128.65053017934164,
+            "reduction_pct": 5.949840791992866
+          },
+          {
+            "batch": 32,
+            "hip16_us": 250.1118024190267,
+            "candidate_us": 234.41046078999838,
+            "reduction_pct": 6.277729190373416
+          },
+          {
+            "batch": 48,
+            "hip16_us": 364.3090565999349,
+            "candidate_us": 342.84772872924805,
+            "reduction_pct": 5.890967430506278
+          }
+        ]
+      },
+      "language-16-2": {
+        "geomean_reduction_pct": 4.614988374081619,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 27.658599615097046,
+            "candidate_us": 26.357332865397137,
+            "reduction_pct": 4.7047456046532155
+          },
+          {
+            "batch": 8,
+            "hip16_us": 82.18660354614258,
+            "candidate_us": 78.49593162536621,
+            "reduction_pct": 4.490600367375308
+          },
+          {
+            "batch": 16,
+            "hip16_us": 136.78927421569824,
+            "candidate_us": 130.87993462880453,
+            "reduction_pct": 4.320031391917089
+          },
+          {
+            "batch": 32,
+            "hip16_us": 250.1118024190267,
+            "candidate_us": 237.9837989807129,
+            "reduction_pct": 4.8490328409193095
+          },
+          {
+            "batch": 48,
+            "hip16_us": 364.3090565999349,
+            "candidate_us": 345.3757921854655,
+            "reduction_pct": 5.197033691989949
+          }
+        ]
+      }
+    }
+  },
+  "final-reverse": {
+    "verify": {
+      "hip32": {
+        "geomean_reduction_pct": -4.368762523093772,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 11.18933359781901,
+            "candidate_us": 16.23466710249583,
+            "reduction_pct": -45.09056290591105
+          },
+          {
+            "batch": 8,
+            "hip16_us": 38.17593256632487,
+            "candidate_us": 44.192000230153404,
+            "reduction_pct": -15.75879686338122
+          },
+          {
+            "batch": 16,
+            "hip16_us": 64.61866696675618,
+            "candidate_us": 69.32260195414226,
+            "reduction_pct": -7.27952959754814
+          },
+          {
+            "batch": 32,
+            "hip16_us": 118.86926492055257,
+            "candidate_us": 118.64526271820068,
+            "reduction_pct": 0.18844417226067112
+          },
+          {
+            "batch": 48,
+            "hip16_us": 172.7785269419352,
+            "candidate_us": 168.93852551778158,
+            "reduction_pct": 2.2224992261012377
+          }
+        ]
+      },
+      "language-8-1": {
+        "geomean_reduction_pct": 13.55506405828667,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 11.18933359781901,
+            "candidate_us": 9.802666306495667,
+            "reduction_pct": 12.392760294443528
+          },
+          {
+            "batch": 8,
+            "hip16_us": 38.17593256632487,
+            "candidate_us": 32.202666997909546,
+            "reduction_pct": 15.646678854636187
+          },
+          {
+            "batch": 16,
+            "hip16_us": 64.61866696675618,
+            "candidate_us": 55.97866773605347,
+            "reduction_pct": 13.370748169639057
+          },
+          {
+            "batch": 32,
+            "hip16_us": 118.86926492055257,
+            "candidate_us": 102.78393427530925,
+            "reduction_pct": 13.531950968144802
+          },
+          {
+            "batch": 48,
+            "hip16_us": 172.7785269419352,
+            "candidate_us": 150.09053548177084,
+            "reduction_pct": 13.131256448197991
+          }
+        ]
+      },
+      "language-16-2": {
+        "geomean_reduction_pct": 9.811760968064165,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 11.18933359781901,
+            "candidate_us": 9.898666540781656,
+            "reduction_pct": 11.534798259021661
+          },
+          {
+            "batch": 8,
+            "hip16_us": 38.17593256632487,
+            "candidate_us": 34.58126783370972,
+            "reduction_pct": 9.416049565704698
+          },
+          {
+            "batch": 16,
+            "hip16_us": 64.61866696675618,
+            "candidate_us": 59.01859998703003,
+            "reduction_pct": 8.666330090973817
+          },
+          {
+            "batch": 32,
+            "hip16_us": 118.86926492055257,
+            "candidate_us": 106.13327026367188,
+            "reduction_pct": 10.714287385719867
+          },
+          {
+            "batch": 48,
+            "hip16_us": 172.7785269419352,
+            "candidate_us": 153.8132667541504,
+            "reduction_pct": 10.976630327539706
+          }
+        ]
+      }
+    },
+    "chain": {
+      "hip32": {
+        "geomean_reduction_pct": -3.2894808513761475,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 20.15999952952067,
+            "candidate_us": 25.279933214187622,
+            "reduction_pct": -25.39649704440585
+          },
+          {
+            "batch": 8,
+            "hip16_us": 49.5253324508667,
+            "candidate_us": 55.74393272399902,
+            "reduction_pct": -12.556402885940642
+          },
+          {
+            "batch": 16,
+            "hip16_us": 77.64259974161784,
+            "candidate_us": 82.3465347290039,
+            "reduction_pct": -6.058446011648244
+          },
+          {
+            "batch": 32,
+            "hip16_us": 135.27460098266602,
+            "candidate_us": 134.67726707458496,
+            "reduction_pct": 0.44157136945286446
+          },
+          {
+            "batch": 48,
+            "hip16_us": 193.58919461568198,
+            "candidate_us": 189.74919319152832,
+            "reduction_pct": 1.983582519560001
+          }
+        ]
+      },
+      "language-8-1": {
+        "geomean_reduction_pct": 11.17632676683118,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 20.15999952952067,
+            "candidate_us": 18.78393292427063,
+            "reduction_pct": 6.825727367875389
+          },
+          {
+            "batch": 8,
+            "hip16_us": 49.5253324508667,
+            "candidate_us": 43.53066682815552,
+            "reduction_pct": 12.104241054127996
+          },
+          {
+            "batch": 16,
+            "hip16_us": 77.64259974161784,
+            "candidate_us": 68.70400110880534,
+            "reduction_pct": 11.51249270704321
+          },
+          {
+            "batch": 32,
+            "hip16_us": 135.27460098266602,
+            "candidate_us": 119.12519931793213,
+            "reduction_pct": 11.938236407589375
+          },
+          {
+            "batch": 48,
+            "hip16_us": 193.58919461568198,
+            "candidate_us": 172.2665309906006,
+            "reduction_pct": 11.014387278903492
+          }
+        ]
+      },
+      "language-16-2": {
+        "geomean_reduction_pct": 8.356987381834069,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 20.15999952952067,
+            "candidate_us": 18.92259915669759,
+            "reduction_pct": 6.137898817959464
+          },
+          {
+            "batch": 8,
+            "hip16_us": 49.5253324508667,
+            "candidate_us": 45.887935161590576,
+            "reduction_pct": 7.344518672105282
+          },
+          {
+            "batch": 16,
+            "hip16_us": 77.64259974161784,
+            "candidate_us": 72.08526929219563,
+            "reduction_pct": 7.1575790454159405
+          },
+          {
+            "batch": 32,
+            "hip16_us": 135.27460098266602,
+            "candidate_us": 122.17586835225423,
+            "reduction_pct": 9.683068761807146
+          },
+          {
+            "batch": 48,
+            "hip16_us": 193.58919461568198,
+            "candidate_us": 174.74120457967123,
+            "reduction_pct": 9.736075442344927
+          }
+        ]
+      }
+    },
+    "chain_commit": {
+      "hip32": {
+        "geomean_reduction_pct": -2.3014034274813078,
+        "wins": 17,
+        "smallest_batch_win": 32,
+        "first_sustained_win": 32,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 27.797333399454754,
+            "candidate_us": 32.73593386014303,
+            "reduction_pct": -17.76645403254813
+          },
+          {
+            "batch": 8,
+            "hip16_us": 82.43193626403809,
+            "candidate_us": 89.01333014170329,
+            "reduction_pct": -7.984034072163881
+          },
+          {
+            "batch": 16,
+            "hip16_us": 137.51460711161295,
+            "candidate_us": 141.55720074971518,
+            "reduction_pct": -2.9397557997755674
+          },
+          {
+            "batch": 32,
+            "hip16_us": 250.75179735819498,
+            "candidate_us": 250.39979616800943,
+            "reduction_pct": 0.1403783318381202
+          },
+          {
+            "batch": 48,
+            "hip16_us": 364.6504084269206,
+            "candidate_us": 361.91972096761066,
+            "reduction_pct": 0.7488507886471152
+          }
+        ]
+      },
+      "language-8-1": {
+        "geomean_reduction_pct": 5.9586856842854585,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 27.797333399454754,
+            "candidate_us": 26.922667026519775,
+            "reduction_pct": 3.1465837401228436
+          },
+          {
+            "batch": 8,
+            "hip16_us": 82.43193626403809,
+            "candidate_us": 77.43993600209554,
+            "reduction_pct": 6.055905621278446
+          },
+          {
+            "batch": 16,
+            "hip16_us": 137.51460711161295,
+            "candidate_us": 128.65060170491537,
+            "reduction_pct": 6.4458646196786535
+          },
+          {
+            "batch": 32,
+            "hip16_us": 250.75179735819498,
+            "candidate_us": 235.25312741597494,
+            "reduction_pct": 6.180880897168772
+          },
+          {
+            "batch": 48,
+            "hip16_us": 364.6504084269206,
+            "candidate_us": 343.6477343241374,
+            "reduction_pct": 5.759673818380584
+          }
+        ]
+      },
+      "language-16-2": {
+        "geomean_reduction_pct": 4.414496189027728,
+        "wins": 48,
+        "smallest_batch_win": 1,
+        "first_sustained_win": 1,
+        "points": [
+          {
+            "batch": 1,
+            "hip16_us": 27.797333399454754,
+            "candidate_us": 26.5066663424174,
+            "reduction_pct": 4.6431326289113395
+          },
+          {
+            "batch": 8,
+            "hip16_us": 82.43193626403809,
+            "candidate_us": 79.81859842936198,
+            "reduction_pct": 3.170297767002961
+          },
+          {
+            "batch": 16,
+            "hip16_us": 137.51460711161295,
+            "candidate_us": 131.32793108622232,
+            "reduction_pct": 4.498922809246908
+          },
+          {
+            "batch": 32,
+            "hip16_us": 250.75179735819498,
+            "candidate_us": 237.9944642384847,
+            "reduction_pct": 5.087633769374989
+          },
+          {
+            "batch": 48,
+            "hip16_us": 364.6504084269206,
+            "candidate_us": 346.6343243916829,
+            "reduction_pct": 4.940645511123365
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+--- hip16/csrc/gdn_log4.hip	2026-11-30 12:56:00.198681567 +0800
++++ hip32/csrc/gdn_log4.hip	2026-11-30 12:56:59.201261643 +0800
+@@ -99,7 +99,7 @@
+ 
+ extern "C" int launch_log4(const Arguments *p,int n,void *s) {
+     hipStream_t stream = reinterpret_cast<hipStream_t>(s);
+-    hipLaunchKernelGGL(logged_gdn_verify4<2>,dim3(8,24,n),dim3(256),0,stream,*p);
++    hipLaunchKernelGGL(logged_gdn_verify4<4>,dim3(4,24,n),dim3(256),0,stream,*p);
+     return static_cast<int>(hipGetLastError());
+ }
+ 
