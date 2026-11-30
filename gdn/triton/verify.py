@@ -32,19 +32,16 @@ def _verify(Q, K, V, Beta, Gamma, Live, Slots, Deltas, Output,
         tl.store(Deltas + vaddr, delta)
         tl.store(Output + vaddr, tl.sum(state * q[:, None], axis=0))
 
-def update(front, state, slots, rows=32, waves=1, style='language'):
+def launch(front, state, slots):
+    """Verify four candidates with eight V rows per wave64."""
     q, k, v, _, _, _, _, _, beta = front
     out = torch.empty_like(v)
     if slots.numel():
+        rows = 8
         grid = (128 // rows, 24, slots.numel())
-        args = (q, k, v, beta, state.log4_decay, state.temporal, slots, state.log4_delta, out,
-                state.temporal.shape[0], rows)
-        options = dict(num_warps=waves, num_stages=1, enable_fp_fusion=False)
-        if style == 'language':
-            _verify[grid](*args, **options)
-        elif style in ('gluon', 'exact'):
-            from triton_gluon import verify
-            verify[grid](*args, waves, style == 'exact', **options)
-        else:
-            raise ValueError(style)
+        _verify[grid](
+            q, k, v, beta, state.log4_decay, state.temporal, slots,
+            state.log4_delta, out, state.temporal.shape[0], rows,
+            num_warps=1, num_stages=1, enable_fp_fusion=False,
+        )
     return out

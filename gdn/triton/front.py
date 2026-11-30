@@ -1,5 +1,4 @@
-"""Experimental Qwen TP2 VERIFY4 front end. The producer writes dense Q/K/V."""
-import os
+"""Fused Conv1D, Q/K normalization and gates for Qwen TP2 VERIFY4."""
 
 import torch
 import triton
@@ -13,12 +12,6 @@ V_HEADS = 24
 QWIDTH = Q_HEADS * HEAD
 VWIDTH = V_HEADS * HEAD
 WIDTH = 2 * QWIDTH + VWIDTH
-
-# Read once before graph capture. Non-norm variants keep their original two waves.
-NORM_WARPS = int(os.environ.get("VERIFY4_FRONT_NORM_WARPS", "2"))
-if NORM_WARPS not in (1, 2):
-    raise ValueError("VERIFY4_FRONT_NORM_WARPS must be 1 or 2")
-
 
 @triton.jit
 def _reference_norm(v):
@@ -36,14 +29,37 @@ def _reference_norm(v):
 
 
 @triton.jit
+def _hip_exp(x):
+    exponent = x * 1.4426950408889634
+    subnormal = exponent < -126.0
+    adjusted = exponent + tl.where(subnormal, 64.0, 0.0)
+    value = tl.inline_asm_elementwise("v_exp_f32_e32 $0, $1", "=v,v", [adjusted],
+                                      dtype=tl.float32, is_pure=True, pack=1)
+    tiny_scale = tl.full((), 0x1f800000, tl.int32).to(tl.float32, bitcast=True)
+    return value * tl.where(subnormal, tiny_scale, 1.0)
+
+
+@triton.jit
+def _hip_log(x):
+    lg = tl.inline_asm_elementwise("v_log_f32_e32 $0, $1", "=v,v", [x],
+                                   dtype=tl.float32, is_pure=True, pack=1)
+    hi = tl.full((), 0x3f317217, tl.int32).to(tl.float32, bitcast=True)
+    lo = tl.full((), 0x3377d1cf, tl.int32).to(tl.float32, bitcast=True)
+    prod = lg * hi
+    err = tl.fma(lg, hi, -prod)
+    correction = tl.fma(lg, lo, err)
+    return tl.fma(lg, hi, correction)
+
+
+@triton.jit
 def _front(
-    qkvz, ba, state, windows, weight, slots, dst, z, b, a,
-    inv_q, inv_k, beta_out,
+    qkvz, ba, state, windows, weight, slots, dst, z, b,
+    out_q, log4_k, beta_out, log4_decay, a_log, dt_bias,
     qkvz_s0: tl.constexpr, ba_s0: tl.constexpr,
     s0: tl.constexpr, s1: tl.constexpr, s2: tl.constexpr,
     m0: tl.constexpr, m1: tl.constexpr, m2: tl.constexpr, m3: tl.constexpr,
     ROWS: tl.constexpr, Q: tl.constexpr, V: tl.constexpr, H: tl.constexpr,
-    D: tl.constexpr, TILE: tl.constexpr, WITH_NORM: tl.constexpr,
+    D: tl.constexpr, TILE: tl.constexpr, Q_SCALE: tl.constexpr,
     WITH_BETA: tl.constexpr,
 ):
     request = tl.program_id(0)
@@ -52,6 +68,7 @@ def _front(
     lanes = tl.arange(0, TILE)
     c = channel_start + lanes
     first_row = request * 4
+    slot = tl.load(slots + request).to(tl.int64)
 
     if channel_start < V:
         for step in tl.static_range(4):
@@ -59,17 +76,23 @@ def _front(
             proj_z = tl.load(qkvz + row * qkvz_s0 + D + c)
             tl.store(z + row * V + c, proj_z)
     if channel_start == 0:
+        gate_mask = lanes < H
+        amplitude = _hip_exp(tl.load(a_log + lanes, gate_mask, other=0))
+        bias = tl.load(dt_bias + lanes, gate_mask, other=0).to(tl.float32)
         for step in tl.static_range(4):
             row = first_row + step
-            gate_b = tl.load(ba + row * ba_s0 + lanes, lanes < H, other=0)
-            gate_a = tl.load(ba + row * ba_s0 + H + lanes, lanes < H, other=0)
-            tl.store(b + row * H + lanes, gate_b, lanes < H)
-            tl.store(a + row * H + lanes, gate_a, lanes < H)
+            gate_b = tl.load(ba + row * ba_s0 + lanes, gate_mask, other=0)
+            tl.store(b + row * H + lanes, gate_b, gate_mask)
             if WITH_BETA:
                 beta = 1.0 / (1.0 + tl.exp(-gate_b.to(tl.float32)))
-                tl.store(beta_out + row * H + lanes, beta, lanes < H)
+                tl.store(beta_out + row * H + lanes, beta, gate_mask)
+            if slot >= 0:
+                gate_a = tl.load(ba + row * ba_s0 + H + lanes, gate_mask, other=0)
+                x = gate_a.to(tl.float32) + bias
+                softplus = tl.where(x <= 20.0, _hip_log(1.0 + _hip_exp(x)), x)
+                decay = _hip_exp(-amplitude * softplus)
+                tl.store(log4_decay + row * H + lanes, decay, gate_mask)
 
-    slot = tl.load(slots + request).to(tl.int64)
     if slot < 0:
         # Legacy conv outputs are unspecified for a padded request.
         return
@@ -85,9 +108,6 @@ def _front(
     w2 = tl.load(w + 2)
     w3 = tl.load(w + 3)
 
-    offset = tl.where(channel_start < Q, 0, tl.where(channel_start < 2 * Q, Q, 2 * Q))
-    pitch = tl.where(channel_start < 2 * Q, Q, V)
-    out = dst + offset * ROWS + c - offset
     for step in tl.static_range(4):
         row = first_row + step
         current = tl.load(qkvz + row * qkvz_s0 + c)
@@ -98,15 +118,15 @@ def _front(
         acc += current * w3
         # Rounding here matches the baseline's conv store followed by a BF16 Q/K load.
         value = (acc / (1 + tl.exp(-acc))).to(tl.bfloat16)
-        tl.store(out + row * pitch, value)
-        if WITH_NORM:
-            if channel_start < 2 * Q:
-                fv = value.to(tl.float32)
-                inv = _reference_norm(fv)
-                if channel_start < Q:
-                    tl.store(inv_q + row * (Q // TILE) + tile, inv)
-                else:
-                    tl.store(inv_k + row * (Q // TILE) + tile - Q // TILE, inv)
+        if channel_start < 2 * Q:
+            fp32_value = value.to(tl.float32)
+            normalized = fp32_value * _reference_norm(fp32_value)
+            if channel_start < Q:
+                tl.store(out_q + row * Q + c, normalized * Q_SCALE)
+            else:
+                tl.store(log4_k + row * Q + c - Q, normalized)
+        else:
+            tl.store(dst + row * V + c - 2 * Q, value)
         # Scratch and live histories use independent slot maps.
         if snapshot >= 0:
             if step == 0:
@@ -118,15 +138,10 @@ def _front(
     # The sampled accept commits the live window. Skipped requests retain their original history.
 
 
-def launch(qkvz, ba, state, windows, weight, slots):
-    """Split projections, roll four candidate conv windows and emit normalized-gate metadata.
-
-    Missing optional outputs are None. Inverse norms are [rows, 8] FP32, beta is
-    [rows, 24] FP32. Supports independent per-request live and snapshot slots.
-    The caller supplies a six-value rolling view with overlapping step/window
-    strides. Each valid row has four positions and no draft-tree branching.
-    """
-    with_norm = with_beta = True
+def launch(qkvz, ba, state, windows, weight, slots, log4_k, log4_decay,
+           a_log, dt_bias):
+    """Write FP32 Q and the replay logs for K and the decay gate."""
+    with_beta = True
     rows = qkvz.shape[0]
     assert qkvz.shape == (rows, WIDTH + VWIDTH) and rows == STEPS * slots.numel()
     assert ba.shape == (rows, 2 * V_HEADS)
@@ -137,20 +152,25 @@ def launch(qkvz, ba, state, windows, weight, slots):
     assert slots.is_contiguous()
     assert qkvz.dtype == ba.dtype == state.dtype == windows.dtype == weight.dtype == torch.bfloat16
 
-    values = qkvz.new_empty(rows * WIDTH)
+    assert log4_k.is_contiguous() and log4_k.dtype == torch.float32
+    assert log4_k.shape[0] >= slots.numel() and log4_k.shape[1:] == (STEPS, Q_HEADS, HEAD)
+    q = qkvz.new_empty((1, rows, Q_HEADS, HEAD), dtype=torch.float32)
+    k = log4_k[:slots.numel()].view(1, rows, Q_HEADS, HEAD)
+    v = qkvz.new_empty((1, rows, V_HEADS, HEAD))
     z = qkvz.new_empty((rows, V_HEADS, HEAD))
     b = ba.new_empty((rows, V_HEADS))
-    a = ba.new_empty((rows, V_HEADS))
-    inv_q = qkvz.new_empty((rows, Q_HEADS), dtype=torch.float32) if with_norm else None
-    inv_k = qkvz.new_empty((rows, Q_HEADS), dtype=torch.float32) if with_norm else None
+    assert log4_decay.is_contiguous() and log4_decay.dtype == torch.float32
+    assert log4_decay.shape[0] >= slots.numel() and log4_decay.shape[1:] == (STEPS, V_HEADS)
+    assert a_log.shape == dt_bias.shape == (V_HEADS,)
+    assert a_log.is_contiguous() and dt_bias.is_contiguous()
+    assert a_log.dtype == torch.float32 and dt_bias.dtype in (torch.bfloat16, torch.float32)
     beta = ba.new_empty((rows, V_HEADS), dtype=torch.float32) if with_beta else None
 
     _front[(rows // STEPS, WIDTH // HEAD)](
-        qkvz, ba, state, windows, weight, slots, values, z, b, a,
-        inv_q, inv_k, beta, qkvz.stride(0), ba.stride(0), *state.stride(), *windows.stride(),
-        rows, QWIDTH, VWIDTH, V_HEADS, WIDTH, HEAD, with_norm, with_beta,
-        num_warps=(NORM_WARPS if with_norm else 2), num_stages=2,
+        qkvz, ba, state, windows, weight, slots, v, z, b,
+        q, k, beta, log4_decay, a_log, dt_bias,
+        qkvz.stride(0), ba.stride(0), *state.stride(), *windows.stride(),
+        rows, QWIDTH, VWIDTH, V_HEADS, WIDTH, HEAD, HEAD**-0.5, with_beta,
+        num_warps=2, num_stages=2,
     )
-    q, k, v = values.split((rows * QWIDTH, rows * QWIDTH, rows * VWIDTH))
-    return (q.view(1, rows, Q_HEADS, HEAD), k.view(1, rows, Q_HEADS, HEAD),
-            v.view(1, rows, V_HEADS, HEAD), z, b, a, inv_q, inv_k, beta)
+    return q, k, v, z, b, None, None, None, beta
