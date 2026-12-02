@@ -1,0 +1,1 @@
+VALIDATED 25 shapes 200 eager 680 Graph comparisons per rank; NaN/zero/subnormal/rollover/skew/timeout

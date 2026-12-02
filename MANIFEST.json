@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "sha256": "6bb1797622c2c709af2ef850d464e3d288de7ed6ac5c7a4ca52782f4fe7d9e80",
-    "bytes": 5195
+    "sha256": "1264bc03bd0cc2a2607089d6da9d58481b48b4d68d178f0e54775150312ecbed",
+    "bytes": 5815
   },
   {
     "path": "decode_gemm_int8_gfx936/README.md",
@@ -1303,5 +1303,405 @@
     "path": "hbm_read_gfx938/read_xr.s",
     "sha256": "52dc71b25774424717b4514942e6faf52938b682af2ae158c63fb2e14c8dcc63",
     "bytes": 4517
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/.gitattributes",
+    "sha256": "e44a756c7a0d87f8f58c3104a9021b91e6c6fe30a1c0db8bbe6d60ad6f38fe45",
+    "bytes": 163
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/README.md",
+    "sha256": "0a6c267cc3a33ec4795ba738c8a8efb83f53d8c6fc022f2b64023e3eccd3575c",
+    "bytes": 2062
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/README.md",
+    "sha256": "cf55d7a33a7fc5000efd3634530d4b84d1175568bebca12280c61f6e3b2e4fe0",
+    "bytes": 3504
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/benchmark.py",
+    "sha256": "34ef04e4a20c5e0e31a0517aba8fc2abe519d2ddf718035bf47c27fb8f947a8f",
+    "bytes": 12522
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/build.sh",
+    "sha256": "18c426e463c5a04ba8b6fca8ae64483daa7085fdfcad6ce2b9471eb97243845e",
+    "bytes": 336
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/native/fixed.cpp",
+    "sha256": "8c5a2409edfa2eb9d24c27a0b99556dc64c4cd147c612128f2e3a5ae6a2b1eda",
+    "bytes": 10825
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/native/gemma_row.inc",
+    "sha256": "7578e3ce99bf9261071453b668d7f1daa54e6e4f31bd3ff5151936b53a056a91",
+    "bytes": 7600
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/native/gemma_row_int8.inc",
+    "sha256": "a753e138e441c62aa1ebb5063535ba36b1151c31ba1fa3a664b4ecda2ab16c82",
+    "bytes": 8690
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/native/tuned.cpp",
+    "sha256": "4f7c56ad9e4e1301769fa9c2cc0f71a53abe3f274c27c1d8565797a3a9a0291f",
+    "bytes": 12304
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/report.py",
+    "sha256": "8e6625d2c232fcdb059035bc06e31408308641e9455eca18129268c769b6857f",
+    "bytes": 7932
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/baseline/by-m.csv",
+    "sha256": "0303274e575bcad81c76ac49366832984cf8206127e66822977ede604f689397",
+    "bytes": 1121784
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/baseline/latency.png",
+    "sha256": "bf820f82fa920ce7d3494e0b1f25f1a907507ed2c8600ad0e2219793c674f9e5",
+    "bytes": 210937
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/baseline/latency.svg",
+    "sha256": "1d66c12ba7438cbb233d5f81d3121d28b92a3a25b4f20a9ef20a50532ca33005",
+    "bytes": 427583
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/baseline/speedup.png",
+    "sha256": "dc9ecfcfbe5a0ee9f549dc541238e73c2d0c4ebc6e7149fa20cd6be9ef000ad5",
+    "bytes": 354021
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/baseline/speedup.svg",
+    "sha256": "444c08a545853e4b12760a24e7b334263cb024f823ef084aaa6ea43113be37fc",
+    "bytes": 719357
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/by-m.csv",
+    "sha256": "6385e20c5525cbc87b70b532b0ab2259c844f326cfc007c7ff61b0af86f1726b",
+    "bytes": 1514715
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/checks-rank0.csv",
+    "sha256": "5d71e0a089a3cd94e6cdd447afbcef44b8a962c9ec43c1165e5c4a9ce49c6609",
+    "bytes": 77529
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/checks-rank1.csv",
+    "sha256": "4f792b3ea411fe0982a407365f169a1630e60c108265fbdf46a7cc5a72137297",
+    "bytes": 77393
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/clocks.csv",
+    "sha256": "14f5aff5dda046dc6bc6097054e7f9e3eff8c9aadda9702d8a13c47f91f1336d",
+    "bytes": 62416
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/latency.png",
+    "sha256": "19c0edd98096ef30d48c5a918b1ee84d89e3e8c36a4df8ea7efeda64dbc3c2bf",
+    "bytes": 223147
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/latency.svg",
+    "sha256": "b783d226e6aea20645d4c218d0d72d0a13c26d825f84569d404820b4fa4ea6a6",
+    "bytes": 507059
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/speedup.png",
+    "sha256": "daf0c017b46d5cc7539ddc858f10af463e70682ed8a0a2dcfa1b60d4c066a411",
+    "bytes": 285254
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/speedup.svg",
+    "sha256": "3e984bd404054186c6ce86cc72c1fb8b991eeea8b0b0e8be2d05689131309658",
+    "bytes": 706385
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/summary.json",
+    "sha256": "6c46381c27f265a67ee9996cfa923866a113a6aa611d5ff2be190d08b7a74705",
+    "bytes": 14965
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/timing-rank0.csv.gz",
+    "sha256": "83bb4125048ceeceb64a5a19d1ac65f4780b07510f7e7313339204dac06504a8",
+    "bytes": 2826045
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/final/timing-rank1.csv.gz",
+    "sha256": "69bfe61258d8ed3f1a0ac4b0104fb43d6390babfb44298336b8f3b1a78dbd659",
+    "bytes": 2828696
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/grid/verify-latency.png",
+    "sha256": "0e483e0c36037c32cd6108c6a98045e31b6605e2b9c40e4ba2ae251634330ba7",
+    "bytes": 28809
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/grid/verify-ratios.png",
+    "sha256": "c49ba64fe9c60497507b509fa81a7c18d279d09692e132482ec4eccd7a69c8de",
+    "bytes": 26660
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/recheck/checks-rank0.csv",
+    "sha256": "c501dcc2f9848b1a4c146715719ce2242c1ab36aa2470f4ec6c0a477a6c9b114",
+    "bytes": 5356
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/recheck/checks-rank1.csv",
+    "sha256": "ee6dc3afd901048ef8036452a082a3206e2aebbf12936e5f31dc56a2d910913a",
+    "bytes": 5353
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/recheck/clocks.csv",
+    "sha256": "0c9191b08c593af04000c2b757958f2d8ef39697355fa2c515253bd7e0a60d89",
+    "bytes": 12690
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/recheck/ratios.csv",
+    "sha256": "d4738770b2409df70ea432c7182994c975676351356a0dc2fa05535ca114b172",
+    "bytes": 4247
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/recheck/timing-rank0.csv.gz",
+    "sha256": "a9a25a388c97d27a85e5e8f2b755c01e490ab46ac98cec157c649db00bc51e0e",
+    "bytes": 45093
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/recheck/timing-rank1.csv.gz",
+    "sha256": "fda7cb724360fb5373dfc34428bfb9230f49d0858b991f0ed4dbfa661ebb9f6a",
+    "bytes": 45233
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/results/tuning-data.tar.gz",
+    "sha256": "405f22b2146e5c0df1258de7e7a62a6c61c9577f126158249531a42df20d7bfa",
+    "bytes": 7158591
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/test_fused_int8.py",
+    "sha256": "b6726eabbbb9f2068fd3ffea23c1a5bd376750324935dec967f8a83839cb9e92",
+    "bytes": 10550
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/test_gluon_int8.py",
+    "sha256": "34e66f9b9e802d2f2e404a206b2b104970679107e8f53f8648b20d8f682a7f4d",
+    "bytes": 3032
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/test_gluon_tuned_int8.py",
+    "sha256": "a00482732e56493aa689ec7ad6a0ee4698854f21a27ab7f541f6340d971188e3",
+    "bytes": 4291
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/tp2_ar.py",
+    "sha256": "3ca3ebb1ae151352be77125aead088f3f1471767c953fe2d3403a11ce7e597ce",
+    "bytes": 16054
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/tp2_gluon.py",
+    "sha256": "04d4a3ce0107e34456be6c13d01fa675e9af47291f9495a24a444bc5b8ee7575",
+    "bytes": 14441
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx936/tp2_gluon_tuned.py",
+    "sha256": "0e167c1ddc4d37b43f04c448d6db88e510323c9d4ada251e3d2d34a52cac1b7a",
+    "bytes": 9185
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/README.md",
+    "sha256": "ab664c54b1cd2f026037660b024181dcaa75597ea6cae2374c5c9a7087b46602",
+    "bytes": 5435
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/benchmark.py",
+    "sha256": "94dd0520198d956a572dad5b0704ccf2b9df159f9b010c20bb6f662bd6ddcd57",
+    "bytes": 12999
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/build.sh",
+    "sha256": "eff0a473ad101f4d42a285290e14e5f004dbdcd9d557ed83684a0788bc37aeff",
+    "bytes": 336
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/copy938.py",
+    "sha256": "4551e719e601703c63491d5496d527414a813aea49115973edddfe9db2bbb8e4",
+    "bytes": 2890
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/hip938.py",
+    "sha256": "4b9521853412784ec778e34e255db7d39542ee9b1694f07e18d166a40eddd8de",
+    "bytes": 2193
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/native/fixed.cpp",
+    "sha256": "fbaeace33b2c4dcaccf5e6c8ce3e88d2a3fda05b79309b4fbaf17fb25e2614e3",
+    "bytes": 10823
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/native/gemma_row.inc",
+    "sha256": "7578e3ce99bf9261071453b668d7f1daa54e6e4f31bd3ff5151936b53a056a91",
+    "bytes": 7600
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/native/gemma_row_int8.inc",
+    "sha256": "489238d9c2228daec4d471a57fee289c000b0a11aba52513997b63dc89f06805",
+    "bytes": 9854
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/native/tuned.cpp",
+    "sha256": "cfb934062034bdcfc7f17329e57d21054896a7879cb2247da39e8ce589770cc1",
+    "bytes": 12302
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/quant938_release.py",
+    "sha256": "d5ed91709d08e9f61643999bbe4f273c10e968c171d61308a60eeb34867f6ca9",
+    "bytes": 15332
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/report.py",
+    "sha256": "18890d980e7709daa8c4b82d9d8d4574707a7eb9f48ad3fd4a9d7c4be44ef085",
+    "bytes": 8622
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/clocks.csv",
+    "sha256": "150b7bcf5edf2425b7e1281e5ac8601c01a498ddc02d962f47e7842500cd5fa5",
+    "bytes": 81052
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/confirmation/check-0.csv",
+    "sha256": "4bd8e6da3940654731bda71916f857fdaae02cbeb6ff072e826c04da748f1148",
+    "bytes": 6640
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/confirmation/check-1.csv",
+    "sha256": "2c9d16aec16a5bb0be2a063220921422de1957242fbe18dad1f5db0c85d4a132",
+    "bytes": 6640
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/confirmation/timing-0.csv.gz",
+    "sha256": "59736456a779aff75c9ec557ea2453ca3601667202242a650e7c6db22a399cd7",
+    "bytes": 66187
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/confirmation/timing-1.csv.gz",
+    "sha256": "34d461ced5f970dee1df38a77f5419efe1234c7d2baa3c904da4aae49fb1c7f6",
+    "bytes": 67011
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/copyref/by-m.csv",
+    "sha256": "4a240310218b74accea269f85843b22c33218482843f63d2052163b6d330bae1",
+    "bytes": 422
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/REPORT.md",
+    "sha256": "e88f75466990abae78425671a10860b74fd5e17e38c9b10ee857a91a19fc6d03",
+    "bytes": 6430
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/ablations.csv",
+    "sha256": "8c91664ac651ce14fbf784944d964765e075b9eb4371133af2d21d107c23a9a7",
+    "bytes": 899
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/by-m.csv",
+    "sha256": "09aa230254d6709e977ff3e51fa80f64ee52af5e75ce793b5d11ba6541686f28",
+    "bytes": 780726
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/check-0.csv",
+    "sha256": "68caddc50fb34b3546a593f6bb4e784749c7cd5ec1728fafab4d2646d792e915",
+    "bytes": 13645
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/check-1.csv",
+    "sha256": "f713a3e63518469614708e23013747ef550e46b7d6a98b9733bbee4df7ebf118",
+    "bytes": 13645
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/confirmation-summary.json",
+    "sha256": "bd47db4714515e277d53a360d3aa34ecfcc8bd379d07b5f5410ba7cc33385e88",
+    "bytes": 672
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/isa.csv",
+    "sha256": "2cf7a446e6b6df3dd973f0a0f848acd228a6af4c043d13340c1b42cb859a429e",
+    "bytes": 2196
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/latency.png",
+    "sha256": "f208f103987c3e9cef72b5723291f5fbfee71dc479c5689b4aa78ddfd12dd662",
+    "bytes": 413103
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/latency.svg",
+    "sha256": "b5c1110d8fef2fa5ba3224fce341a52914bbb39ab122c1f5800e00e0daa154c6",
+    "bytes": 294150
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/metrics.json",
+    "sha256": "aaec2c9b9cacee28326e6e264300c928f968c25b0387ec7d2a3ca7bfa8eacdcb",
+    "bytes": 11668
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/provenance.json",
+    "sha256": "2139acf8d97b31fc1c062df0006d4f968aff222317300e7104ca8fd96dbba5e8",
+    "bytes": 1186
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/speedup.png",
+    "sha256": "4a028b1e2bb1cab4b9e4a2e090994941eda3f8918bad89134a5c908964390ef7",
+    "bytes": 552824
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/speedup.svg",
+    "sha256": "bb091c214b56636363b82430b51043e2a7ba9c74e807043e1c01012dddfbe84b",
+    "bytes": 357425
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/timing-0.csv.gz",
+    "sha256": "a874042bbc6b0d522b345e4f783375ccd25bd28872921b839a0e9cc7a41e98a8",
+    "bytes": 8076239
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/final/timing-1.csv.gz",
+    "sha256": "1caed8472dabf12ff084c895249b3904c5ce2c03552f78bc9939f5a00503902d",
+    "bytes": 8143812
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/tuning-data.tar.gz",
+    "sha256": "4d145c0e29cd84a2d9cad1867f0f89fd8298b9c0f68c8106789d208f26d748b1",
+    "bytes": 3011708
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/results/validation.txt",
+    "sha256": "44c81958b180299a423dbddd5df8bf706db92d9a639477bc42d76e6e28b97769",
+    "bytes": 103
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/test_fused_int8.py",
+    "sha256": "b6726eabbbb9f2068fd3ffea23c1a5bd376750324935dec967f8a83839cb9e92",
+    "bytes": 10550
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/tp2_ar.py",
+    "sha256": "aba9ad7d0eca07444ff320da8498e6f59dfb32a4b3cc9b632b78cbaf00afaa7e",
+    "bytes": 16055
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/tp2_gluon.py",
+    "sha256": "d7fafc7a5c7665db4e1fc148f4fc4e46dfd8045d610f324e2d7951cde8628607",
+    "bytes": 14547
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/tp2_gluon_tuned.py",
+    "sha256": "0e167c1ddc4d37b43f04c448d6db88e510323c9d4ada251e3d2d34a52cac1b7a",
+    "bytes": 9185
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/gfx938/validate_release.py",
+    "sha256": "b0240d063476314eff7e25bafd219ea44d1ac77f6175e6a68185ecbbc2908719",
+    "bytes": 6183
   }
 ]

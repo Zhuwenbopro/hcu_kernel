@@ -1,0 +1,49 @@
+{
+  "source_commit": "a2151589b53559f28c1bbc4055636caf2efb76c1",
+  "host": "nmz26",
+  "container": "zhuwenbo_sgl_1130",
+  "arch": "gfx938",
+  "gpu_indices": [
+    5,
+    6
+  ],
+  "bdf": [
+    "0000:c1:00.0",
+    "0000:ca:00.0"
+  ],
+  "compute_units_per_gpu": 64,
+  "wave_size": 64,
+  "core_mhz": 1350,
+  "hbm_mhz": 875,
+  "python": "3.12.12",
+  "packages": {
+    "torch": "2.13.0+dtk2610.2611271203.ga917fe",
+    "triton": "3.7.0+dtk2610.torch2130.2611251948.g0d7c9c",
+    "lightop": "0.6.0+dtk2610.torch2130.2611302020.gecd21d",
+    "sglang": "0.5.22",
+    "aiter": "0.1.8+dtk2610.torch2130.2611301717.g719082"
+  },
+  "dtk_version_dev": "26.10",
+  "width": 5120,
+  "tensor_parallel": 2,
+  "checkpoint": "/models/qwen3.8/Qwen3.8-27B-Channel-INT8-w8a8",
+  "confirmation_checkpoint": "/models/qwen3.6/Qwen3.6-27B-Channel-fp8",
+  "sweep_seed": 720362,
+  "confirmation_seed": 697332,
+  "frequency_samples_per_device": {
+    "0000:c1:00.0": 881,
+    "0000:ca:00.0": 881
+  },
+  "after_experiment": {
+    "performance_level": "auto on both GPUs",
+    "device_utilization_percent": [
+      0,
+      0
+    ],
+    "vram_percent": [
+      0,
+      0
+    ],
+    "verified_available_locks": 5
+  }
+}

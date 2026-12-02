@@ -4,6 +4,8 @@
 
 ## 算子
 
+- [Triton/Gluon TP2 AllReduce + Gemma RMSNorm + 逐 token 量化](triton_allreduce_gemma_rmsnorm/) 收录 gfx936 INT8 和 gfx938 INT8、FP8 E4M3FN。两种架构均附 M=1–8192 的逐点结果、逐 rank 原始计时、延迟图和加速比图。
+
 - [gemm_gfx936/](gemm_gfx936/) 收录 gfx936 GEMM。
   - [attention_int8_gfx936/](gemm_gfx936/attention_int8_gfx936/) 提供 Qwen3.8-27B TP2 的 INT8 QKVZ 和 QKV 投影，支持 M=1–81920，附逐点选路、正确性基准和 LightOP 比较数据。
   - [lm_head_bf16_gfx936/](gemm_gfx936/lm_head_bf16_gfx936/) 提供 Qwen3.8-27B TP2 的单 rank BF16 LM head。Direct-X 直接读取原始 X，共用一份连续 W[K,N]，覆盖 M=1–20480，附逐点选路、配对数据和验证入口。

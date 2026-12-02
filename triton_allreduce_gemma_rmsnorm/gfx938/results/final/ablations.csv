@@ -1,0 +1,13 @@
+scan,low,high,baseline,candidate,sampled_shapes,gmean_speedup
+pilot,1025,8192,i.16_bal_64_0_pull,i.16_bal_64_1_pull,5,1.1181
+pilot,1025,8192,f.16_bal_64_0_pull,f.16_bal_64_1_pull,5,1.1139
+tiles,1025,8192,i.16_bal_64_1_pull,i.16_bal_64_1_pull_wl,7,1.0201
+tiles,1025,8192,f.16_bal_64_1_pull,f.16_bal_64_1_pull_wl,7,0.9953
+reduction,9,80,i.16_bal_64_1_pull_vwl,i.8_cap_80_1_pull_rwl,72,1.0423
+reduction,9,80,f.16_bal_64_1_pull_vwl,f.8_cap_80_1_pull_rwl,72,1.0401
+reduction,1025,8192,i.16_bal_64_1_pull_vwl,i.16_bal_64_1_pull_rwl,8,1.0075
+reduction,1025,8192,f.16_bal_64_1_pull_vwl,f.16_bal_64_1_pull_rwl,8,1.0071
+roworder,1025,8192,i.16_bal_64_1_pull,i.16_bal_64_1_pull_c,10,0.9819
+roworder,1025,8192,f.16_bal_64_1_pull,f.16_bal_64_1_pull_c,10,0.9834
+roworder,1025,8192,i.16_bal_64_1_pull,i.16_bal_64_1_pull_p,10,0.9745
+roworder,1025,8192,f.16_bal_64_1_pull,f.16_bal_64_1_pull_p,10,0.9746
