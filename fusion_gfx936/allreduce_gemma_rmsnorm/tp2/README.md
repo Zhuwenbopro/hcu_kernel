@@ -58,7 +58,7 @@ with ExitStack() as cleanup:
 HIP_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 example_tp2.py
 ```
 
-`partial` 和 `residual` 必须是本卡连续且 16 字节对齐的 BF16 `[M, 5120]`，其中 `1 <= M <= 4096`。原始 `weight` 是本卡连续且 16 字节对齐的 BF16 或 FP32 `[5120]`。按批量上限设置 `max_size`，至少为 `M_max * 5120 * 2` 字节。每卡有两个通信槽和 64 KiB 信号区。M 上限为 4096 时，每槽 40 MiB，每卡共 80 MiB 数据槽。
+`partial` 和 `residual` 必须是本卡连续且 16 字节对齐的 BF16 `[M, 5120]`，其中 `1 <= M <= 8192`。原始 `weight` 是本卡连续且 16 字节对齐的 BF16 或 FP32 `[5120]`。按批量上限设置 `max_size`，至少为 `M_max * 5120 * 2` 字节。每卡有两个通信槽和 64 KiB 信号区。默认分配支持 M=4096，每槽 40 MiB。设 `max_size=8192 * 5120 * 2` 后，每槽 80 MiB，每卡共 160 MiB 数据槽。
 
 两个 rank 共同初始化和关闭通信器。每次调用在两端使用同一入口、形状和模式，并按相同顺序提交到各自的单一有序流。Graph capture 时选定入口和 `fast`，重放用的是捕获时的模式。通信器和捕获的输入输出缓冲在最后一次 Graph 重放完成前需保持有效。
 
@@ -70,7 +70,7 @@ HIP_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 example_tp2.py
 
 `RangeSelector(fixed, tuned)` 在 M=65–512 时调用 tuned，其余调用 fixed。`RangeSelector(fixed, tuned, windows_only=True)` 只在上述四个区间调用 tuned。调用方在两端分别创建并持有两个通信器。单独的 [521 形状切换实验](results/range/summary.json) 比较了这两种路由与 fixed，并验证了多种 M 在同一张 Graph 中交替重放。主图的 tuned 曲线是单个调优通信器的全量实测。
 
-已有服务集成对符合条件的 decode 和 target verify 使用固定 64 块的 BF16 融合，上限 M=1024，每卡两个 10 MiB 槽。服务把超出上限的整批交给框架原有路径。这里的 M=4096 是独立算子配置。INT8 由下游显式调用 `fused_int8()` 启用。
+已有服务集成对符合条件的 decode 和 target verify 使用固定 64 块的 BF16 融合，上限 M=1024，每卡两个 10 MiB 槽。服务把超出上限的整批交给框架原有路径。独立算子可通过 `max_size` 配置到 M=8192。INT8 由下游显式调用 `fused_int8()` 启用。
 
 ## INT8 模式和验证
 
@@ -82,6 +82,25 @@ HIP_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 example_tp2.py
 
 ```bash
 torchrun --standalone --nproc-per-node=2 test_fused_int8.py --variant both
+```
+
+## 可选 Gluon 16-wave INT8
+
+`from tp2_gluon import GluonOneShotAllreduce` 可显式选择 Gluon 实现。构造参数与
+`TunedOneShotAllreduce` 相同，`fused_int8(partial, residual, weight, eps)` 仍返回
+`(q, scale, updated_residual)`。两个 rank 需创建同一种通信器。此入口使用精确 INT8
+公式，支持 BF16 和 FP32 权重。HIP 的快速模式可通过 `TunedOneShotAllreduce` 调用。
+
+Gluon 入口需要带 gfx936 Gluon 支持的 DTK Triton。kernel 通过标准 `num_warps=16` 调用，
+由编译器分配 LDS，沿用 HIP IPC 信号区和双槽。Graph 重放结束后可以调用
+`comm.check_int8_status()` 检查设备端通信超时。
+
+对照验证只依赖当前目录构建的 HIP 库、DTK Triton 和 PyTorch。下面同时检查 eager 与更换输入后的
+Graph 重放，覆盖 BF16、FP32 权重以及 M=8192。
+
+```bash
+bash build.sh
+HIP_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 test_gluon_int8.py
 ```
 
 ## INT8 融合性能实测

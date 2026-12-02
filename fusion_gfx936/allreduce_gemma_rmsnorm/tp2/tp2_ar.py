@@ -66,6 +66,7 @@ class HipOneShotAllreduce:
     """
 
     _kernel = "fixed"
+    _int8_backend = "hip"
 
     def __init__(self, group=None, device=None, max_size=4096 * 5120 * 2, variant=0, blocks=64, *, library=None):
         self.group = group if group is not None else dist.new_group(backend="gloo")
@@ -79,6 +80,7 @@ class HipOneShotAllreduce:
         self._ctx = ctypes.c_void_p()
         self._local = []
         self._opened = []
+        self._ipc_buffers = None
         self._osar = None
         self._ready = False
         self._int8_block_limits = None
@@ -117,7 +119,8 @@ class HipOneShotAllreduce:
         offers = [None, None]
         try:
             dist.all_gather_object(offers, (local_error, handles, blocks, max_size, socket.gethostname(), self._kernel,
-                                            bool(self._osar and self._osar.has_dual_staging)), group=self.group)
+                                            bool(self._osar and self._osar.has_dual_staging),
+                                            self._int8_backend), group=self.group)
             if any(offer[0] for offer in offers):
                 raise RuntimeError(f"IPC export failed: {[offer[0] for offer in offers]}")
             if offers[0][2:] != offers[1][2:]:
@@ -142,6 +145,9 @@ class HipOneShotAllreduce:
                     if self._osar.set_staging(self._ctx, self._local[1], tables[1], max_size):
                         raise RuntimeError("osar_set_regbuf_sized failed")
                     self._opened.pop()  # the context now owns the peer staging mapping
+                    signal, staging = tables
+                    peer = 1 - self.rank
+                    self._ipc_buffers = (staging[self.rank], staging[peer], signal[self.rank], signal[peer])
                     int8_block_limit = self._osar.fused_int8_block_limit
                     if self._osar.run_fused_int8 is not None and int8_block_limit is not None:
                         local_int8_limits = (int8_block_limit(self._ctx, 0), int8_block_limit(self._ctx, 1))
@@ -191,7 +197,7 @@ class HipOneShotAllreduce:
         if blocks is not None and self._kernel != "tuned":
             raise ValueError("the fixed-grid library does not support a per-call grid cap")
         if not (
-            self.should_custom_ar(inp) and inp.ndim == 2 and 1 <= inp.shape[0] <= 4096 and inp.shape[1] == 5120
+            self.should_custom_ar(inp) and inp.ndim == 2 and 1 <= inp.shape[0] <= 8192 and inp.shape[1] == 5120
             and residual.shape == inp.shape and residual.device == self.device
             and residual.dtype == torch.bfloat16 and residual.is_contiguous() and residual.data_ptr() % 16 == 0
             and weight.shape == (5120,) and weight.device == self.device and weight.is_contiguous()
@@ -273,6 +279,7 @@ class HipOneShotAllreduce:
                 dist.barrier(group=self.group)
             self._ready = False
             self._int8_block_limits = None
+            self._ipc_buffers = None
             self._close_mappings_together = False
             for ptr in self._local:
                 lib.osar_meta_free(ptr)

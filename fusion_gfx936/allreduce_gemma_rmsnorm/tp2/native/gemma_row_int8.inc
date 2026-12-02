@@ -166,7 +166,7 @@ int run_fused_int8(void* ctx, void* input, void* residual, void* weight, void* q
                    float epsilon, void* stream, int selected_cap, int quant_mode) {
     auto* c = static_cast<Context*>(ctx);
     if (!c || (copyin != 1 && copyin != 2) || (quant_mode != 0 && quant_mode != 1) ||
-        rows < 1 || rows > 4096 || cols != hidden_size ||
+        rows < 1 || rows > 8192 || cols != hidden_size ||
         !aligned(input) || !aligned(residual) || !aligned(weight) || !aligned(residual_output) ||
         !q || reinterpret_cast<uintptr_t>(q) % alignof(Int8Pack) != 0 ||
         !scales || reinterpret_cast<uintptr_t>(scales) % alignof(float) != 0 ||

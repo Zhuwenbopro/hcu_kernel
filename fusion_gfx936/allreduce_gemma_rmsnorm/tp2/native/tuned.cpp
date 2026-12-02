@@ -233,7 +233,7 @@ int osar_run_fused_grid(void* ctx, void* inp, void* resid, void* w, void* out_no
     Context* c = static_cast<Context*>(ctx);
     int bf16_weight = (copyin == 2);
     if (!c || selected_cap < 1 || selected_cap > c->cap ||
-        (copyin != 1 && copyin != 2) || rows < 1 || rows > 4096 || cols != hidden_size ||
+        (copyin != 1 && copyin != 2) || rows < 1 || rows > 8192 || cols != hidden_size ||
         !aligned(inp) || !aligned(resid) || !aligned(w) || !aligned(out_norm) ||
         !aligned(out_resid) || out_norm == out_resid ||
         rows * cols * sizeof(U16) > c->bytes) return -1;
