@@ -2,7 +2,7 @@
 
 单机 TP2、TP4、TP8 的 HIP 实现。每个 rank 输入连续 BF16 张量 `x[M, 5120]`、本地残差 `residual[M, 5120]` 和 Gemma 权重 `weight[5120]`。一次 kernel 调用返回归一化输出和更新后的残差，两者均为 BF16。权重沿用 Gemma 的 `1 + weight` 约定。
 
-TP2 另有显式的 `fused_int8()` 入口，返回 INT8 激活、FP32 per-token scale 和 BF16 residual。选择 INT8 入口后默认使用逐比特模式，也可传入 `fast=True` 选择 FP32 单轮归约。[TP2 双卡调用示例](tp2/README.md)
+TP2 另有显式的 `fused_int8()` 入口，返回 INT8 激活、FP32 per-token scale 和 BF16 residual。选择 INT8 入口后默认使用逐比特模式，也可传入 `fast=True` 选择 FP32 单轮归约。TP2 也提供按 M 调优的精确 Gluon INT8 入口 `TunedGluonInt8`。[TP2 双卡调用示例](tp2/README.md)
 
 ## 对 AITER 两段的实测
 

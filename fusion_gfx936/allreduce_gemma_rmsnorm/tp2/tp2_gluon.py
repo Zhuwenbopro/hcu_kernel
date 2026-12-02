@@ -202,6 +202,11 @@ class GluonOneShotAllreduce(TunedOneShotAllreduce):
     """TP2 gfx936 exact INT8 fusion with a standard 16-wave Gluon launch."""
 
     _int8_backend = "gluon"
+    _warmup_rows = (1,)
+
+    @staticmethod
+    def _launch_config(rows):
+        return _fused_int8, min(rows, fused_grid(rows)), 16, ()
 
     def __init__(self, group=None, device=None, max_size=4096 * 5120 * 2, *, library=None):
         super().__init__(group=group, device=device, max_size=max_size, library=library)
@@ -243,14 +248,18 @@ class GluonOneShotAllreduce(TunedOneShotAllreduce):
         for dtype in (torch.bfloat16, torch.float32):
             weight = torch.empty(5120, device=self.device, dtype=dtype)
             args = self._arguments(sample, sample, weight, 1e-6, outputs)
-            compiled = _fused_int8.warmup(*args, grid=(1,), num_warps=16, enable_fp_fusion=False)
-            compiled._init_handles()
-            blocks = ctypes.c_int()
-            rc = occupancy(ctypes.byref(blocks), ctypes.c_void_p(compiled.function),
-                           16 * 64, compiled.metadata.shared)
-            if rc or blocks.value < 1:
-                raise RuntimeError(f"Gluon INT8 occupancy query failed, HIP status {rc}")
-            limits[dtype] = blocks.value * cu_count
+            resident_limits = []
+            for rows in self._warmup_rows:
+                kernel, _, waves, options = self._launch_config(rows)
+                compiled = kernel.warmup(*args, *options, grid=(1,), num_warps=waves, enable_fp_fusion=False)
+                compiled._init_handles()
+                blocks = ctypes.c_int()
+                rc = occupancy(ctypes.byref(blocks), ctypes.c_void_p(compiled.function),
+                               waves * 64, compiled.metadata.shared)
+                if rc or blocks.value < 1:
+                    raise RuntimeError(f"Gluon INT8 occupancy query failed, HIP status {rc}")
+                resident_limits.append(blocks.value * cu_count)
+            limits[dtype] = min(resident_limits)
         return limits
 
     def _arguments(self, inp, residual, weight, eps, outputs):
@@ -265,7 +274,7 @@ class GluonOneShotAllreduce(TunedOneShotAllreduce):
             raise ValueError("Gluon INT8 supports exact mode. Use TunedOneShotAllreduce for fast mode.")
         self._check_fused_args(inp, residual, weight, None)
         rows = inp.shape[0]
-        grid = min(rows, fused_grid(rows))
+        kernel, grid, waves, options = self._launch_config(rows)
         limit = self._gluon_limits[weight.dtype]
         if grid > limit:
             raise RuntimeError(f"Gluon INT8 needs {grid} resident CTAs, but the group supports {limit}")
@@ -273,8 +282,8 @@ class GluonOneShotAllreduce(TunedOneShotAllreduce):
             outputs = (torch.empty_like(inp, dtype=torch.int8),
                        torch.empty((rows, 1), device=self.device, dtype=torch.float32),
                        torch.empty_like(residual))
-            _fused_int8[(grid,)](*self._arguments(inp, residual, weight, eps, outputs),
-                                num_warps=16, enable_fp_fusion=False)
+            kernel[(grid,)](*self._arguments(inp, residual, weight, eps, outputs), *options,
+                            num_warps=waves, enable_fp_fusion=False)
         return outputs
 
     def check_int8_status(self):

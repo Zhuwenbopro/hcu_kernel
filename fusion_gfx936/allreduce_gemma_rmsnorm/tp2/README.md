@@ -103,6 +103,43 @@ bash build.sh
 HIP_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 test_gluon_int8.py
 ```
 
+## 按 M 调优的 Gluon INT8
+
+两个 rank 均使用 `TunedGluonInt8` 即可启用按 M 选择的 Gluon kernel。输入、返回值及 `check_int8_status()` 与上面的 16-wave 入口相同。下面的容量支持 M=1–8192，默认容量支持 M≤4096。
+
+```python
+from tp2_gluon_tuned import TunedGluonInt8
+
+comm = TunedGluonInt8(group, device, max_size=8192 * 5120 * 2)
+try:
+    q, scale, updated_residual = comm.fused_int8(partial, residual, weight, eps)
+    comm.check_int8_status()  # 在 eager 调用或最后一次 Graph replay 后检查
+finally:
+    comm.close()
+```
+
+M≤80 时每个 CTA 处理一行，本地输入保留在寄存器。M=9–80 和 M=129–160 使用 8 wave，其余使用 16 wave。中等 M 按行数分配 CTA，例如 M=96 使用 48 个 CTA、每个 CTA 两行。M≤640 的 AllReduce 加法使用 gfx936 的硬件零化次正规数模式，加法结束后恢复 RMSNorm 的浮点模式。M>2048 直接调用原 16-wave kernel。两个 Gluon 入口均可在同一有序流上变更 M，两个 rank 在每次调用时须使用相同形状。
+
+以下为 BW47 gfx936 双卡、宽度 5120 的算子级 HIP Graph 延迟，单位为 µs。使用 Qwen3.8-27B Channel INT8 的 Gemma 层权重和生成的 BF16 输入。核心/HBM 频率固定在 1500/1800 MHz。对每个整数 M=1–8192 各测 9 轮，每轮取两卡较慢的一侧，再取中位数。
+
+| M | 调优 Gluon | 原 Gluon 16-wave | HIP exact | SGLang AR + Gemma + INT8 | HIP AR+Gemma 后单独量化 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 10.36 | 11.06 | 10.32 | 19.12 | 11.54 |
+| 32 | 13.66 | 15.20 | 13.84 | 22.62 | 15.28 |
+| 96 | 21.50 | 25.76 | 22.82 | 33.84 | 24.50 |
+| 256 | 40.00 | 41.04 | 41.48 | 63.12 | 45.48 |
+| 1024 | 127.04 | 127.16 | 128.08 | 198.12 | 143.72 |
+| 4096 | 469.28 | 467.76 | 470.96 | 714.96 | 525.04 |
+| 8192 | 924.72 | 925.52 | 932.88 | 1273.92 | 1033.68 |
+
+M=1–512 中，调优 Gluon 有 511 个点快于原 Gluon，485 个点为五条路径最快。以各 M 等权计算，此区间相对原 Gluon 和 HIP exact 的几何平均加速比分别为 1.074× 和 1.042×。全部 8192 个点相对 SGLang 路径的几何平均加速比为 1.500×。该路径在 128 MiB workspace 配置下，M≤6553 用 AITER IPC，M≥6554 用 RCCL，随后执行 Gemma RMSNorm 和 LightOp per-token INT8。
+
+以下测试使用 HIP exact 逐位核对 INT8、FP32 scale 和 BF16 residual，覆盖两种权重类型、Graph 更换输入、路由边界、信号计数回绕、两端提交时间错开和对端超时。
+
+```bash
+HIP_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 test_gluon_tuned_int8.py
+```
+
 ## INT8 融合性能实测
 
 ![BW47 gfx936 TP2 的 M=1–4096 逐点延迟和加速比](results/int8/latency-and-speedup.png)
