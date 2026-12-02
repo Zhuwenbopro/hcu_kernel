@@ -1,4 +1,6 @@
 """Standalone VERIFY4 over the prenormalized Log4 interface."""
+from functools import lru_cache
+
 import torch
 import triton
 import triton.language as tl
@@ -32,16 +34,24 @@ def _verify(Q, K, V, Beta, Gamma, Live, Slots, Deltas, Output,
         tl.store(Deltas + vaddr, delta)
         tl.store(Output + vaddr, tl.sum(state * q[:, None], axis=0))
 
+
+@lru_cache(maxsize=None)
+def _launch_tile(device: torch.device) -> tuple[int, int]:
+    properties = torch.cuda.get_device_properties(device)
+    arch = getattr(properties, "gcnArchName", "").split(":", 1)[0]
+    return (32, 4) if arch == "gfx938" else (8, 1)
+
+
 def launch(front, state, slots):
-    """Verify four candidates with eight V rows per wave64."""
+    """Verify four candidates with a launch tile selected for the input device."""
     q, k, v, _, _, _, _, _, beta = front
     out = torch.empty_like(v)
     if slots.numel():
-        rows = 8
+        rows, warps = _launch_tile(v.device)
         grid = (128 // rows, 24, slots.numel())
         _verify[grid](
             q, k, v, beta, state.log4_decay, state.temporal, slots,
             state.log4_delta, out, state.temporal.shape[0], rows,
-            num_warps=1, num_stages=1, enable_fp_fusion=False,
+            num_warps=warps, num_stages=1, enable_fp_fusion=False,
         )
     return out

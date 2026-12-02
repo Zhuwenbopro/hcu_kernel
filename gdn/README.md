@@ -1,13 +1,13 @@
 # Qwen GDN VERIFY4 Triton 算子
 
-[gdn/triton](triton/README.md) 集中保存 gfx936 上 Qwen3.8-27B TP2 的三份完整算子源码。
+[gdn/triton](triton/README.md) 集中保存 Qwen GDN TP2 的三份完整算子源码，包含 gfx936 和 gfx938 的 launch 配置。
 验证范围是独立算子链。
 
 | 阶段 | 源码 | 配置 |
 | --- | --- | --- |
 | 前处理 | [front.py](triton/front.py) | 四步 Conv1D + SiLU，计算 Q/K 归一化、β 和 γ |
-| VERIFY | [verify.py](triton/verify.py) | 每 CTA 8 个 V 行，1 个 wave64 |
-| 融合提交 | [commit.py](triton/commit.py) | SSM CTA 每块 8 个 V 行，4 个 wave64。同一次 launch 提交 Conv 历史 |
+| VERIFY | [verify.py](triton/verify.py) | gfx936 每 CTA 8 个 V 行、1 个 wave64，gfx938 每 CTA 32 个 V 行、4 个 wave64 |
+| 融合提交 | [commit.py](triton/commit.py) | SSM CTA 每块 8 个 V 行、4 个 wave64。同一次 launch 提交 Conv 历史，batch 只改变 grid |
 
 ## Plugin 补丁
 
