@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "sha256": "12eb705fe4890141d992758c5052ad4efba6c203d7fdf7ec2636884761a2b8ca",
-    "bytes": 5867
+    "sha256": "f585f6be21b789cca59c70c30a5389a2cdd1c56d4c0cdb8a90a20c2d4515cec2",
+    "bytes": 5875
   },
   {
     "path": "decode_gemm_int8_gfx936/README.md",
@@ -1311,8 +1311,8 @@
   },
   {
     "path": "triton_allreduce_gemma_rmsnorm/README.md",
-    "sha256": "dbd7772e7168171174159a6f982ff9176334d7990efec71ec612e26374a62983",
-    "bytes": 7769
+    "sha256": "970832ac2b556e3e76aaf8f65fea7827843f2aa0587ab187606c2d0074719a85",
+    "bytes": 9167
   },
   {
     "path": "triton_allreduce_gemma_rmsnorm/benchmark_current.py",
@@ -1733,6 +1733,26 @@
     "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx936/summary.json",
     "sha256": "3707770875d863be422d4002a17d14a7b576eb042efb600d2300c65f06c84001",
     "bytes": 34791
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx938/by-m.csv",
+    "sha256": "d7b6425a07d1f20dd064b272acc11f09ecbb9e54a4616dd7b3ffc1cf4becfe3a",
+    "bytes": 5661801
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx938/latency.png",
+    "sha256": "bacb42c59bc3382638e123237447ac02cbeb209ecda57f8b10c428f8045febd3",
+    "bytes": 535869
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx938/speedup.png",
+    "sha256": "ef8523dbba6dc7e8a541d372d5ad0fa67c5ff44fdb4b1dcf17b745da472538fe",
+    "bytes": 605981
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx938/summary.json",
+    "sha256": "b9ee891c3a4cac05af3a72524c0eac443066aa0787cef7534a0c5f880a61c626",
+    "bytes": 57508
   },
   {
     "path": "triton_allreduce_gemma_rmsnorm/tp2_gemma_quant/LICENSE",

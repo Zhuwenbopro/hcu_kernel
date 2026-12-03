@@ -47,6 +47,8 @@ finally:
 
 `norm_input_dtype=torch.float32` 对应 Qwen3.8-27B 在 LightOp 上的归一化口径。AllReduce 结果先存为 BF16，residual 加法后保留 FP32 用于归一化，更新后的 residual 单独写成 BF16。量化从舍入后的 BF16 norm 生成码值和 scale。传入 BF16 norm 输入模式可按 BF16 residual 舍入后的口径计算。gfx938 上复现 FP8 模型的 BF16-only 选路时，构造参数也使用 `quant_dtype=torch.float8_e4m3fn`。默认最多接受 8192 行。输入或设备条件超出实现的准入范围时，`try_forward` 返回 `None`，调用方可回退到拆分路径。
 
+BF16 输出的 FP32 norm 输入路径采用各架构的调优选路。gfx936 的 M=81–128 使用 `ceil(M/2)` 个 CTA，M=161–192 使用 128 个 CTA。gfx938 的 FP8 communicator 在 M=81–98 为每行发射一个 CTA。这些区间都使用 8 wave/CTA。运行时按两个 rank 各自预热得到的驻留上限取较小值，决定该形状能否使用新选路。
+
 ### 当前版本性能对比
 
 | 图例 | 计入的操作 |
@@ -64,6 +66,11 @@ finally:
 | gfx936 | BF16 norm | 8.99 | 933.44 | 1.295× | 1.376× |
 | gfx936 | INT8 | 10.45 | 924.80 | 1.420× | 1.501× |
 | gfx936 | INT8 + BF16 norm | 10.45 | 926.08 | 1.412× | 1.493× |
+| gfx938 | BF16 norm | 10.56 | 806.72 | 1.329× | 1.676× |
+| gfx938 | INT8 | 12.16 | 802.00 | 1.490× | 1.837× |
+| gfx938 | INT8 + BF16 norm | 12.32 | 810.32 | 1.473× | 1.817× |
+| gfx938 | FP8 E4M3FN | 12.19 | 836.40 | 1.424× | 1.755× |
+| gfx938 | FP8 E4M3FN + BF16 norm | 12.24 | 830.40 | 1.423× | 1.757× |
 
 #### gfx936
 
@@ -73,11 +80,19 @@ BW47 两张 80 CU 的 BW1000，实测核心 / HBM 为 1499 / 1800 MHz。全量�
 
 ![gfx936 BF16、INT8 和 INT8 双输出逐点加速比](results/current/gfx936/speedup.png)
 
+#### gfx938
+
+nmz26 两张 64 CU 的 BW1100 经单跳 HSW 互连，锁定核心 / HBM 为 1200 / 875 MHz，负载采样为 1199 / 875 MHz。全量计时在重新预留的独立双卡上完成，覆盖 BF16、INT8、FP8 和两种量化双输出。[逐 M 延迟与选路](results/current/gfx938/by-m.csv) · [统计、抽检与软件版本](results/current/gfx938/summary.json)
+
+![gfx938 BF16、INT8 和 FP8 各输出模式的逐点延迟](results/current/gfx938/latency.png)
+
+![gfx938 BF16、INT8 和 FP8 各输出模式的逐点加速比](results/current/gfx938/speedup.png)
+
 #### 数值抽检与计时波动
 
-gfx936 抽检了 27 个 M。Gluon 的 updated residual 与原路径逐位一致，BF16 norm 最大差 1 ULP，INT8 最大差 1 个码，FP32 scale 最大相对误差为 0。每个 M 都检查了 Gluon 对端同步状态。同频独立复测覆盖 37 个形状，每点 9 轮。
+两个架构各抽检 27 个 M。Gluon 的 updated residual 与原路径逐位一致，BF16 norm 最大差 1 ULP，INT8/FP8 最大差 1 个相邻码，FP32 scale 最大相对误差为 0。每个 M 都检查了 Gluon 对端同步状态。全量扫描中，各模式的 Gluon 中位延迟在每个可比的 M 都低于对应的基线。同频独立复测覆盖 gfx936 的 37 个形状和 gfx938 的 90 个形状，每点 9 轮。
 
-gfx938 的当前实现已合入。该架构的第一轮测试遇到其他服务同时使用测试卡，逐点图表以重新隔离双卡后的扫描为准。
+gfx938 的首轮扫描与其他服务共用测试卡，表格和图片采用重新预留显存并核对显存归属后的独立双卡扫描。
 
 #### 复现方法
 
