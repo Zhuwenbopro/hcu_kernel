@@ -1,5 +1,7 @@
 # gfx938 TP2 AllReduce、Gemma RMSNorm 与逐 token 量化
 
+这个目录对应历史 INT8 / FP8 快照。当前 gfx938 源码统一放在 [`tp2_gemma_quant`](../tp2_gemma_quant/)，BF16、量化和双输出用法及逐点对比见 [主 README](../README.md)。
+
 在同一台 gfx938 机器的两个进程上，分别输入 BF16 AllReduce 分片和本 rank 的 residual。每个 rank 发射一个 GPU kernel，返回量化激活、逐行反量化 scale 和更新后的 BF16 residual。输入形状为连续的 `[M,5120]`，M 为 1 到 8192。Gemma 权重可以是连续 BF16 或 FP32 向量。INT8 和 FP8 都保留归一化结果的中间 BF16 舍入。
 
 - `quant938_release.py` 提供 Gluon 优化版，以及按 M 和输出格式选择 wave 和 CTA grid 的 `configuration`。Gloo 在初始化时交换 HIP IPC 句柄。kernel 将本地输入写入双缓冲，从对端读数据，并用 GPU 信号同步。两个 rank 应以相同顺序、相同形状和量化格式发射，单通信器各用一条有序 stream。

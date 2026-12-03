@@ -1,5 +1,7 @@
 # gfx936 TP2 Gluon INT8
 
+这个目录对应历史 INT8 快照。当前 gfx936 源码统一放在 [`tp2_gemma_quant`](../tp2_gemma_quant/)，BF16、INT8 和双输出用法及逐点对比见 [主 README](../README.md)。
+
 `TunedGluonInt8` 使用按 M 调优的 Triton/Gluon kernel，在同一次发射中完成 TP2 AllReduce、residual add、Gemma RMSNorm 和逐 token INT8。输入与 residual 为连续、16 字节对齐的 BF16 `[M,5120]`，权重为 BF16 或 FP32 `[5120]`，M 支持 1～8192。返回 `(INT8 激活, FP32 scale[M,1], BF16 residual)`。实现保留了归一化结果的 BF16 舍入，与 HIP exact 路径对拍。[调优 kernel](tp2_gluon_tuned.py) · [16-wave 基线](tp2_gluon.py)
 
 ### 运行

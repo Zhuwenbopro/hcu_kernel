@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "sha256": "1264bc03bd0cc2a2607089d6da9d58481b48b4d68d178f0e54775150312ecbed",
-    "bytes": 5815
+    "sha256": "12eb705fe4890141d992758c5052ad4efba6c203d7fdf7ec2636884761a2b8ca",
+    "bytes": 5867
   },
   {
     "path": "decode_gemm_int8_gfx936/README.md",
@@ -1311,13 +1311,18 @@
   },
   {
     "path": "triton_allreduce_gemma_rmsnorm/README.md",
-    "sha256": "0a6c267cc3a33ec4795ba738c8a8efb83f53d8c6fc022f2b64023e3eccd3575c",
-    "bytes": 2062
+    "sha256": "dbd7772e7168171174159a6f982ff9176334d7990efec71ec612e26374a62983",
+    "bytes": 7769
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/benchmark_current.py",
+    "sha256": "24f8f57258e3798dfcf24b5f77a3053b367825c130e075f93b206d5652afcb15",
+    "bytes": 18316
   },
   {
     "path": "triton_allreduce_gemma_rmsnorm/gfx936/README.md",
-    "sha256": "cf55d7a33a7fc5000efd3634530d4b84d1175568bebca12280c61f6e3b2e4fe0",
-    "bytes": 3504
+    "sha256": "bfd801ceff221f3e89b80435b4e70af5618794136121102cd1cd808c4061e02d",
+    "bytes": 3699
   },
   {
     "path": "triton_allreduce_gemma_rmsnorm/gfx936/benchmark.py",
@@ -1511,8 +1516,8 @@
   },
   {
     "path": "triton_allreduce_gemma_rmsnorm/gfx938/README.md",
-    "sha256": "ab664c54b1cd2f026037660b024181dcaa75597ea6cae2374c5c9a7087b46602",
-    "bytes": 5435
+    "sha256": "909a6d44fbc10b01f0432305e56c9d215aa55fcf4ee13c57d0c8b49669e5e851",
+    "bytes": 5637
   },
   {
     "path": "triton_allreduce_gemma_rmsnorm/gfx938/benchmark.py",
@@ -1703,5 +1708,65 @@
     "path": "triton_allreduce_gemma_rmsnorm/gfx938/validate_release.py",
     "sha256": "b0240d063476314eff7e25bafd219ea44d1ac77f6175e6a68185ecbbc2908719",
     "bytes": 6183
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/report_current.py",
+    "sha256": "3b738494bfc2fa7eb03729b429a36c57513232cda60e86d94eff2364eb347635",
+    "bytes": 17398
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx936/by-m.csv",
+    "sha256": "a87b518f415c604ca98b30e3130d9b447695c0b7bb4a216b8d82ef46187f82ed",
+    "bytes": 3264571
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx936/latency.png",
+    "sha256": "2d5c1a7d19d98c2a16bad1b9972122b0eaba535f90f4b4e2d7f52926c7261803",
+    "bytes": 331094
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx936/speedup.png",
+    "sha256": "9e6b43ef1eed5915485682969d47f1a6338277458daa8deed862f29df820bfdb",
+    "bytes": 369114
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/results/current/gfx936/summary.json",
+    "sha256": "3707770875d863be422d4002a17d14a7b576eb042efb600d2300c65f06c84001",
+    "bytes": 34791
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/tp2_gemma_quant/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "bytes": 11357
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/tp2_gemma_quant/__init__.py",
+    "sha256": "dfff59ddaf54d1023d96820af3bb66c053c4ceb52de59960e8cfbc2ab37028c2",
+    "bytes": 106
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/tp2_gemma_quant/gfx936.py",
+    "sha256": "30f27a37260433d4bddc5f44b69ae903fe6cfb481b2e9d726f0530a823bea70e",
+    "bytes": 12290
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/tp2_gemma_quant/gfx938.py",
+    "sha256": "2abf96c8d6b53caf341288d3d7c4773344a98fb811024182e9b9d6a80baa411b",
+    "bytes": 11834
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/tp2_gemma_quant/hip.py",
+    "sha256": "dd3414d018ce04df6d3b8e30f46e13bfc2f2c59b666b3ab367ccbb2480928e57",
+    "bytes": 3526
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/tp2_gemma_quant/runtime.py",
+    "sha256": "c7ca569e0b1dc0757e978a3f2a976a81847305df8cdc738fbea23ccd6c34ac65",
+    "bytes": 11906
+  },
+  {
+    "path": "triton_allreduce_gemma_rmsnorm/tp2_gemma_quant/shared.py",
+    "sha256": "211201879c071ed8cd16d6bd2eb046da9539446107aef005d0a519a254cfa2f0",
+    "bytes": 6705
   }
 ]
