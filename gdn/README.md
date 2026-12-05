@@ -1,13 +1,13 @@
 # Qwen GDN VERIFY4 Triton 算子
 
-[gdn/triton](triton/README.md) 集中保存 Qwen GDN TP2 的三份完整算子源码，包含 gfx936 和 gfx938 的 launch 配置。
+[gdn/triton](triton/README.md) 提供 Qwen GDN TP2 的三份算子源码，支持每卡 24 个 V head 的原布局和 Qwen4-35B-A3B 每卡 16 个 V head 的布局。
 验证范围是独立算子链。
 
 | 阶段 | 源码 | 配置 |
 | --- | --- | --- |
-| 前处理 | [front.py](triton/front.py) | 四步 Conv1D + SiLU，计算 Q/K 归一化、β 和 γ |
-| VERIFY | [verify.py](triton/verify.py) | gfx936 每 CTA 8 个 V 行、1 个 wave64，gfx938 每 CTA 32 个 V 行、4 个 wave64 |
-| 融合提交 | [commit.py](triton/commit.py) | SSM CTA 每块 8 个 V 行、4 个 wave64。同一次 launch 提交 Conv 历史，batch 只改变 grid |
+| 前处理 | [front.py](triton/front.py) | 四步 Conv1D + SiLU，计算 Q/K 归一化、β 和 γ。gfx938 的 Qwen4 路径采用按 batch 分组或打包访存 |
+| VERIFY | [verify.py](triton/verify.py) | gfx936 每 CTA 8 行、1 个 wave64。gfx938 每 CTA 32 或 64 行、4 个 wave64，Qwen4 小 batch 错开输出归约 |
+| 融合提交 | [commit.py](triton/commit.py) | gfx938 的 Qwen4 路径为每 CTA 32 行、2 个 wave64，其余为 8 行、4 个 wave64。同一次 launch 提交 Conv 历史 |
 
 ## Plugin 补丁
 

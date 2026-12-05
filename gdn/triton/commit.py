@@ -1,4 +1,7 @@
 """Fused accepted-prefix SSM replay and Conv history commit."""
+from functools import lru_cache
+
+import torch
 import triton
 import triton.language as tl
 
@@ -7,7 +10,7 @@ import triton.language as tl
 def _replay(Live, K, Delta, Gamma, Slots, Last, Ids, Tracks, Window, History,
             TILES_PER_REQUEST: tl.constexpr, CAP: tl.constexpr, SCRATCH: tl.constexpr,
             S0: tl.constexpr, S1: tl.constexpr, S2: tl.constexpr, S3: tl.constexpr,
-            ROWS: tl.constexpr, TRACK: tl.constexpr, FUSED: tl.constexpr):
+            ROWS: tl.constexpr, V_HEADS: tl.constexpr, TRACK: tl.constexpr, FUSED: tl.constexpr):
     tile_req = tl.program_id(0)
     tile, req = tile_req % TILES_PER_REQUEST, tile_req // TILES_PER_REQUEST
     layer = tl.program_id(1).to(tl.int64)
@@ -22,10 +25,12 @@ def _replay(Live, K, Delta, Gamma, Slots, Last, Ids, Tracks, Window, History,
         tracked = tl.where((dst >= 0) & (dst < CAP) & (tracked <= last), tracked, -1)
     scratch = layer * SCRATCH + req
     tiles: tl.constexpr = 128 // ROWS
+    conv_width: tl.constexpr = (16 + V_HEADS) * 128
+    state_size: tl.constexpr = V_HEADS * 128 * 128
     if FUSED:
-        if tile >= tiles * 24:
-            ch = (tile - tiles * 24) * 256 + tl.arange(0, 256)
-            window = Window + (scratch * 5120 + ch) * 6
+        if tile >= tiles * V_HEADS:
+            ch = (tile - tiles * V_HEADS) * 256 + tl.arange(0, 256)
+            window = Window + (scratch * conv_width + ch) * 6
             history = History + layer * S0 + ch * S2
             for i in tl.static_range(3):
                 tl.store(history + live * S1 + i * S3, tl.load(window + last + i))
@@ -37,19 +42,26 @@ def _replay(Live, K, Delta, Gamma, Slots, Last, Ids, Tracks, Window, History,
     rows = block * ROWS + tl.arange(0, ROWS)
     cols = tl.arange(0, 128)
     local = head * 16384 + rows[:, None] * 128 + cols[None, :]
-    base = Live + layer * CAP * 393216 + local
-    target = base + live * 393216
+    base = Live + layer * CAP * state_size + local
+    target = base + live * state_size
     state = tl.load(target)
     for step in range(last + 1):
         t = scratch * 4 + step
-        key = tl.load(K + (t * 8 + head // 3) * 128 + cols)
-        delta = tl.load(Delta + (t * 24 + head) * 128 + rows)
-        decay = tl.load(Gamma + t * 24 + head)
+        key = tl.load(K + (t * 8 + head // (V_HEADS // 8)) * 128 + cols)
+        delta = tl.load(Delta + (t * V_HEADS + head) * 128 + rows)
+        decay = tl.load(Gamma + t * V_HEADS + head)
         state = tl.fma(key[None, :], delta[:, None], state * decay)
         if TRACK:
             if step == tracked:
-                tl.store(base + dst * 393216, state)
+                tl.store(base + dst * state_size, state)
     tl.store(target, state)
+
+
+@lru_cache(maxsize=None)
+def _launch_tile(device: torch.device) -> tuple[int, int]:
+    properties = torch.cuda.get_device_properties(device)
+    arch = getattr(properties, "gcnArchName", "").split(":", 1)[0]
+    return (32, 2) if arch == "gfx938" else (8, 4)
 
 
 def launch(pool, slots, accepted, checkpoint_slots=None, checkpoint_steps=None,
@@ -60,8 +72,17 @@ def launch(pool, slots, accepted, checkpoint_slots=None, checkpoint_steps=None,
         return None
     state, hist = pool.mamba_cache.temporal, pool.mamba_cache.conv[0]
     layers, capacity = state.shape[:2]
+    v_heads = state.shape[-3]
+    assert v_heads in (16, 24), "VERIFY4 requires 16 or 24 value heads per rank"
+    assert state.ndim == 5 and state.shape[-2:] == (128, 128) and state.is_contiguous()
+    conv_width = (16 + v_heads) * 128
+    assert hist.shape == (layers, capacity, conv_width, 3)
     scratch = pool.log4_k.shape[1]
-    rows = 8
+    assert scratch >= batch and pool.log4_k.shape == (layers, scratch, 4, 8, 128)
+    assert pool.log4_delta.shape == (layers, scratch, 4, v_heads, 128)
+    assert pool.log4_decay.shape == (layers, scratch, 4, v_heads)
+    assert pool.log4_conv.shape == (layers, scratch, conv_width, 6)
+    rows, warps = _launch_tile(state.device) if v_heads == 16 else (8, 4)
     track = (
         not disable_radix_cache
         and checkpoint_slots is not None
@@ -70,11 +91,11 @@ def launch(pool, slots, accepted, checkpoint_slots=None, checkpoint_steps=None,
     if not track:
         # Keep the Triton pointer signature while specializing out checkpoint IO.
         checkpoint_slots, checkpoint_steps = slots, accepted
-    tiles_per_request = 24 * (128 // rows) + 20
+    tiles_per_request = v_heads * (128 // rows) + conv_width // 256
     grid = (tiles_per_request * batch, layers)
     return _replay[grid](
         state, pool.log4_k, pool.log4_delta, pool.log4_decay,
         slots, accepted, checkpoint_slots, checkpoint_steps, pool.log4_conv, hist,
-        tiles_per_request, capacity, scratch, *hist.stride(), rows, track, True,
-        num_warps=4, num_stages=1, enable_fp_fusion=False,
+        tiles_per_request, capacity, scratch, *hist.stride(), rows, v_heads, track, True,
+        num_warps=warps, num_stages=1, enable_fp_fusion=False,
     )
